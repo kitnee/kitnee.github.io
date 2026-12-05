@@ -1,81 +1,20 @@
 ---
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/' || pathname === '';
 ---
 
 <div
-  class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none"
+  class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none transition-opacity duration-500"
   aria-hidden="true"
   id="lunar-monowire-bg"
+  data-is-home={isHome ? '1' : '0'}
 >
-
-  <svg
-    id="lunar-moon-svg"
-    class="absolute -top-24 -right-24 h-[520px] w-[520px] opacity-35 transition-all duration-500 dark:opacity-45 sm:h-[640px] sm:w-[640px]"
-    viewBox="0 0 600 600"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <radialGradient id="lunaGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="var(--pink)" stop-opacity="0.24" />
-        <stop offset="55%" stop-color="var(--cyan)" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="transparent" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="crescentGrad" x1="200" y1="160" x2="420" y2="400" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.45" />
-        <stop offset="100%" stop-color="var(--pink)" stop-opacity="0.55" />
-      </linearGradient>
-    </defs>
-    <circle cx="320" cy="270" r="240" fill="url(#lunaGlow)" />
-    <circle cx="320" cy="270" r="195" stroke="var(--cyan)" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 8" />
-    <circle cx="320" cy="270" r="145" stroke="var(--pink)" stroke-opacity="0.22" stroke-width="1" />
-    <path
-      d="M342 158A112 112 0 1 0 434 316A88 88 0 1 1 342 158Z"
-      fill="url(#crescentGrad)"
-    />
-    <line x1="100" y1="270" x2="540" y2="270" stroke="var(--cyan)" stroke-opacity="0.1" stroke-width="1" />
-    <line x1="320" y1="50" x2="320" y2="490" stroke="var(--cyan)" stroke-opacity="0.1" stroke-width="1" />
-  </svg>
-
-  <svg
-    class="absolute inset-x-0 bottom-0 h-[38vh] w-full opacity-30 dark:opacity-45"
-    viewBox="0 0 1440 360"
-    preserveAspectRatio="none"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="horizonFade" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0" />
-        <stop offset="30%" stop-color="var(--cyan)" stop-opacity="0.35" />
-        <stop offset="100%" stop-color="var(--pink)" stop-opacity="0.25" />
-      </linearGradient>
-      <linearGradient id="horizonBeam" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="transparent" />
-        <stop offset="30%" stop-color="var(--pink)" stop-opacity="0.5" />
-        <stop offset="70%" stop-color="var(--cyan)" stop-opacity="0.5" />
-        <stop offset="100%" stop-color="transparent" />
-      </linearGradient>
-    </defs>
-
-    <line x1="0" y1="60" x2="1440" y2="60" stroke="url(#horizonBeam)" stroke-width="1.2" />
-    <line x1="0" y1="88" x2="1440" y2="88" stroke="url(#horizonFade)" stroke-width="0.8" />
-    <line x1="0" y1="124" x2="1440" y2="124" stroke="url(#horizonFade)" stroke-width="0.8" />
-    <line x1="0" y1="170" x2="1440" y2="170" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="0" y1="228" x2="1440" y2="228" stroke="url(#horizonFade)" stroke-width="1" />
-    <line x1="0" y1="300" x2="1440" y2="300" stroke="url(#horizonFade)" stroke-width="1.1" />
-
-    <line x1="720" y1="60" x2="-240" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="0" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="240" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="480" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="720" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="960" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="1200" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="1440" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-    <line x1="720" y1="60" x2="1680" y2="360" stroke="url(#horizonFade)" stroke-width="0.9" />
-  </svg>
-
-  <canvas id="monowire-canvas" class="absolute inset-0 h-full w-full"></canvas>
+  <canvas
+    id="monowire-canvas"
+    class={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
+      isHome ? 'opacity-92' : 'opacity-36'
+    }`}
+  ></canvas>
 </div>
 
 <script is:inline>
@@ -83,26 +22,342 @@
     if (window.__monowireInit) return;
     window.__monowireInit = true;
 
+    const rootWrap = document.getElementById('lunar-monowire-bg');
     const canvas = document.getElementById('monowire-canvas');
     if (!(canvas instanceof HTMLCanvasElement)) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
+    const isHome = rootWrap?.dataset.isHome === '1';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    const skyCanvas = document.createElement('canvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    const sceneCanvas = document.createElement('canvas');
+    const sceneCtx = sceneCanvas.getContext('2d');
+    let sceneDirty = true;
 
     const mouse = { x: -9999, y: -9999, active: false };
+    let targetPanX = 0;
+    let targetPanY = 0;
+    let panX = 0;
+    let panY = 0;
+
+    let worldZ = 0;
+    let boostHeld = false;
+    let boostLevel = 0;
+
     const slashes = [];
     const stars = [];
+    let starSpawnAcc = 0;
+
+    function spawnShootingStar() {
+      const palettePick = Math.random();
+      const headRgb =
+        palettePick < 0.34
+          ? '158, 247, 184'
+          : palettePick < 0.64
+            ? '244, 169, 216'
+            : palettePick < 0.85
+              ? '185, 168, 255'
+              : '247, 226, 125';
+      stars.push({
+        x: width * (0.18 + Math.random() * 0.92),
+        y: height * (-0.06 + Math.random() * 0.52),
+        vx: -(7.5 + Math.random() * 7.5),
+        vy: 3.0 + Math.random() * 3.4,
+        tail: 16 + Math.random() * 12,
+        width: 2.2 + Math.random() * 1.4,
+        headRgb,
+        born: performance.now(),
+        life: 950 + Math.random() * 650,
+      });
+    }
+
+    const pal = {
+      violet: '185, 168, 255',
+      pink: '244, 169, 216',
+      mint: '158, 247, 184',
+      crimson: '255, 42, 95',
+      white: '246, 242, 255',
+    };
+
+    const NEON_KEYS = ['violet', 'pink', 'mint', 'crimson'];
+    const KATAKANA_SIGNS = [
+      'ネオ東京',
+      'サイバー',
+      '電脳街',
+      'アラサカ',
+      'ルーシー',
+      '月面行',
+      'ナイト',
+      '新東京',
+      'ネット',
+      'モノ線',
+      '渋谷99',
+      '電脳酒',
+      'ラーメン',
+      '2077',
+    ];
+    const MID_TAGS = ['CYBER', 'RAMEN', 'NET24', 'SYNTH', 'CLUB', 'BAR', 'TECH', 'LUNA'];
+    const HIGH_TAGS = ['電脳', '東京', '2077', 'NEO', '月面', '99F', 'ICE', 'NET'];
+
+    let seed = 207719;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const Z_NEAR = 2.0;
+    const Z_FAR = 26.2;
+    const Z_SPAN = Z_FAR - Z_NEAR;
+    const PAIR_COUNT = 11;
+    const PAIR_STEP = Z_SPAN / PAIR_COUNT;
+
+    const buildings = [];
+    for (let i = 0; i < PAIR_COUNT; i++) {
+      for (const side of [-1, 1]) {
+        const zBase = Z_NEAR + i * PAIR_STEP + (side === 1 ? 0.36 : 0);
+        const accentKey = NEON_KEYS[(i * 2 + (side === 1 ? 1 : 0)) % 3];
+        const accent2Key = NEON_KEYS[(i + (side === 1 ? 2 : 1)) % 4];
+        const accent3Key = NEON_KEYS[(i + 1) % 3];
+        const signKey = (i + (side === 1 ? 2 : 0)) % 5 === 0 ? 'crimson' : accentKey;
+        const height = 22 + rand() * 12;
+        const depth = PAIR_STEP * (0.78 + rand() * 0.14);
+        const xInner = 3.95 + (rand() - 0.5) * 0.42;
+        const winRows = 14;
+        const winMask = [];
+        for (let r = 0; r < winRows; r++) {
+          const row = [];
+          for (let c = 0; c < 4; c++) {
+            const on = rand() > 0.44;
+            const colKey = rand() < 0.46 ? accentKey : rand() < 0.78 ? accent2Key : 'white';
+            row.push(on ? colKey : null);
+          }
+          winMask.push(row);
+        }
+
+        buildings.push({
+          side,
+          zBase,
+          depth,
+          xInner,
+          width: 5.5,
+          height,
+          accentKey,
+          accent2Key,
+          accent3Key,
+          signKey,
+          signText: KATAKANA_SIGNS[(i * 2 + (side === 1 ? 1 : 0)) % KATAKANA_SIGNS.length],
+          signY: 2.3 + rand() * 2.2,
+          signH: 2.6 + rand() * 1.1,
+          signW: 0.56 + rand() * 0.16,
+          sign2Key: accent2Key,
+          sign2Text: MID_TAGS[(i + (side === 1 ? 3 : 0)) % MID_TAGS.length],
+          sign2Y: 6.4 + rand() * 2.1,
+          sign2H: 2.2 + rand() * 0.9,
+          sign3Key: accent3Key,
+          sign3Text: HIGH_TAGS[(i * 2 + (side === 1 ? 1 : 0)) % HIGH_TAGS.length],
+          sign3Y: 11.2 + rand() * 3.2,
+          sign3H: 2.6 + rand() * 1.0,
+          hasHighSign: i % 2 === 0 || side === 1,
+          wallAdKey: accent2Key,
+          winMask,
+          hasCable: side === -1 && i % 2 === 0,
+          hasLowBridge: side === -1 && i === 4,
+          hasHighBridge: side === -1 && i === 8,
+        });
+      }
+    }
 
     const strands = [
-      { y1: 0.16, y2: 0.42, amp: 38, speed: 0.00055, phase: 0.3, colorKey: 'pink', alpha: 0.34, width: 1.3 },
-      { y1: 0.28, y2: 0.14, amp: 32, speed: 0.00042, phase: 2.1, colorKey: 'cyan', alpha: 0.32, width: 1.2 },
-      { y1: 0.62, y2: 0.78, amp: 44, speed: 0.00048, phase: 4.0, colorKey: 'pink', alpha: 0.24, width: 1.1 },
-      { y1: 0.76, y2: 0.54, amp: 36, speed: 0.00038, phase: 1.2, colorKey: 'cyan', alpha: 0.26, width: 1.2 },
+      { y1: 0.14, y2: 0.34, amp: 28, speed: 0.00048, phase: 0.3, colorKey: 'violet', alpha: 0.30, width: 1.25 },
+      { y1: 0.28, y2: 0.15, amp: 24, speed: 0.00040, phase: 2.1, colorKey: 'pink', alpha: 0.28, width: 1.2 },
+      { y1: 0.72, y2: 0.84, amp: 28, speed: 0.00044, phase: 3.9, colorKey: 'mint', alpha: 0.26, width: 1.15 },
     ];
+
+    const rainDrops = Array.from({ length: 64 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      len: 10 + Math.random() * 16,
+      speed: 0.45 + Math.random() * 0.52,
+      tint: Math.random() < 0.28 ? 'violet' : Math.random() < 0.56 ? 'pink' : Math.random() < 0.8 ? 'mint' : 'white',
+    }));
+
+    const speedLines = Array.from({ length: 56 }, (_, i) => ({
+      x: (i % 2 === 0 ? -1 : 1) * (0.18 + Math.random() * 0.82),
+      y: -0.78 + Math.random() * 1.02,
+      z: 0.1 + Math.random() * 0.9,
+      speed: 0.35 + Math.random() * 0.45,
+      colorKey: NEON_KEYS[i % 4],
+    }));
+
+    const HORIZON_RATIO = 0.78;
+
+    function bakeSkyBackdrop() {
+      if (!skyCtx || width <= 0 || height <= 0) return;
+      skyCanvas.width = Math.floor(width * dpr);
+      skyCanvas.height = Math.floor(height * dpr);
+      skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const vpX = width * 0.5;
+      const vpY = height * HORIZON_RATIO;
+
+      const skyGrad = skyCtx.createLinearGradient(0, 0, 0, height);
+      skyGrad.addColorStop(0, '#070510');
+      skyGrad.addColorStop(0.35, '#130d26');
+      skyGrad.addColorStop(0.66, '#261740');
+      skyGrad.addColorStop(0.77, '#3c2150');
+      skyGrad.addColorStop(0.84, '#150d26');
+      skyGrad.addColorStop(1, '#07050c');
+      skyCtx.fillStyle = skyGrad;
+      skyCtx.fillRect(0, 0, width, height);
+
+      const halo = skyCtx.createRadialGradient(vpX, vpY, 8, vpX, vpY, Math.max(width, height) * 0.48);
+      halo.addColorStop(0, 'rgba(244, 169, 216, 0.46)');
+      halo.addColorStop(0.28, 'rgba(185, 168, 255, 0.26)');
+      halo.addColorStop(0.58, 'rgba(158, 247, 184, 0.07)');
+      halo.addColorStop(1, 'rgba(7, 5, 16, 0)');
+      skyCtx.fillStyle = halo;
+      skyCtx.fillRect(0, 0, width, height);
+
+      skyCtx.save();
+      const beamGrad = skyCtx.createLinearGradient(0, 0, 0, vpY);
+      beamGrad.addColorStop(0, 'rgba(185, 168, 255, 0)');
+      beamGrad.addColorStop(0.55, 'rgba(185, 168, 255, 0.12)');
+      beamGrad.addColorStop(1, 'rgba(244, 169, 216, 0.24)');
+      skyCtx.fillStyle = beamGrad;
+      const bW = width * 0.018;
+      skyCtx.beginPath();
+      skyCtx.moveTo(vpX - width * 0.045, vpY);
+      skyCtx.lineTo(vpX - width * 0.045 + bW, vpY);
+      skyCtx.lineTo(vpX - width * 0.11 + bW * 1.3, 0);
+      skyCtx.lineTo(vpX - width * 0.11, 0);
+      skyCtx.closePath();
+      skyCtx.fill();
+
+      skyCtx.beginPath();
+      skyCtx.moveTo(vpX + width * 0.045, vpY);
+      skyCtx.lineTo(vpX + width * 0.045 - bW, vpY);
+      skyCtx.lineTo(vpX + width * 0.11 - bW * 1.3, 0);
+      skyCtx.lineTo(vpX + width * 0.11, 0);
+      skyCtx.closePath();
+      skyCtx.fill();
+      skyCtx.restore();
+
+      skyCtx.fillStyle = 'rgba(18, 12, 34, 0.88)';
+      const bgTowers = [
+        [-0.18, 0.44, 0.046],
+        [-0.13, 0.52, 0.044],
+        [-0.085, 0.36, 0.042],
+        [0.045, 0.38, 0.042],
+        [0.088, 0.50, 0.044],
+        [0.135, 0.42, 0.046],
+      ];
+      for (const [rx, rh, rw] of bgTowers) {
+        const tx = vpX + rx * width;
+        const tw = rw * width;
+        const th = rh * height;
+        skyCtx.fillRect(tx, vpY - th, tw, th + 12);
+      }
+
+      const tScale = Math.min(width / 1440, height / 760);
+      const tw1 = 62 * tScale;
+      const tw2 = 96 * tScale;
+      const tw3 = 132 * tScale;
+      const topY = vpY - 470 * tScale;
+      const mid1Y = vpY - 340 * tScale;
+      const mid2Y = vpY - 180 * tScale;
+
+      const aAura = skyCtx.createRadialGradient(vpX, mid1Y + 45 * tScale, 6, vpX, mid1Y + 45 * tScale, 190 * tScale);
+      aAura.addColorStop(0, 'rgba(255, 42, 95, 0.32)');
+      aAura.addColorStop(0.55, 'rgba(184, 17, 44, 0.11)');
+      aAura.addColorStop(1, 'rgba(7, 5, 16, 0)');
+      skyCtx.fillStyle = aAura;
+      skyCtx.fillRect(vpX - 210 * tScale, Math.max(0, topY - 90 * tScale), 420 * tScale, 560 * tScale);
+
+      skyCtx.strokeStyle = 'rgba(185, 168, 255, 0.58)';
+      skyCtx.lineWidth = 1.4;
+      for (const ox of [-18 * tScale, 18 * tScale]) {
+        skyCtx.beginPath();
+        skyCtx.moveTo(vpX + ox, topY - 68 * tScale);
+        skyCtx.lineTo(vpX + ox, topY);
+        skyCtx.stroke();
+        skyCtx.fillStyle = 'rgba(255, 42, 95, 0.36)';
+        skyCtx.beginPath();
+        skyCtx.arc(vpX + ox, topY - 68 * tScale, 5.5, 0, Math.PI * 2);
+        skyCtx.fill();
+        skyCtx.fillStyle = '#ff2a5f';
+        skyCtx.beginPath();
+        skyCtx.arc(vpX + ox, topY - 68 * tScale, 2.2, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+
+      const tGrad = skyCtx.createLinearGradient(0, topY, 0, vpY);
+      tGrad.addColorStop(0, '#18112a');
+      tGrad.addColorStop(0.58, '#110c1e');
+      tGrad.addColorStop(1, '#2a1840');
+      skyCtx.fillStyle = tGrad;
+      skyCtx.fillRect(vpX - tw1 / 2, topY, tw1, mid1Y - topY);
+      skyCtx.fillRect(vpX - tw2 / 2, mid1Y, tw2, mid2Y - mid1Y);
+      skyCtx.fillRect(vpX - tw3 / 2, mid2Y, tw3, vpY - mid2Y + 8);
+
+      const drawEdge = (x, y1, y2, op) => {
+        skyCtx.strokeStyle = `rgba(255, 42, 95, ${(op * 0.28).toFixed(2)})`;
+        skyCtx.lineWidth = 6;
+        skyCtx.beginPath();
+        skyCtx.moveTo(x, y1);
+        skyCtx.lineTo(x, y2);
+        skyCtx.stroke();
+        skyCtx.strokeStyle = `rgba(255, 42, 95, ${op})`;
+        skyCtx.lineWidth = 1.8;
+        skyCtx.beginPath();
+        skyCtx.moveTo(x, y1);
+        skyCtx.lineTo(x, y2);
+        skyCtx.stroke();
+      };
+      drawEdge(vpX - tw1 / 2, topY + 2, mid1Y, 0.92);
+      drawEdge(vpX + tw1 / 2, topY + 2, mid1Y, 0.92);
+      drawEdge(vpX - tw2 / 2, mid1Y + 2, mid2Y, 0.80);
+      drawEdge(vpX + tw2 / 2, mid1Y + 2, mid2Y, 0.80);
+      drawEdge(vpX - tw3 / 2, mid2Y + 2, vpY, 0.64);
+      drawEdge(vpX + tw3 / 2, mid2Y + 2, vpY, 0.64);
+
+      const ey = topY + 54 * tScale;
+      const er = 14 * tScale;
+      skyCtx.fillStyle = 'rgba(255, 42, 95, 0.16)';
+      skyCtx.beginPath();
+      skyCtx.arc(vpX, ey, er * 1.4, 0, Math.PI * 2);
+      skyCtx.fill();
+      skyCtx.strokeStyle = '#ff2a5f';
+      skyCtx.lineWidth = 1.8;
+      skyCtx.beginPath();
+      skyCtx.arc(vpX, ey, er, 0, Math.PI * 2);
+      skyCtx.stroke();
+      skyCtx.fillStyle = '#ff2a5f';
+      skyCtx.beginPath();
+      skyCtx.arc(vpX, ey, 3.6 * tScale, 0, Math.PI * 2);
+      skyCtx.fill();
+      skyCtx.beginPath();
+      skyCtx.moveTo(vpX, ey - er * 0.72);
+      skyCtx.lineTo(vpX, ey + er * 0.72);
+      skyCtx.moveTo(vpX, ey);
+      skyCtx.lineTo(vpX - er * 0.55, ey - er * 0.4);
+      skyCtx.moveTo(vpX, ey);
+      skyCtx.lineTo(vpX + er * 0.55, ey - er * 0.4);
+      skyCtx.stroke();
+
+      const mist = skyCtx.createLinearGradient(0, vpY - 90, 0, vpY + 32);
+      mist.addColorStop(0, 'rgba(244, 169, 216, 0)');
+      mist.addColorStop(0.55, 'rgba(210, 174, 255, 0.26)');
+      mist.addColorStop(0.76, 'rgba(244, 169, 216, 0.34)');
+      mist.addColorStop(1, 'rgba(14, 10, 24, 0)');
+      skyCtx.fillStyle = mist;
+      skyCtx.fillRect(0, vpY - 90, width, 122);
+    }
 
     function resize() {
       width = window.innerWidth;
@@ -112,57 +367,477 @@
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sceneCanvas.width = canvas.width;
+      sceneCanvas.height = canvas.height;
+      if (sceneCtx) sceneCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bakeSkyBackdrop();
+      sceneDirty = true;
     }
 
-    function getPalette() {
-      const isLight = document.documentElement.classList.contains('light');
-      return isLight
-        ? { pink: '224, 18, 107', cyan: '0, 140, 168', glow: 0.6 }
-        : { pink: '255, 42, 133', cyan: '0, 240, 255', glow: 1 };
+    function renderNeoTokyoTo(g, inFreeview, now) {
+      const shakeX = inFreeview && boostLevel > 0.05 ? Math.sin(now * 0.055) * 2.5 * boostLevel : 0;
+      const shakeY = inFreeview && boostLevel > 0.05 ? Math.cos(now * 0.07) * 1.8 * boostLevel : 0;
+      const lookScale = inFreeview ? 1 : 0.38;
+
+      const vpX = width * 0.5 + panX * lookScale + shakeX;
+      const vpY = height * HORIZON_RATIO + panY * lookScale + shakeY;
+      const focal = Math.min(width, height * 1.55) * (0.43 - boostLevel * 0.05);
+      const camY = 1.15;
+
+      const proj = (wx, wy, wz) => ({
+        x: vpX + (wx / wz) * focal,
+        y: vpY - ((wy - camY) / wz) * focal,
+      });
+
+      g.drawImage(skyCanvas, 0, 0, width, height);
+
+      const roadGrad = g.createLinearGradient(0, vpY, 0, height);
+      roadGrad.addColorStop(0, '#2a1840');
+      roadGrad.addColorStop(0.28, '#140e24');
+      roadGrad.addColorStop(1, '#08060f');
+      g.fillStyle = roadGrad;
+      g.fillRect(0, vpY, width, height - vpY + 2);
+
+      const drawRoadLine = (wx, rgba, lw, dashed) => {
+        const pFar = proj(wx, 0, Z_FAR);
+        const pNear = proj(wx, 0, 1.1);
+        g.strokeStyle = rgba;
+        g.lineWidth = lw;
+        if (dashed) {
+          g.setLineDash([16, 20]);
+          g.lineDashOffset = -(worldZ * 34);
+        }
+        g.beginPath();
+        g.moveTo(pFar.x, pFar.y);
+        g.lineTo(pNear.x, pNear.y);
+        g.stroke();
+        if (dashed) g.setLineDash([]);
+      };
+      drawRoadLine(-3.55, 'rgba(185, 168, 255, 0.45)', 1.5, false);
+      drawRoadLine(3.55, 'rgba(244, 169, 216, 0.45)', 1.5, false);
+      drawRoadLine(-1.75, 'rgba(158, 247, 184, 0.24)', 1.1, true);
+      drawRoadLine(1.75, 'rgba(158, 247, 184, 0.24)', 1.1, true);
+      drawRoadLine(-0.11, 'rgba(244, 169, 216, 0.58)', 1.5, false);
+      drawRoadLine(0.11, 'rgba(244, 169, 216, 0.58)', 1.5, false);
+
+      const active = buildings.map((b) => {
+        let zF = b.zBase - worldZ;
+        while (zF < Z_NEAR) zF += Z_SPAN;
+        while (zF >= Z_FAR) zF -= Z_SPAN;
+        return { b, zF, zB: zF + b.depth };
+      });
+      active.sort((a, b) => b.zF - a.zF);
+
+      const drawSkybridge = (zF, yBot, yTop, fogAlpha, withTrain) => {
+        const bL0 = proj(-4.4, yBot, zF);
+        const bL1 = proj(-4.4, yTop, zF);
+        const bR1 = proj(4.4, yTop, zF);
+        const bR0 = proj(4.4, yBot, zF);
+        const brOp = Math.min(1, fogAlpha * 1.15);
+
+        if (withTrain) {
+          const tL0 = proj(-2.0, yTop, zF);
+          const tL1 = proj(-1.75, yTop + 0.62, zF);
+          const tR1 = proj(1.75, yTop + 0.62, zF);
+          const tR0 = proj(2.0, yTop, zF);
+          g.fillStyle = `rgba(20, 14, 34, ${brOp.toFixed(2)})`;
+          g.beginPath();
+          g.moveTo(tL0.x, tL0.y);
+          g.lineTo(tL1.x, tL1.y);
+          g.lineTo(tR1.x, tR1.y);
+          g.lineTo(tR0.x, tR0.y);
+          g.closePath();
+          g.fill();
+
+          g.fillStyle = `rgba(${pal.mint}, ${(0.82 * brOp).toFixed(2)})`;
+          for (let w = -1.45; w <= 1.05; w += 0.62) {
+            const w1 = proj(w, yTop + 0.18, zF);
+            const w2 = proj(w + 0.38, yTop + 0.42, zF);
+            g.fillRect(w1.x, w2.y, w2.x - w1.x, w1.y - w2.y);
+          }
+        }
+
+        g.fillStyle = `rgba(12, 9, 22, ${brOp.toFixed(2)})`;
+        g.beginPath();
+        g.moveTo(bL0.x, bL0.y);
+        g.lineTo(bL1.x, bL1.y);
+        g.lineTo(bR1.x, bR1.y);
+        g.lineTo(bR0.x, bR0.y);
+        g.closePath();
+        g.fill();
+
+        g.strokeStyle = `rgba(${pal.mint}, ${(0.64 * brOp).toFixed(2)})`;
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.moveTo(bL1.x, bL1.y);
+        g.lineTo(bR1.x, bR1.y);
+        g.stroke();
+
+        g.strokeStyle = `rgba(${pal.pink}, ${(0.76 * brOp).toFixed(2)})`;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(bL0.x, bL0.y);
+        g.lineTo(bR0.x, bR0.y);
+        g.stroke();
+      };
+
+      for (const { b, zF, zB } of active) {
+        const depthT = Math.max(0, Math.min(1, (zF - Z_NEAR) / (Z_FAR - Z_NEAR)));
+        const fogAlpha = Math.max(0, Math.min(1, 1 - depthT * 0.92));
+        if (fogAlpha <= 0.03) continue;
+
+        const s = b.side;
+        const xi = s * b.xInner;
+        const xo = s * (b.xInner + b.width);
+
+        if (b.hasLowBridge && zF > 4.2 && zF < 22.0) {
+          drawSkybridge(zF, 5.2, 5.95, fogAlpha, true);
+        }
+        if (b.hasHighBridge && zF > 5.0 && zF < 23.0) {
+          drawSkybridge(zF, 11.4, 12.25, fogAlpha, false);
+        }
+
+        if (b.hasCable && zF > 3.0 && zF < 20.0) {
+          for (const cy of [7.8, 12.6]) {
+            const cL = proj(-4.1, cy, zF);
+            const cR = proj(4.1, cy - 0.35, zF);
+            const cMid = proj(0, cy - 1.35, zF);
+            g.strokeStyle = `rgba(${pal.violet}, ${(0.24 * fogAlpha).toFixed(2)})`;
+            g.lineWidth = 1;
+            g.beginPath();
+            g.moveTo(cL.x, cL.y);
+            g.quadraticCurveTo(cMid.x, cMid.y, cR.x, cR.y);
+            g.stroke();
+          }
+        }
+
+        const refNear = proj(s * 2.55, 0, zF);
+        const refFar = proj(s * 2.55, 0, zB);
+        const refW = Math.max(7, (focal / zF) * 0.78);
+        g.fillStyle = `rgba(${pal[b.signKey]}, ${(0.22 * fogAlpha).toFixed(3)})`;
+        g.beginPath();
+        g.moveTo(refNear.x - refW, refNear.y);
+        g.lineTo(refFar.x - refW * 0.55, refFar.y);
+        g.lineTo(refFar.x + refW * 0.55, refFar.y);
+        g.lineTo(refNear.x + refW, refNear.y);
+        g.closePath();
+        g.fill();
+
+        const pBF = proj(xi, 0, zF);
+        const pTF = proj(xi, b.height, zF);
+        const pTB = proj(xi, b.height, zB);
+        const pBB = proj(xi, 0, zB);
+        const pOFB = proj(xo, 0, zF);
+        const pOFT = proj(xo, b.height, zF);
+
+        const wallR = Math.round(23 + depthT * 24);
+        const wallG = Math.round(17 + depthT * 16);
+        const wallB = Math.round(40 + depthT * 28);
+        g.fillStyle = `rgb(${wallR}, ${wallG}, ${wallB})`;
+        g.beginPath();
+        g.moveTo(pBF.x, pBF.y);
+        g.lineTo(pTF.x, pTF.y);
+        g.lineTo(pTB.x, pTB.y);
+        g.lineTo(pBB.x, pBB.y);
+        g.closePath();
+        g.fill();
+
+        const sf0F = proj(xi, 0.08, zF + 0.08);
+        const sf1F = proj(xi, 1.35, zF + 0.08);
+        const sf1B = proj(xi, 1.35, zB - 0.12);
+        const sf0B = proj(xi, 0.08, zB - 0.12);
+        g.fillStyle = `rgba(${pal[b.accentKey]}, ${(0.26 * fogAlpha).toFixed(2)})`;
+        g.beginPath();
+        g.moveTo(sf0F.x, sf0F.y);
+        g.lineTo(sf1F.x, sf1F.y);
+        g.lineTo(sf1B.x, sf1B.y);
+        g.lineTo(sf0B.x, sf0B.y);
+        g.closePath();
+        g.fill();
+
+        const aw0F = proj(xi, 1.35, zF + 0.05);
+        const aw1F = proj(xi, 1.56, zF + 0.05);
+        const aw1B = proj(xi, 1.56, zB - 0.08);
+        const aw0B = proj(xi, 1.35, zB - 0.08);
+        g.fillStyle = `rgba(${pal[b.accentKey]}, ${(0.84 * fogAlpha).toFixed(2)})`;
+        g.beginPath();
+        g.moveTo(aw0F.x, aw0F.y);
+        g.lineTo(aw1F.x, aw1F.y);
+        g.lineTo(aw1B.x, aw1B.y);
+        g.lineTo(aw0B.x, aw0B.y);
+        g.closePath();
+        g.fill();
+
+        if (zF < 20) {
+          const dz = (zB - zF) / 4;
+          for (let r = 0; r < b.winMask.length; r++) {
+            const wy0 = 2.0 + r * 1.35;
+            if (wy0 + 0.5 > b.height) break;
+            const testP = proj(xi, wy0, zF);
+            if (testP.y < -30) break;
+            const row = b.winMask[r];
+            for (let c = 0; c < 4; c++) {
+              const colKey = row[c];
+              if (!colKey) continue;
+              const wz1 = zF + c * dz + dz * 0.18;
+              const wz2 = zF + (c + 1) * dz - dz * 0.18;
+              const w1 = proj(xi, wy0, wz1);
+              const w2 = proj(xi, wy0 + 0.48, wz1);
+              const w3 = proj(xi, wy0 + 0.48, wz2);
+              const w4 = proj(xi, wy0, wz2);
+              g.fillStyle = `rgba(${pal[colKey]}, ${(0.56 * fogAlpha).toFixed(2)})`;
+              g.beginPath();
+              g.moveTo(w1.x, w1.y);
+              g.lineTo(w2.x, w2.y);
+              g.lineTo(w3.x, w3.y);
+              g.lineTo(w4.x, w4.y);
+              g.closePath();
+              g.fill();
+            }
+          }
+        }
+
+        if (zF < 21) {
+          const adZ1 = zF + b.depth * 0.15;
+          const adZ2 = zF + b.depth * 0.85;
+          const a1 = proj(xi, 2.2, adZ1);
+          const a2 = proj(xi, 3.25, adZ1);
+          const a3 = proj(xi, 3.25, adZ2);
+          const a4 = proj(xi, 2.2, adZ2);
+          g.fillStyle = `rgba(${pal[b.wallAdKey]}, ${(0.34 * fogAlpha).toFixed(2)})`;
+          g.beginPath();
+          g.moveTo(a1.x, a1.y);
+          g.lineTo(a2.x, a2.y);
+          g.lineTo(a3.x, a3.y);
+          g.lineTo(a4.x, a4.y);
+          g.closePath();
+          g.fill();
+          g.strokeStyle = `rgba(${pal[b.wallAdKey]}, ${(0.88 * fogAlpha).toFixed(2)})`;
+          g.lineWidth = Math.max(0.8, 1.8 * fogAlpha);
+          g.stroke();
+        }
+
+        const frR = Math.round(13 + depthT * 20);
+        const frG = Math.round(10 + depthT * 14);
+        const frB = Math.round(24 + depthT * 26);
+        g.fillStyle = `rgb(${frR}, ${frG}, ${frB})`;
+        g.beginPath();
+        g.moveTo(pOFB.x, pOFB.y);
+        g.lineTo(pOFT.x, pOFT.y);
+        g.lineTo(pTF.x, pTF.y);
+        g.lineTo(pBF.x, pBF.y);
+        g.closePath();
+        g.fill();
+
+        g.strokeStyle = `rgba(${pal[b.accentKey]}, ${(0.80 * fogAlpha).toFixed(2)})`;
+        g.lineWidth = Math.max(1, 2.1 * fogAlpha);
+        g.beginPath();
+        g.moveTo(pBF.x, pBF.y);
+        g.lineTo(pTF.x, pTF.y);
+        g.stroke();
+
+        const drawBladeSign = (zS, y0, h, w, rgbKey, label, isCrimson) => {
+          const xWall = xi;
+          const xOut = s * (b.xInner - w);
+          const p0 = proj(xWall, y0, zS);
+          const p1 = proj(xOut, y0 + h, zS);
+          const sx = Math.min(p0.x, p1.x);
+          const sy = Math.min(p0.y, p1.y);
+          const sw = Math.abs(p1.x - p0.x);
+          const sh = Math.abs(p1.y - p0.y);
+          if (sw < 3 || sh < 10 || sy + sh < -20 || sy > height + 20) return;
+
+          const rgb = pal[rgbKey];
+          const pad = Math.max(4, sw * 0.4);
+          g.fillStyle = `rgba(${rgb}, ${(0.18 * fogAlpha).toFixed(3)})`;
+          g.fillRect(sx - pad, sy - pad * 0.55, sw + pad * 2, sh + pad * 1.1);
+
+          if (isCrimson) {
+            g.fillStyle = `rgba(14, 7, 16, ${(0.92 * fogAlpha).toFixed(2)})`;
+            g.fillRect(sx, sy, sw, sh);
+            g.strokeStyle = `rgba(${rgb}, ${(0.95 * fogAlpha).toFixed(2)})`;
+            g.lineWidth = Math.max(1.2, sw * 0.08);
+            g.strokeRect(sx, sy, sw, sh);
+          } else {
+            g.fillStyle = `rgba(${rgb}, ${(0.88 * fogAlpha).toFixed(2)})`;
+            g.fillRect(sx, sy, sw, sh);
+            g.strokeStyle = `rgba(255, 255, 255, ${(0.75 * fogAlpha).toFixed(2)})`;
+            g.lineWidth = Math.max(0.8, sw * 0.05);
+            g.strokeRect(sx, sy, sw, sh);
+          }
+
+          if (sw >= 11 && sh >= 38) {
+            const chars = Array.from(label);
+            const fontSize = Math.min(sw * 0.68, (sh * 0.82) / chars.length);
+            if (fontSize >= 7) {
+              g.font = `700 ${Math.round(fontSize)}px Saira, sans-serif`;
+              g.textAlign = 'center';
+              g.textBaseline = 'middle';
+              g.fillStyle = isCrimson
+                ? `rgba(${rgb}, ${(0.96 * fogAlpha).toFixed(2)})`
+                : `rgba(12, 8, 22, ${(0.88 * fogAlpha).toFixed(2)})`;
+              const stepY = (sh * 0.84) / chars.length;
+              const startY = sy + sh * 0.08 + stepY * 0.5;
+              for (let k = 0; k < chars.length; k++) {
+                g.fillText(chars[k], sx + sw * 0.5, startY + k * stepY);
+              }
+            }
+          }
+        };
+
+        if (b.hasHighSign && zF < 21) {
+          drawBladeSign(zF + b.depth * 0.72, b.sign3Y, b.sign3H, b.signW * 0.88, b.sign3Key, b.sign3Text, false);
+        }
+        if (zF < 19) {
+          drawBladeSign(zF + b.depth * 0.44, b.sign2Y, b.sign2H, b.signW * 0.78, b.sign2Key, b.sign2Text, b.sign2Key === 'crimson');
+        }
+        drawBladeSign(zF + 0.14, b.signY, b.signH, b.signW, b.signKey, b.signText, b.signKey === 'crimson');
+
+        if (zF < 21) {
+          const lpB = proj(s * 3.45, 0, zF + 0.1);
+          const lpT = proj(s * 3.45, 1.95, zF + 0.1);
+          const lpA = proj(s * 2.9, 2.02, zF + 0.1);
+          g.strokeStyle = `rgba(156, 148, 178, ${(0.52 * fogAlpha).toFixed(2)})`;
+          g.lineWidth = Math.max(1, 1.7 * fogAlpha);
+          g.beginPath();
+          g.moveTo(lpB.x, lpB.y);
+          g.lineTo(lpT.x, lpT.y);
+          g.lineTo(lpA.x, lpA.y);
+          g.stroke();
+
+          const lampR = Math.max(2.6, (focal / zF) * 0.11);
+          g.fillStyle = `rgba(${pal[b.accentKey]}, ${(0.11 * fogAlpha).toFixed(3)})`;
+          g.beginPath();
+          g.arc(lpA.x, lpA.y, lampR * 2.8, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = `rgba(${pal[b.accentKey]}, ${(0.28 * fogAlpha).toFixed(3)})`;
+          g.beginPath();
+          g.arc(lpA.x, lpA.y, lampR * 1.45, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = `rgba(255, 255, 255, ${(0.94 * fogAlpha).toFixed(2)})`;
+          g.beginPath();
+          g.arc(lpA.x, lpA.y, lampR * 0.55, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
     }
+
+    function drawNeoTokyoScene(inFreeview, dt, now) {
+      const targetBoost = inFreeview && boostHeld ? 1 : 0;
+      boostLevel += (targetBoost - boostLevel) * Math.min(1, dt * 6.5);
+
+      const dPanX = targetPanX - panX;
+      const dPanY = targetPanY - panY;
+      const panMoving = Math.abs(dPanX) > 0.08 || Math.abs(dPanY) > 0.08;
+      panX += dPanX * Math.min(1, dt * 4.5);
+      panY += dPanY * Math.min(1, dt * 4.5);
+
+      if (inFreeview && !reducedMotion) {
+        worldZ = (worldZ + (3.2 + boostLevel * 9.8) * dt) % Z_SPAN;
+        renderNeoTokyoTo(ctx, true, now);
+        sceneDirty = true;
+
+        const vpX = width * 0.5 + panX;
+        const vpY = height * HORIZON_RATIO + panY;
+        const speedMult = 1 + boostLevel * 3.4;
+        for (const st of speedLines) {
+          const prevZ = st.z;
+          st.z -= st.speed * speedMult * dt;
+          if (st.z <= 0.06) {
+            st.z = 0.85 + Math.random() * 0.2;
+            continue;
+          }
+          const sc1 = 0.16 / st.z;
+          const sc2 = 0.16 / Math.min(1.05, prevZ + (0.04 + boostLevel * 0.14) * st.speed);
+          const x1 = vpX + st.x * width * sc1;
+          const y1 = vpY + st.y * height * sc1;
+          const x2 = vpX + st.x * width * sc2;
+          const y2 = vpY + st.y * height * sc2;
+          const prox = Math.max(0, Math.min(1, 1 - st.z));
+          ctx.strokeStyle = `rgba(${pal[st.colorKey]}, ${(prox * (0.26 + boostLevel * 0.45)).toFixed(2)})`;
+          ctx.lineWidth = Math.max(1, prox * (1.5 + boostLevel * 1.4));
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+      } else {
+        if ((sceneDirty || panMoving) && sceneCtx) {
+          renderNeoTokyoTo(sceneCtx, false, now);
+          sceneDirty = false;
+        }
+        ctx.drawImage(sceneCanvas, 0, 0, width, height);
+      }
+    }
+
+    let lastNow = performance.now();
 
     function draw(now) {
-      ctx.clearRect(0, 0, width, height);
-      const pal = getPalette();
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+      lastNow = now;
 
+      const inDream = document.documentElement.classList.contains('lunar-dream');
+      const inFreeview = document.documentElement.classList.contains('freeview-active');
+
+      drawNeoTokyoScene(inFreeview && !inDream, dt, now);
+
+      if (!inDream) {
+        const rainAlpha = inFreeview ? 0.34 : isHome ? 0.22 : 0.12;
+        ctx.lineWidth = 1;
+        for (const r of rainDrops) {
+          if (!reducedMotion) {
+            r.y += r.speed * (inFreeview ? 1 + boostLevel * 1.5 : 1) * dt;
+            r.x -= 0.045 * dt;
+            if (r.y > 1.05) {
+              r.y = -0.05;
+              r.x = Math.random();
+            }
+            if (r.x < -0.05) r.x = 1.05;
+          }
+          const rx = r.x * width;
+          const ry = r.y * height;
+          ctx.strokeStyle = `rgba(${pal[r.tint]}, ${rainAlpha})`;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 2, ry + r.len);
+          ctx.stroke();
+        }
+      }
+
+      const strandScale = inFreeview ? 0.32 : 1;
       for (const s of strands) {
         const t = reducedMotion ? 0 : now * s.speed + s.phase;
         const startY = height * s.y1;
         const endY = height * s.y2;
-
-        let cp1x = width * 0.33;
+        const cp1x = width * 0.33;
         let cp1y = startY + Math.sin(t) * s.amp;
-        let cp2x = width * 0.68;
+        const cp2x = width * 0.68;
         let cp2y = endY + Math.cos(t * 0.85) * s.amp;
 
         let boost = 0;
         if (mouse.active) {
           const midY = (startY + endY) * 0.5;
           const distY = Math.abs(mouse.y - midY);
-          if (distY < 260) {
-            const pull = (1 - distY / 260) * 58;
+          if (distY < 240) {
+            const pull = (1 - distY / 240) * 52;
             const dir = mouse.y > midY ? 1 : -1;
             cp1y += dir * pull * (1 - Math.abs(mouse.x / width - 0.33));
             cp2y += dir * pull * (1 - Math.abs(mouse.x / width - 0.68));
-            boost = (1 - distY / 260) * 0.35;
+            boost = (1 - distY / 240) * 0.35;
           }
         }
 
         const rgb = pal[s.colorKey];
-        const alpha = Math.min(0.85, (s.alpha + boost) * pal.glow);
-
-        ctx.save();
+        const alpha = Math.min(0.85, (s.alpha + boost) * strandScale);
         ctx.beginPath();
         ctx.moveTo(-20, startY);
         ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, width + 20, endY);
-        ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
-        ctx.lineWidth = s.width + boost * 1.1;
-        if (boost > 0.05) {
-          ctx.shadowColor = `rgba(${rgb}, 0.75)`;
-          ctx.shadowBlur = 12;
-        }
+        ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.28).toFixed(2)})`;
+        ctx.lineWidth = s.width * 3.2;
         ctx.stroke();
-        ctx.restore();
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = s.width + boost;
+        ctx.stroke();
       }
 
       for (let i = slashes.length - 1; i >= 0; i--) {
@@ -172,25 +847,32 @@
           slashes.splice(i, 1);
           continue;
         }
-        const alpha = (1 - age) * 0.9;
-        const len = sl.len * (0.45 + age * 0.75);
+        const alpha = (1 - age) * 0.92;
+        const len = sl.len * (0.45 + age * 0.8);
         const dx = Math.cos(sl.angle) * len;
         const dy = Math.sin(sl.angle) * len;
-
-        ctx.save();
         const grad = ctx.createLinearGradient(sl.x - dx, sl.y - dy, sl.x + dx, sl.y + dy);
-        grad.addColorStop(0, `rgba(${pal.cyan}, 0)`);
-        grad.addColorStop(0.5, `rgba(${pal.pink}, ${alpha})`);
-        grad.addColorStop(1, `rgba(${pal.cyan}, 0)`);
+        grad.addColorStop(0, `rgba(${pal.pink}, 0)`);
+        grad.addColorStop(0.35, `rgba(${pal.pink}, ${alpha})`);
+        grad.addColorStop(0.65, `rgba(${pal.violet}, ${alpha})`);
+        grad.addColorStop(0.85, `rgba(${pal.mint}, ${(alpha * 0.9).toFixed(2)})`);
+        grad.addColorStop(1, `rgba(${pal.mint}, 0)`);
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2 * (1 - age * 0.6);
-        ctx.shadowColor = `rgba(${pal.pink}, 0.85)`;
-        ctx.shadowBlur = 14;
+        ctx.lineWidth = 2.2 * (1 - age * 0.55);
         ctx.beginPath();
         ctx.moveTo(sl.x - dx, sl.y - dy);
         ctx.quadraticCurveTo(sl.x, sl.y + sl.curve, sl.x + dx, sl.y + dy);
         ctx.stroke();
-        ctx.restore();
+      }
+
+      if (inDream && !reducedMotion) {
+        starSpawnAcc += dt;
+        while (starSpawnAcc >= 0.11) {
+          starSpawnAcc -= 0.11;
+          if (stars.length < 48) spawnShootingStar();
+        }
+      } else {
+        starSpawnAcc = 0;
       }
 
       for (let i = stars.length - 1; i >= 0; i--) {
@@ -202,20 +884,38 @@
         }
         st.x += st.vx;
         st.y += st.vy;
-        const alpha = Math.sin(age * Math.PI) * 0.95;
+        const alpha = Math.sin(age * Math.PI);
+        const tailX = st.x - st.vx * st.tail;
+        const tailY = st.y - st.vy * st.tail;
 
-        ctx.save();
-        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 12, st.y - st.vy * 12);
-        grad.addColorStop(0, `rgba(${pal.cyan}, ${alpha})`);
-        grad.addColorStop(0.4, `rgba(${pal.pink}, ${alpha * 0.6})`);
-        grad.addColorStop(1, `rgba(${pal.cyan}, 0)`);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.8;
+        const haloGrad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        haloGrad.addColorStop(0, `rgba(${st.headRgb}, ${(alpha * 0.48).toFixed(3)})`);
+        haloGrad.addColorStop(0.45, `rgba(${pal.violet}, ${(alpha * 0.24).toFixed(3)})`);
+        haloGrad.addColorStop(1, `rgba(${pal.pink}, 0)`);
+        ctx.strokeStyle = haloGrad;
+        ctx.lineWidth = st.width * 3.2;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(st.x, st.y);
-        ctx.lineTo(st.x - st.vx * 12, st.y - st.vy * 12);
+        ctx.lineTo(tailX, tailY);
         ctx.stroke();
-        ctx.restore();
+
+        const coreGrad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        coreGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+        coreGrad.addColorStop(0.28, `rgba(${st.headRgb}, ${(alpha * 0.95).toFixed(3)})`);
+        coreGrad.addColorStop(0.68, `rgba(${pal.pink}, ${(alpha * 0.55).toFixed(3)})`);
+        coreGrad.addColorStop(1, `rgba(${pal.pink}, 0)`);
+        ctx.strokeStyle = coreGrad;
+        ctx.lineWidth = st.width;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.96).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.width * 0.95, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       if (!reducedMotion) {
@@ -227,14 +927,14 @@
     resize();
 
     if (reducedMotion) {
-      draw(0);
+      draw(performance.now());
     } else {
       rafId = requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', () => {
       resize();
-      if (reducedMotion) draw(0);
+      if (reducedMotion) draw(performance.now());
     });
 
     window.addEventListener(
@@ -243,12 +943,41 @@
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         mouse.active = true;
+        if (width > 0 && height > 0) {
+          targetPanX = (0.5 - e.clientX / width) * 56;
+          targetPanY = (0.5 - e.clientY / height) * 32;
+        }
       },
       { passive: true },
     );
 
     window.addEventListener('mouseleave', () => {
       mouse.active = false;
+      targetPanX = 0;
+      targetPanY = 0;
+      boostHeld = false;
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!document.documentElement.classList.contains('freeview-active')) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest('#freeview-hud')) return;
+      boostHeld = true;
+    });
+    window.addEventListener('pointerup', () => {
+      boostHeld = false;
+    });
+    window.addEventListener('pointercancel', () => {
+      boostHeld = false;
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.documentElement.classList.contains('freeview-active')) {
+        e.preventDefault();
+        boostHeld = true;
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') boostHeld = false;
     });
 
     document.addEventListener('click', (e) => {
@@ -256,7 +985,7 @@
       const target = e.target;
       if (
         target instanceof Element &&
-        target.closest('a, button, input, select, textarea, .prose-cyber, .hud-panel, .cyber-card, header')
+        target.closest('a, button, input, select, textarea, .prose-cyber, .hud-panel, .cyber-card, header, #lucy-breach-stage, #freeview-hud')
       ) {
         return;
       }
@@ -264,7 +993,7 @@
         x: e.clientX,
         y: e.clientY,
         angle: -0.35 + (Math.random() - 0.5) * 0.5,
-        len: 75 + Math.random() * 55,
+        len: 78 + Math.random() * 58,
         curve: (Math.random() - 0.5) * 28,
         born: performance.now(),
         life: 340,
@@ -273,17 +1002,10 @@
 
     window.addEventListener('lucy:shooting-stars', () => {
       if (reducedMotion) return;
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 18; i++) {
         setTimeout(() => {
-          stars.push({
-            x: width * (0.35 + Math.random() * 0.65),
-            y: height * (0.04 + Math.random() * 0.35),
-            vx: -(6 + Math.random() * 5),
-            vy: 2.5 + Math.random() * 2.5,
-            born: performance.now(),
-            life: 1100 + Math.random() * 600,
-          });
-        }, i * 210);
+          spawnShootingStar();
+        }, i * 70);
       }
     });
 
@@ -293,8 +1015,10 @@
         cancelAnimationFrame(rafId);
         rafId = 0;
       } else if (!document.hidden && !rafId) {
+        lastNow = performance.now();
         rafId = requestAnimationFrame(draw);
       }
     });
   })();
 </script>
+

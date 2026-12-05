@@ -1,15 +1,15 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { sortPosts } from '../utils/posts';
+import { getPostLang, normalizePostId, sortPosts } from '../utils/posts';
 
 export const GET: APIRoute = async () => {
   const posts = sortPosts(await getCollection('posts'));
 
   const index = posts.map((post) => ({
-    slug: post.id,
+    slug: normalizePostId(post.id),
     title: post.data.title,
     description: post.data.description,
-    lang: post.data.lang,
+    lang: getPostLang(post),
     category: post.data.category,
     tags: post.data.tags,
     ctf: post.data.ctf ?? '',

@@ -4,14 +4,14 @@
 <div
   id="netrunner-gate"
   class="fixed inset-0 z-50 flex items-center justify-center px-4 backdrop-blur-md"
-  style="background: rgba(7, 8, 15, 0.86);"
+  style="background: radial-gradient(circle at 50% 45%, rgba(185, 168, 255, 0.12), rgba(7, 6, 11, 0.92) 65%);"
   role="dialog"
   aria-modal="true"
   aria-labelledby="gate-title"
 >
   <div class="hud-panel w-full max-w-md p-6 sm:p-7" style="background: var(--surface-solid);">
     <div class="mb-4 flex items-center justify-between gap-2 border-b pb-3 font-mono text-[0.7rem]" style="border-color: var(--border-subtle);">
-      <span class="flex items-center gap-2 font-bold" style="color: var(--cyan);">
+      <span class="flex items-center gap-2 font-bold" style="color: var(--violet);">
         <span class="inline-block h-2 w-2" style="background: var(--pink); box-shadow: 0 0 8px var(--pink);"></span>
         NEURAL_LINK // GATE
       </span>
@@ -27,9 +27,9 @@
     </h2>
 
     <div class="mt-3 space-y-1 font-mono text-xs" style="color: var(--text-muted);">
-      <p>&gt; target: <span style="color: var(--cyan);">kitnee.github.io</span></p>
+      <p>&gt; target: <span style="color: var(--mint);">kitnee.github.io</span></p>
       <p>&gt; ice_check: <span id="gate-status-text" style="color: var(--pink);">AWAITING_JACK_IN</span></p>
-      <p id="gate-role-line" class="hidden">&gt; assigned_id: <strong id="gate-role-value" style="color: var(--yellow);"></strong></p>
+      <p id="gate-role-line" class="hidden">&gt; assigned_id: <strong id="gate-role-value" style="color: var(--violet);"></strong></p>
     </div>
 
     <div class="mt-6">
@@ -37,12 +37,12 @@
         id="gate-jackin-btn"
         type="button"
         class="chamfer-sm relative w-full cursor-pointer overflow-hidden border py-3 font-mono text-xs font-bold uppercase tracking-widest transition-colors"
-        style="border-color: var(--yellow); background: var(--surface-2); color: var(--text);"
+        style="border-color: var(--violet); background: var(--surface-2); color: var(--text);"
       >
         <span
           id="gate-progress-bar"
           class="pointer-events-none absolute inset-y-0 left-0 w-0 transition-[width] duration-75"
-          style="background: var(--yellow);"
+          style="background: linear-gradient(90deg, var(--pink), var(--violet), var(--mint));"
         ></span>
         <span id="gate-btn-label" class="relative z-10 mix-blend-difference text-white">
           JACK IN // VERIFY HUMAN

@@ -137,6 +137,7 @@ import { UI } from '../config/site';
 
       const items = await loadIndex();
       const matched = items.filter((item) => {
+        if (item.lang !== lang) return false;
         const hay = `${item.title} ${item.description} ${item.tags.join(' ')} ${item.ctf || ''} ${item.excerpt}`.toLowerCase();
         return hay.includes(q);
       });
@@ -153,10 +154,9 @@ import { UI } from '../config/site';
         .slice(0, 8)
         .map(
           (item) => `
-          <a href="/posts/${encodeURIComponent(item.slug)}/" class="block border p-3 transition-colors hover:border-[var(--cyan)]" style="border-color: var(--border-subtle); background: var(--surface);">
+          <a href="/posts/${item.slug.split('/').map(encodeURIComponent).join('/')}/" class="block border p-3 transition-colors hover:border-[var(--cyan)]" style="border-color: var(--border-subtle); background: var(--surface);">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-sm" style="color: var(--text);">${escapeHtml(item.title)}</span>
-              <span class="shrink-0 font-mono text-[0.65rem] uppercase px-1.5 py-0.5" style="background: var(--pink-soft); color: var(--pink);">${escapeHtml(item.lang)}</span>
             </div>
             <p class="mt-1 line-clamp-1 text-xs" style="color: var(--text-muted);">${escapeHtml(item.description)}</p>
           </a>
@@ -214,7 +214,10 @@ import { UI } from '../config/site';
       }
     });
 
-    window.addEventListener('kitnee:lang-change', syncCopy);
+    window.addEventListener('kitnee:lang-change', () => {
+      syncCopy();
+      if (input && input.value.trim()) renderResults(input.value);
+    });
     syncCopy();
   })();
 </script>

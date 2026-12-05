@@ -23,30 +23,29 @@ export interface AchievementItem {
 
 export const SITE = {
   handle: 'kitnee',
-  title: 'KITNEE // NETRUNNER LOGS',
   url: 'https://kitnee.github.io',
   description: {
-    vi: 'Kho lưu trữ CTF write-ups và phân tích forensics artifacts của kítnê.',
-    en: 'A living archive of CTF write-ups and forensics artifacts analysis by kitnee.',
+    vi: 'Blog cá nhân và Write-ups các giải CTF mà mình đã tham gia.',
+    en: 'A personal blog aka a living archive of CTF write-ups by kitnee.',
   },
   terminal: {
     prompt: 'netdive:~$',
     tagline: {
-      vi: 'Kho lưu trữ CTF write-ups và phân tích forensics artifacts của kítnê.',
-      en: 'A living archive of CTF write-ups and forensics artifacts analysis by kitnee.',
+      vi: 'As my mentor said: "Có biết dùng máy tính không?".',
+      en: 'Let\'s see if you know how to use a computer.',
     },
-    status: 'ICE_BREAKER // ONLINE',
-    sector: 'NIGHT_CITY // LUNA_LINK',
+    status: 'ONLINE',
+    sector: 'NIGHT_CITY',
   },
   about: {
     short: {
-      vi: 'Mình là kitnee - sinh viên IT-EP K69 tại SoICT, ĐH Bách khoa Hà Nội. Mảng yêu thích chính là Digital Forensics & Incident Response (DFIR).',
-      en: 'I\'m kitnee - IT-EP K69 at SoICT, Hanoi University of Science and Technology, obsessed with Digital Forensics & Incident Response (DFIR).',
+      vi: 'Mình là kitnee - sinh viên IT-EP K69 tại SoICT, ĐH Bách khoa Hà Nội.',
+      en: 'I\'m kitnee - IT-EP K69 at SoICT, Hanoi University of Science and Technology.',
     },
     intro: {
       vi: [
         'Bonjour, mình là kitnee.',
-        'Mình là thành viên của lớp IT-EP K69 tại Trường Công nghệ Thông tin và Truyền thông (SoICT), Đại học Bách khoa Hà Nội. Niềm đam mê chính của mình là Digital Forensics & Incident Response (DFIR).',
+        'Mình là thành viên của lớp IT-EP K69 tại Trường Công nghệ Thông tin và Truyền thông (SoICT), Đại học Bách khoa Hà Nội. Mảng chính mình tập trung vào là Digital Forensics & Incident Response (DFIR).',
         'Blog này là nơi lưu trữ các bài CTF write-ups, phân tích forensics artifacts và những ghi chú bảo mật trong quá trình học tập của mình.',
       ],
       en: [
@@ -57,8 +56,8 @@ export const SITE = {
     },
     focus: ['Digital Forensics', 'Incident Response', 'Malware Analysis', 'Threat Intelligence'],
     interests: {
-      vi: ['ngủ', 'LiQi mobile', 'Matcha-enjoyer', 'Manga & Anime lover'],
-      en: ['sleep', 'Arena of Valor', 'Matcha-enjoyer', 'Manga & Anime lover'],
+      vi: ['aespa', 'LiQi', 'Matcha-enjoyer', 'ngủ'],
+      en: ['aespa', 'Arena of Valor', 'Matcha-enjoyer', 'sleep'],
     },
   },
   timeline: [
@@ -70,8 +69,8 @@ export const SITE = {
         en: 'BKSEC Member',
       },
       note: {
-        vi: 'Tham gia sinh hoạt và tham gia đánh các giải CTF onsite/online cùng CLB (chủ yếu mảng Forensics).',
-        en: 'Active member focusing on Forensics and competing in onsite/online CTFs with the club.',
+        vi: 'Thành viên CLB BKSEC và tham gia các giải CTF onsite/online cùng CLB.',
+        en: 'Active member of BKSEC and competing in onsite/online CTFs with the club.',
       },
     },
     {
@@ -82,7 +81,7 @@ export const SITE = {
         en: 'Started CTF Journey',
       },
       note: {
-        vi: 'Bắt đầu làm quen với CTF và Digital Forensics.',
+        vi: 'Lần đầu bem CTF.',
         en: 'First steps into CTFs and Digital Forensics.',
       },
     },
@@ -91,10 +90,17 @@ export const SITE = {
     {
       year: '15/08/2026',
       title: 'MTA CTF 2026',
-      rank: 'TOP 1',
       detail: {
         vi: 'Giải Nhất cuộc thi MTA CTF 2026.',
         en: '1st Place at MTA CTF 2026.',
+      },
+    },
+    {
+      year: '2026',
+      title: 'HUST Scholarship',
+      detail: {
+        vi: 'Học bổng khuyến khích học tập loại A tại Bách Khoa học kỳ 2026.1.',
+        en: 'A type scholarship at HUST in 2026.1 semester.',
       },
     },
   ] as AchievementItem[],
@@ -151,7 +157,7 @@ export const UI = {
     navHtb: 'HTB',
     navAbout: 'ABOUT',
     search: 'SEARCH',
-    searchTitle: 'BREACH // TÌM KIẾM',
+    searchTitle: 'BREACH',
     searchPlaceholder: 'Gõ tiêu đề, tag, CTF hoặc từ khóa...',
     searchEmpty: 'Không có log nào khớp.',
     searchHint: 'Gõ từ khóa để tìm trong toàn bộ writeup và bài viết.',
@@ -159,7 +165,7 @@ export const UI = {
     aboutLabel: 'DOSSIER',
     aboutHeading: 'ABOUT_ME',
     aboutSub: 'Hồ sơ cá nhân, chặng đường, thành tích và sở thích.',
-    pathTitle: 'PATH // TIMELINE',
+    pathTitle: 'PATH',
     achievementsTitle: 'ACHIEVEMENTS',
     focusTitle: 'FOCUS_AREAS',
     interestsTitle: 'INTERESTS',
@@ -188,7 +194,7 @@ export const UI = {
     navHtb: 'HTB',
     navAbout: 'ABOUT',
     search: 'SEARCH',
-    searchTitle: 'BREACH // SEARCH',
+    searchTitle: 'BREACH',
     searchPlaceholder: 'Type a title, tag, CTF, or keyword...',
     searchEmpty: 'No matching logs found.',
     searchHint: 'Type to search across all writeups and articles.',
@@ -196,7 +202,7 @@ export const UI = {
     aboutLabel: 'DOSSIER',
     aboutHeading: 'ABOUT_ME',
     aboutSub: 'Profile, path, achievements, and interests.',
-    pathTitle: 'PATH // TIMELINE',
+    pathTitle: 'PATH',
     achievementsTitle: 'ACHIEVEMENTS',
     focusTitle: 'FOCUS_AREAS',
     interestsTitle: 'INTERESTS',

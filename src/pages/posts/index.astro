@@ -3,19 +3,25 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { SITE, UI } from '../../config/site';
-import { sortPosts } from '../../utils/posts';
+import { getPostLang, sortPosts } from '../../utils/posts';
 
 const allPosts = sortPosts(await getCollection('posts'));
 
 const posts = allPosts.filter((p) => !(p.data.ctf || '').startsWith('HTB'));
 
-const tagCounts = new Map<string, number>();
+const tagMeta = new Map<string, { count: number; langs: Set<string> }>();
 for (const post of posts) {
+  const postLang = getPostLang(post);
   for (const tag of post.data.tags) {
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    const entry = tagMeta.get(tag) ?? { count: 0, langs: new Set<string>() };
+    entry.count += 1;
+    entry.langs.add(postLang);
+    tagMeta.set(tag, entry);
   }
 }
-const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+const allTags = Array.from(tagMeta.entries())
+  .sort((a, b) => b[1].count - a[1].count)
+  .map(([tag, meta]) => ({ tag, langs: Array.from(meta.langs).join(',') }));
 ---
 
 <BaseLayout title={`// POSTS — ${SITE.handle.toUpperCase()}`} description={SITE.description.vi}>
@@ -62,17 +68,6 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
             style="background: var(--surface-solid); border-color: var(--border-subtle); color: var(--text);"
           />
         </div>
-
-        <select
-          id="posts-lang-filter"
-          aria-label="Filter by language"
-          class="cursor-pointer border px-3 py-2 font-mono text-sm outline-none focus:border-[var(--cyan)] sm:w-52"
-          style="background: var(--surface-solid); border-color: var(--border-subtle); color: var(--text);"
-        >
-          <option value="all">{UI.vi.allLangs}</option>
-          <option value="vi">{UI.vi.viLang}</option>
-          <option value="en">{UI.vi.enLang}</option>
-        </select>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -103,10 +98,11 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
           allTags.length > 0 && (
             <>
               <span class="mx-1 h-4 w-px" style="background: var(--border-subtle);" />
-              {allTags.map(([tag]) => (
+              {allTags.map(({ tag, langs }) => (
                 <button
                   type="button"
                   data-tag-chip={tag.toLowerCase()}
+                  data-tag-langs={langs}
                   class="filter-chip cursor-pointer border px-2 py-1 font-mono text-xs"
                 >
                   #{tag}
@@ -184,7 +180,6 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
   (() => {
     const PAGE_SIZE = 9;
     const searchInput = document.getElementById('posts-search-input');
-    const langSelect = document.getElementById('posts-lang-filter');
     const cards = Array.from(document.querySelectorAll('[data-post-card]'));
     const emptyEl = document.getElementById('posts-empty');
     const resetBtn = document.getElementById('posts-reset-btn');
@@ -197,7 +192,6 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
 
     let state = {
       query: '',
-      lang: 'all',
       category: 'all',
       tag: '',
       page: 1,
@@ -208,23 +202,32 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
       state.tag = params.get('tag').toLowerCase();
     }
 
+    function activeUiLang() {
+      return document.documentElement.dataset.uiLang === 'en' ? 'en' : 'vi';
+    }
+
     function syncPlaceholder() {
-      const uiLang = document.documentElement.dataset.uiLang === 'en' ? 'en' : 'vi';
+      const uiLang = activeUiLang();
       if (searchInput) {
         searchInput.placeholder = searchInput.getAttribute(`data-placeholder-${uiLang}`) || '';
       }
     }
 
     function updateChipsUI() {
+      const uiLang = activeUiLang();
       catBtns.forEach((btn) => {
         btn.classList.toggle('filter-chip-active', btn.dataset.catBtn === state.category);
       });
       tagChips.forEach((chip) => {
-        chip.classList.toggle('filter-chip-active', chip.dataset.tagChip === state.tag);
+        const langs = (chip.dataset.tagLangs || '').split(',').filter(Boolean);
+        const visible = langs.length === 0 || langs.includes(uiLang);
+        chip.classList.toggle('hidden', !visible);
+        chip.classList.toggle('filter-chip-active', visible && chip.dataset.tagChip === state.tag);
       });
     }
 
     function applyFilters() {
+      const uiLang = activeUiLang();
       const q = state.query.trim().toLowerCase();
       const matched = cards.filter((card) => {
         const title = card.dataset.title || '';
@@ -233,7 +236,7 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
         const cat = card.dataset.category || '';
         const tags = (card.dataset.tags || '').split(',').filter(Boolean);
 
-        if (state.lang !== 'all' && lang !== state.lang) return false;
+        if (lang !== uiLang) return false;
         if (state.category !== 'all' && cat !== state.category) return false;
         if (state.tag && !tags.includes(state.tag)) return false;
         if (q && !title.includes(q) && !desc.includes(q) && !tags.some((t) => t.includes(q))) {
@@ -274,14 +277,6 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
       });
     }
 
-    if (langSelect) {
-      langSelect.addEventListener('change', () => {
-        state.lang = langSelect.value;
-        state.page = 1;
-        applyFilters();
-      });
-    }
-
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.category = btn.dataset.catBtn || 'all';
@@ -314,9 +309,8 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state = { query: '', lang: 'all', category: 'all', tag: '', page: 1 };
+        state = { query: '', category: 'all', tag: '', page: 1 };
         if (searchInput) searchInput.value = '';
-        if (langSelect) langSelect.value = 'all';
         applyFilters();
       });
     }
@@ -339,7 +333,12 @@ const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
       });
     }
 
-    window.addEventListener('kitnee:lang-change', syncPlaceholder);
+    window.addEventListener('kitnee:lang-change', () => {
+      syncPlaceholder();
+      state.tag = '';
+      state.page = 1;
+      applyFilters();
+    });
     syncPlaceholder();
     applyFilters();
   })();

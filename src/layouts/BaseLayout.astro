@@ -28,7 +28,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 
@@ -53,15 +52,8 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     <script is:inline>
       (() => {
         try {
-          const savedTheme = localStorage.getItem('kitnee-theme-v2');
-          if (savedTheme === 'light') {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-          } else {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-          }
-
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
           const savedLang = localStorage.getItem('kitnee-lang');
           const lang = savedLang === 'en' ? 'en' : 'vi';
           document.documentElement.dataset.uiLang = lang;
@@ -86,11 +78,11 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     <div
       id="lucy-hud-toast"
       class="pointer-events-none fixed right-4 bottom-5 z-50 hidden max-w-sm border px-4 py-3 font-mono text-xs shadow-2xl backdrop-blur-md"
-      style="background: var(--surface-solid); border-color: var(--pink); color: var(--text);"
+      style="background: var(--surface-solid); border-color: var(--violet); color: var(--text);"
       role="status"
     >
-      <div class="flex items-center gap-2 text-[0.7rem] font-bold" style="color: var(--cyan);">
-        <span class="inline-block h-1.5 w-1.5" style="background: var(--pink);"></span>
+      <div class="flex items-center gap-2 text-[0.7rem] font-bold" style="color: var(--violet);">
+        <span class="inline-block h-1.5 w-1.5" style="background: var(--pink); box-shadow: 0 0 6px var(--pink);"></span>
         <span id="lucy-toast-title">LUNA_SIGNAL</span>
       </div>
       <p id="lucy-toast-msg" class="mt-1 leading-relaxed" style="color: var(--text-muted);"></p>
@@ -98,21 +90,50 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
 
     <div
       id="lunar-dream-overlay"
-      class="pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-500"
+      class="pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#050408]/55 px-4 py-6 opacity-0 transition-opacity duration-500"
       aria-hidden="true"
     >
-      <p class="font-mono text-xs tracking-[0.25em]" style="color: var(--cyan);">
-        LUNA_UPLINK // 384,400 KM
-      </p>
       <p
-        class="font-display chromatic-title mt-3 max-w-xl text-xl font-bold tracking-wider sm:text-3xl"
-        style="color: var(--text);"
+        class="mb-3 font-mono text-xs tracking-[0.26em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
+        style="color: var(--cyan);"
       >
-        "All I ever wanted was for you to live."
       </p>
-      <p class="mt-4 font-mono text-[0.7rem] tracking-widest" style="color: var(--pink);">
-        [ CLICK ANYWHERE TO RETURN ]
+
+      <div class="relative flex w-full max-w-[min(86vw,1040px)] items-center justify-center">
+        <video
+          id="lunar-dream-video"
+          src="/images/moon.mp4"
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          class="block max-h-[76vh] w-full object-contain"
+          style="mix-blend-mode: screen; filter: contrast(1.06) saturate(1.06); -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.45) 74%, transparent 100%); mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.45) 74%, transparent 100%);"
+        ></video>
+      </div>
+
+      <p
+        class="mt-3 font-mono text-[0.72rem] tracking-widest drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
+        style="color: var(--pink);"
+      >
+        [ CLICK ANYWHERE OR ESC TO RETURN ]
       </p>
+    </div>
+
+    <div id="david-vignette-flash" aria-hidden="true"></div>
+
+    <div id="freeview-hud" role="region" aria-label="Background freecam controls">
+      <span style="color: var(--violet);">NIGHT_CITY</span>
+      <span class="hidden sm:inline" style="color: var(--mint);">[HOLD CLICK] BOOST</span>
+      <span class="hidden sm:inline opacity-75">[ESC] EXIT</span>
+      <button
+        id="freeview-exit-btn"
+        type="button"
+        class="cursor-pointer border px-2 py-0.5 text-[0.68rem] font-bold transition-colors hover:border-[var(--violet)] hover:text-[var(--violet)]"
+        style="border-color: var(--border-subtle); color: var(--text);"
+      >
+        EXIT
+      </button>
     </div>
 
     <NetrunnerGate />
@@ -126,11 +147,11 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
 
         console.log(
           '%c KITNEE // NETRUNNER ARCHIVE ',
-          'background:#fcee09;color:#07080f;font-weight:bold;padding:4px 8px;font-family:monospace;font-size:13px;',
+          'background:#b9a8ff;color:#07060b;font-weight:bold;padding:4px 8px;font-family:monospace;font-size:13px;',
         );
         console.log(
           '%c[ICE_BREACHED] flag: kitnee{insp3ct_th3_n3t_n3trunn3r}',
-          'color:#00f0ff;font-family:monospace;font-size:12px;',
+          'color:#9ef7b8;font-family:monospace;font-size:12px;',
         );
 
         let toastTimer = 0;
@@ -146,31 +167,382 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
           toastTimer = setTimeout(() => toast.classList.add('hidden'), duration);
         };
 
-        window.__triggerSandevistan = () => {
+        let davidRaf = 0;
+        let davidCleanupTimer = 0;
+        function stopDavidEffect() {
+          if (davidRaf) {
+            cancelAnimationFrame(davidRaf);
+            davidRaf = 0;
+          }
+          clearTimeout(davidCleanupTimer);
+          document.documentElement.classList.remove('david-active');
+          const existing = document.getElementById('david-afterimage-stage');
+          if (existing) existing.remove();
+          const mainEl = document.querySelector('main');
+          if (mainEl instanceof HTMLElement) {
+            mainEl.style.transform = '';
+            mainEl.style.filter = '';
+          }
+        }
+
+        window.__triggerDavid = () => {
+          stopDavidEffect();
           const root = document.documentElement;
-          root.classList.remove('sandevistan-active');
-          void root.offsetWidth;
-          root.classList.add('sandevistan-active');
+          const mainEl = document.querySelector('main');
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          root.classList.add('david-active');
           window.__showLucyToast(
-            'SANDEVISTAN // OVERDRIVE',
-            'Neural acceleration engaged — time dilation 85%.',
-            5500,
+            'DAVID // CYBERPSYCHOSIS',
+            'Sandevistan neural overload — afterimage desync engaged.',
+            4200,
           );
-          setTimeout(() => root.classList.remove('sandevistan-active'), 1400);
+
+          if (reducedMotion || !(mainEl instanceof HTMLElement)) {
+            davidCleanupTimer = setTimeout(stopDavidEffect, 600);
+            return;
+          }
+
+          const rect = mainEl.getBoundingClientRect();
+          const stage = document.createElement('div');
+          stage.id = 'david-afterimage-stage';
+          stage.setAttribute('aria-hidden', 'true');
+
+          const ghostFilters = [
+            'sepia(1) saturate(5) hue-rotate(82deg) brightness(1.18) contrast(1.08)',
+            'sepia(1) saturate(4.6) hue-rotate(102deg) brightness(1.14) contrast(1.06)',
+            'sepia(1) saturate(4.2) hue-rotate(124deg) brightness(1.1) contrast(1.05)',
+            'sepia(1) saturate(4) hue-rotate(148deg) brightness(1.08) contrast(1.04)',
+            'sepia(1) saturate(3.8) hue-rotate(174deg) brightness(1.05)',
+            'sepia(1) saturate(3.6) hue-rotate(198deg) brightness(1.02)',
+          ];
+          const baseOpacities = [0.56, 0.46, 0.37, 0.28, 0.2, 0.14];
+          const ghosts = [];
+
+          for (let i = 0; i < ghostFilters.length; i++) {
+            const clone = mainEl.cloneNode(true);
+            if (clone instanceof HTMLElement) {
+              clone.removeAttribute('id');
+              clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+              clone.querySelectorAll('script, iframe').forEach((el) => el.remove());
+              clone.className = `${mainEl.className} david-ghost-clone`;
+              clone.style.top = `${rect.top}px`;
+              clone.style.left = `${rect.left}px`;
+              clone.style.width = `${rect.width}px`;
+              clone.style.height = `${rect.height}px`;
+              clone.style.margin = '0';
+              clone.style.filter = ghostFilters[i];
+              clone.style.opacity = '0';
+              stage.appendChild(clone);
+              ghosts.push(clone);
+            }
+          }
+
+          document.body.appendChild(stage);
+
+          const start = performance.now();
+          const duration = 2050;
+
+          function step(now) {
+            const elapsed = now - start;
+            const p = Math.min(1, elapsed / duration);
+            if (p >= 1) {
+              stopDavidEffect();
+              return;
+            }
+
+            const envelope = p < 0.1 ? p / 0.1 : Math.pow(1 - (p - 0.1) / 0.9, 1.3);
+            const t = elapsed * 0.001;
+
+            const mainJitterX = Math.sin(t * 68) * 5 * envelope;
+            const mainJitterY = Math.cos(t * 53) * 3.5 * envelope;
+            const split = (4 + 4 * envelope).toFixed(1);
+            mainEl.style.transform = `translate3d(${mainJitterX.toFixed(1)}px, ${mainJitterY.toFixed(1)}px, 0)`;
+            mainEl.style.filter = `drop-shadow(${-split}px 0 0 rgba(0, 255, 136, ${(0.72 * envelope).toFixed(2)})) drop-shadow(${split}px 0 0 rgba(0, 229, 255, ${(0.72 * envelope).toFixed(2)}))`;
+
+            for (let i = 0; i < ghosts.length; i++) {
+              const lag = (i + 1) * 0.085;
+              const phase = t * 22 - lag * 18;
+              const spread = (i + 1) * 18 * envelope;
+              const gx = Math.sin(phase) * spread + Math.sin(t * 47 + i * 1.7) * 8 * envelope;
+              const gy = Math.cos(phase * 0.78) * (spread * 0.55) + Math.cos(t * 39 + i) * 5 * envelope;
+              const rot = Math.sin(phase * 0.6) * (0.9 + i * 0.35) * envelope;
+              const scale = 1 + (i + 1) * 0.012 * envelope;
+
+              ghosts[i].style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+              ghosts[i].style.opacity = (baseOpacities[i] * envelope).toFixed(3);
+            }
+
+            davidRaf = requestAnimationFrame(step);
+          }
+
+          davidRaf = requestAnimationFrame(step);
         };
 
-        let lunarTimer = 0;
+        let lucyBreachTimer = 0;
+        let lucyBreachRaf = 0;
+        let lucyBreachIntervals = [];
+        let lucyBreachTimeouts = [];
+
+        function stopLucyBreach() {
+          clearTimeout(lucyBreachTimer);
+          if (lucyBreachRaf) {
+            cancelAnimationFrame(lucyBreachRaf);
+            lucyBreachRaf = 0;
+          }
+          lucyBreachIntervals.forEach((id) => clearInterval(id));
+          lucyBreachTimeouts.forEach((id) => clearTimeout(id));
+          lucyBreachIntervals = [];
+          lucyBreachTimeouts = [];
+          document.documentElement.classList.remove('lucy-breach-active');
+          const stage = document.getElementById('lucy-breach-stage');
+          if (stage) stage.remove();
+          const ghostStage = document.getElementById('lucy-ghost-stage');
+          if (ghostStage) ghostStage.remove();
+          const mainEl = document.querySelector('main');
+          if (mainEl instanceof HTMLElement) {
+            mainEl.style.transform = '';
+            mainEl.style.filter = '';
+          }
+        }
+
+        window.__triggerLucyBreach = () => {
+          stopLucyBreach();
+          document.documentElement.classList.add('lucy-breach-active');
+
+          const mainEl = document.querySelector('main');
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reducedMotion && mainEl instanceof HTMLElement) {
+            const rect = mainEl.getBoundingClientRect();
+            const ghostStage = document.createElement('div');
+            ghostStage.id = 'lucy-ghost-stage';
+            ghostStage.setAttribute('aria-hidden', 'true');
+
+            const filters = [
+              'sepia(1) saturate(5.2) hue-rotate(-36deg) brightness(1.15) contrast(1.12)',
+              'sepia(1) saturate(4.8) hue-rotate(-18deg) brightness(1.12) contrast(1.08)',
+              'sepia(1) saturate(4.4) hue-rotate(-4deg) brightness(1.1)',
+              'sepia(1) saturate(4.0) hue-rotate(285deg) brightness(1.08)',
+            ];
+            const opacities = [0.46, 0.36, 0.28, 0.2];
+            const ghosts = [];
+
+            for (let i = 0; i < filters.length; i++) {
+              const clone = mainEl.cloneNode(true);
+              if (clone instanceof HTMLElement) {
+                clone.removeAttribute('id');
+                clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+                clone.querySelectorAll('script, iframe').forEach((el) => el.remove());
+                clone.className = `${mainEl.className} lucy-ghost-clone`;
+                clone.style.top = `${rect.top}px`;
+                clone.style.left = `${rect.left}px`;
+                clone.style.width = `${rect.width}px`;
+                clone.style.height = `${rect.height}px`;
+                clone.style.margin = '0';
+                clone.style.filter = filters[i];
+                clone.style.opacity = '0';
+                ghostStage.appendChild(clone);
+                ghosts.push(clone);
+              }
+            }
+            document.body.appendChild(ghostStage);
+
+            const gStart = performance.now();
+            function stepLucyGhost(now) {
+              if (!document.getElementById('lucy-ghost-stage')) return;
+              const t = (now - gStart) * 0.001;
+              const glitchPulse = Math.sin(t * 28) > 0.35 ? 1.0 : 0.45;
+              const mx = Math.sin(t * 44) * 2.2;
+              const my = Math.cos(t * 37) * 1.4;
+              const split = (3.5 + 3.5 * glitchPulse).toFixed(1);
+              mainEl.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+              mainEl.style.filter = `drop-shadow(${-split}px 0 0 rgba(255, 23, 68, 0.72)) drop-shadow(${split}px 0 0 rgba(244, 169, 216, 0.68))`;
+
+              for (let i = 0; i < ghosts.length; i++) {
+                const phase = t * 24 - (i + 1) * 0.9;
+                const spread = (i + 1) * 11 * glitchPulse;
+                const gx = Math.sin(phase) * spread + (Math.random() - 0.5) * 6;
+                const gy = Math.cos(phase * 0.8) * (spread * 0.38) + (Math.random() - 0.5) * 3;
+                ghosts[i].style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
+                ghosts[i].style.opacity = (opacities[i] * glitchPulse).toFixed(3);
+              }
+              lucyBreachRaf = requestAnimationFrame(stepLucyGhost);
+            }
+            lucyBreachRaf = requestAnimationFrame(stepLucyGhost);
+          }
+
+          const stage = document.createElement('div');
+          stage.id = 'lucy-breach-stage';
+          stage.setAttribute('role', 'dialog');
+          stage.setAttribute('aria-label', 'Breach Protocol Overload');
+          stage.addEventListener('click', stopLucyBreach);
+          document.body.appendChild(stage);
+
+          const HEX = ['1C', '55', 'BD', 'E9', '7A', 'FF', '9C', '3E', 'A4', '0F'];
+          const randHex = () => HEX[Math.floor(Math.random() * HEX.length)];
+          const isMobile = window.innerWidth < 768;
+
+          const TITLES = [
+            ['WARNING // ICE_BREACH DETECTED', 'CRITICAL'],
+            ['CODE_MATRIX // SEQUENCE_OVERRIDE', 'BREACH'],
+            ['DAEMON_UPLOAD // MASS_VULNERABILITY', 'INJECT'],
+            ['BLACKWALL_TRACE // PORT 443', 'DUMP'],
+            ['CRITICAL // SUBNET_FIREWALL_COLLAPSE', 'ERR_09'],
+            ['OPTICAL_SYNC // RETICLE_OVERLOAD', 'SYNC'],
+            ['COUNTER_ICE // NEURAL_SPIKE 394%', 'ALERT'],
+            ['BUFFER // SEQUENCE_LOCKED', '0xFF'],
+          ];
+
+          let zCounter = 10;
+          let wave = 0;
+
+          function spawnWindow(kind, customPos, customTitle, customTag) {
+            if (!document.getElementById('lucy-breach-stage')) return;
+            const win = document.createElement('div');
+            const isBanner = kind === 'banner';
+            const isCall = kind === 'call';
+            win.className = `lucy-holo-win${isBanner ? ' is-banner' : ''}${isCall ? ' is-call' : ''}`;
+            zCounter += 1;
+
+            if (customPos) {
+              win.style.cssText = `${customPos} z-index: ${zCounter};`;
+            } else {
+              const w = isMobile
+                ? Math.floor(86 + Math.random() * 24)
+                : Math.floor(420 + Math.random() * 340);
+              const leftPct = Math.floor(-10 + Math.random() * 76);
+              const topPct = Math.floor(-8 + Math.random() * 80);
+              win.style.cssText = `top: ${topPct}%; left: ${leftPct}%; width: ${isMobile ? `${w}%` : `${w}px`}; z-index: ${zCounter};`;
+            }
+
+            const pickT = TITLES[wave % TITLES.length];
+            const title = customTitle || pickT[0];
+            const tag = customTag || pickT[1];
+
+            let bodyHtml = '';
+            if (isBanner) {
+              bodyHtml = `<div class="flex items-center justify-between px-6 py-4"><div class="lucy-blink font-display text-2xl font-black tracking-[0.22em] sm:text-4xl" style="color:#ff2a5f;">[!] BREACH PROTOCOL // ICE OVERRIDE</div><span class="hidden font-mono text-sm font-bold sm:inline" style="color:#ffd6e2;">SEQ: E9 55 1C BD 7A</span></div>`;
+            } else if (kind === 'matrix') {
+              const cells = Array.from({ length: 36 }, () => `<span class="lucy-mx-cell px-2 py-1 text-center text-sm font-bold">${randHex()}</span>`).join('');
+              bodyHtml = `<div class="grid grid-cols-6 gap-1.5 p-3.5">${cells}</div>`;
+            } else if (kind === 'warn') {
+              bodyHtml = `<div class="p-4"><div class="lucy-blink font-display text-xl font-black tracking-wider sm:text-2xl" style="color:#ff2a5f;">[!] SUBNET ICE BREACHED</div><div class="mt-2 text-xs tracking-widest opacity-90">ARASAKA_NODE_${10 + (wave % 89)} // FIREWALL SHATTERED :: BYPASSING...</div></div>`;
+            } else if (kind === 'upload') {
+              bodyHtml = `<div class="p-4"><div class="flex justify-between text-sm font-bold"><span>DAEMON_INJECT // OPTICS_REBOOT</span><span class="lucy-up-pct">24%</span></div><div class="mt-2.5 h-3.5 w-full border border-[#ff2a5f]/80 bg-black/65"><div class="lucy-up-bar h-full bg-[#ff2a5f]" style="width:24%;transition:width 0.08s linear;"></div></div><div class="mt-2 text-xs opacity-80">PACKETS: ${1200 + wave * 340} // OVERFLOW</div></div>`;
+            } else if (isCall) {
+              bodyHtml = `<div class="p-5"><div class="lucy-blink font-display text-2xl font-black tracking-widest" style="color:#39ff88;">&gt; CALL // DAVID_MARTINEZ</div><div class="mt-2 text-xs tracking-wider opacity-90">HOLO_LINK ACTIVE // SIGNAL INTERCEPTED</div></div>`;
+            } else if (kind === 'trace') {
+              bodyHtml = `<div class="lucy-trace-box space-y-1 p-3.5 text-xs leading-snug opacity-95"><div>0x7FF0: ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()}</div><div>0x7FF8: ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()}</div><div>0x8000: ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()}</div><div>0x8008: ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()}</div></div>`;
+            } else {
+              bodyHtml = `<div class="p-4"><div class="text-xs tracking-widest opacity-80">SEQUENCE REQUIRED // BUFFER OVERFLOW:</div><div class="mt-2.5 flex flex-wrap gap-2 text-base"><span class="border border-[#ff2a5f] bg-[#ff2a5f]/35 px-3 py-1 font-bold">E9</span><span class="border border-[#ff2a5f] bg-[#ff2a5f]/35 px-3 py-1 font-bold">55</span><span class="border border-[#ff2a5f] bg-[#ff2a5f]/35 px-3 py-1 font-bold">1C</span><span class="border border-[#ff2a5f] bg-[#ff2a5f]/35 px-3 py-1 font-bold">BD</span><span class="lucy-blink border border-[#ff2a5f] px-3 py-1 font-bold">7A</span></div></div>`;
+            }
+
+            win.innerHTML = `<div class="lucy-holo-bar"><span>${title}</span><span>[${tag}]</span></div>${bodyHtml}`;
+            stage.appendChild(win);
+
+            if (kind === 'matrix') {
+              const cells = Array.from(win.querySelectorAll('.lucy-mx-cell'));
+              let idx = 0;
+              lucyBreachIntervals.push(
+                setInterval(() => {
+                  cells.forEach((c) => {
+                    c.style.background = '';
+                    c.style.color = '';
+                  });
+                  for (let k = 0; k < 4; k++) {
+                    const pick = cells[(idx + k * 7) % cells.length];
+                    if (pick) {
+                      pick.textContent = randHex();
+                      pick.style.background = 'rgba(255, 23, 68, 0.78)';
+                      pick.style.color = '#ffffff';
+                    }
+                  }
+                  idx += 5;
+                }, 48),
+              );
+            } else if (kind === 'upload') {
+              const bar = win.querySelector('.lucy-up-bar');
+              const pct = win.querySelector('.lucy-up-pct');
+              let val = 24;
+              lucyBreachIntervals.push(
+                setInterval(() => {
+                  val = Math.min(100, val + 19);
+                  if (bar instanceof HTMLElement) bar.style.width = `${val}%`;
+                  if (pct) pct.textContent = `${val}%`;
+                }, 85),
+              );
+            } else if (kind === 'trace') {
+              const box = win.querySelector('.lucy-trace-box');
+              let addr = 0x8010;
+              lucyBreachIntervals.push(
+                setInterval(() => {
+                  if (!box) return;
+                  const line = document.createElement('div');
+                  line.textContent = `0x${addr.toString(16).toUpperCase()}: ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()} ${randHex()}`;
+                  addr += 8;
+                  box.appendChild(line);
+                  while (box.children.length > 5) box.removeChild(box.firstChild);
+                }, 65),
+              );
+            }
+          }
+
+          spawnWindow('matrix', isMobile ? 'top: 4%; left: -4%; width: 108%;' : 'top: 12%; left: 22%; width: 680px;', 'CODE_MATRIX // SEQUENCE_OVERRIDE', 'BREACH');
+          spawnWindow('banner', 'top: 42%;', 'WARNING // SYSTEM_BREACH_OVERLOAD', 'CRITICAL');
+
+          const kinds = ['warn', 'upload', 'trace', 'matrix', 'buffer', 'warn', 'trace', 'upload'];
+          const spawnInterval = setInterval(() => {
+            wave += 1;
+            if (wave === 14) {
+              spawnWindow('call', isMobile ? 'top: 16%; left: 6%; width: 88%;' : 'top: 14%; right: 6%; width: 420px;', 'CALL // INCOMING', 'SYNC');
+            } else if (wave === 24) {
+              spawnWindow('banner', 'top: 66%;', 'CRITICAL // BLACKWALL_ICE_SHATTERED', 'ABORT [ESC]');
+            } else if (wave === 32) {
+              spawnWindow('banner', 'top: 14%;', 'NEURAL_OVERLOAD // FULL_OVERRIDE', 'CLICK TO EXIT');
+            } else {
+              spawnWindow(kinds[wave % kinds.length]);
+            }
+            if (wave >= 36) {
+              clearInterval(spawnInterval);
+            }
+          }, 72);
+          lucyBreachIntervals.push(spawnInterval);
+
+          lucyBreachTimer = setTimeout(stopLucyBreach, 3850);
+        };
+
+        window.__enterFreeview = () => {
+          document.documentElement.classList.add('freeview-active');
+        };
+
+        function exitFreeview() {
+          document.documentElement.classList.remove('freeview-active');
+        }
+
+        const fvExit = document.getElementById('freeview-exit-btn');
+        if (fvExit) {
+          fvExit.addEventListener('click', exitFreeview);
+        }
+
         function endLunarDream() {
-          clearTimeout(lunarTimer);
           document.documentElement.classList.remove('lunar-dream');
+          const vid = document.getElementById('lunar-dream-video');
+          if (vid instanceof HTMLVideoElement) {
+            vid.pause();
+          }
         }
 
         window.__triggerLunarDream = () => {
           const root = document.documentElement;
           root.classList.add('lunar-dream');
+          const vid = document.getElementById('lunar-dream-video');
+          if (vid instanceof HTMLVideoElement) {
+            try {
+              vid.currentTime = 0;
+            } catch {}
+            vid.play().catch(() => {});
+          }
           window.dispatchEvent(new CustomEvent('lucy:shooting-stars'));
-          clearTimeout(lunarTimer);
-          lunarTimer = setTimeout(endLunarDream, 4800);
         };
 
         document.addEventListener('click', (e) => {
@@ -181,13 +553,25 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
         });
 
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && document.getElementById('lucy-breach-stage')) {
+            stopLucyBreach();
+            return;
+          }
+          if (e.key === 'Escape' && document.documentElement.classList.contains('freeview-active')) {
+            exitFreeview();
+            return;
+          }
           if (e.key === 'Escape' && document.documentElement.classList.contains('lunar-dream')) {
             endLunarDream();
             return;
           }
-          if (e.shiftKey && e.altKey && e.key.toLowerCase() === 's') {
+          if (e.key === 'Escape' && document.documentElement.classList.contains('david-active')) {
+            stopDavidEffect();
+            return;
+          }
+          if (e.shiftKey && e.altKey && e.key.toLowerCase() === 'd') {
             e.preventDefault();
-            window.__triggerSandevistan();
+            window.__triggerDavid();
           }
         });
       })();

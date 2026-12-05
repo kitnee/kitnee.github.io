@@ -68,7 +68,7 @@ const { group, title, subVi, subEn, posts } = Astro.props;
           <span style="color: var(--text);">{title.replace('HTB // ', '')}</span>
         </h1>
         <div class="monowire-line h-[2px] flex-1" />
-        <span class="font-mono text-xs" style="color: var(--cyan);">{posts.length} LOGS</span>
+        <span id="htb-group-count" class="font-mono text-xs" style="color: var(--cyan);">{posts.length} LOGS</span>
       </div>
       <p class="mt-2 font-mono text-xs sm:text-sm" style="color: var(--text-muted);">
         <span data-lang-only="vi">{subVi}</span>
@@ -142,6 +142,7 @@ const { group, title, subVi, subEn, posts } = Astro.props;
   (() => {
     const PAGE_SIZE = 12;
     const input = document.getElementById('htb-group-search');
+    const countEl = document.getElementById('htb-group-count');
     const cards = Array.from(document.querySelectorAll('#htb-group-grid [data-post-card]'));
     const emptyEl = document.getElementById('htb-group-empty');
     const pager = document.getElementById('htb-group-pagination');
@@ -152,14 +153,20 @@ const { group, title, subVi, subEn, posts } = Astro.props;
     let query = '';
     let page = 1;
 
+    function activeUiLang() {
+      return document.documentElement.dataset.uiLang === 'en' ? 'en' : 'vi';
+    }
+
     function syncPlaceholder() {
-      const uiLang = document.documentElement.dataset.uiLang === 'en' ? 'en' : 'vi';
+      const uiLang = activeUiLang();
       if (input) input.placeholder = input.getAttribute(`data-placeholder-${uiLang}`) || '';
     }
 
     function render() {
+      const uiLang = activeUiLang();
       const q = query.trim().toLowerCase();
-      const matched = cards.filter((c) => {
+      const langCards = cards.filter((c) => (c.dataset.lang || '') === uiLang);
+      const matched = langCards.filter((c) => {
         if (!q) return true;
         return (
           (c.dataset.title || '').includes(q) ||
@@ -167,6 +174,8 @@ const { group, title, subVi, subEn, posts } = Astro.props;
           (c.dataset.tags || '').includes(q)
         );
       });
+
+      if (countEl) countEl.textContent = `${matched.length} LOGS`;
 
       const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
       if (page > totalPages) page = totalPages;
@@ -213,7 +222,11 @@ const { group, title, subVi, subEn, posts } = Astro.props;
       });
     }
 
-    window.addEventListener('kitnee:lang-change', syncPlaceholder);
+    window.addEventListener('kitnee:lang-change', () => {
+      syncPlaceholder();
+      page = 1;
+      render();
+    });
     syncPlaceholder();
     render();
   })();

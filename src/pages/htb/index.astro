@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
-import { sortPosts } from '../../utils/posts';
+import { getPostFileName, getPostLang, sortPosts } from '../../utils/posts';
 
 const allPosts = sortPosts(await getCollection('posts'));
 
@@ -11,36 +11,51 @@ const medium = allPosts.filter((p) => p.data.ctf === 'HTB Forensics' && p.data.d
 const easy = allPosts.filter((p) => p.data.ctf === 'HTB Forensics' && p.data.difficulty === 'Easy');
 const veryEasy = allPosts.filter((p) => p.data.ctf === 'HTB Forensics' && p.data.difficulty === 'Very Easy');
 
+function toFileList(posts: typeof allPosts, lang: 'vi' | 'en') {
+  return posts
+    .filter((p) => getPostLang(p) === lang)
+    .map((p) => `${getPostFileName(p.id)}.md`);
+}
+
 const groups = [
   {
     slug: 'sherlocks',
     code: '01',
     title: 'Sherlocks',
-    tag: 'DFIR // IR',
-    accent: 'var(--pink)',
-    count: sherlocks.length,
-    descVi: 'Các bài điều tra sự cố (DFIR / Incident Response) dạng Sherlock: CorpDown-2, Stonks, Ruse, EasyMoney.',
-    descEn: 'Full DFIR & Incident Response Sherlock investigations: CorpDown-2, Stonks, Ruse, EasyMoney.',
+    tag: 'SHERLOCK // DFIR',
+    accent: 'var(--yellow)',
+    stackDepth: 3,
+    flipMs: 640,
+    filesVi: toFileList(sherlocks, 'vi'),
+    filesEn: toFileList(sherlocks, 'en'),
+    descVi: 'DFIR Sherlock.',
+    descEn: 'DFIR Sherlock.',
   },
   {
     slug: 'medium',
     code: '02',
     title: 'Forensics — Medium',
     tag: 'CHALLENGE // MEDIUM',
-    accent: 'var(--yellow)',
-    count: medium.length,
-    descVi: 'Các bài HTB Forensics mức Medium: memory dump, C2 traffic, malware artifacts và phân tích sâu.',
-    descEn: 'Medium-tier HTB Forensics challenges covering memory dumps, C2 traffic, and malware artifacts.',
+    accent: 'var(--pink)',
+    stackDepth: 5,
+    flipMs: 470,
+    filesVi: toFileList(medium, 'vi'),
+    filesEn: toFileList(medium, 'en'),
+    descVi: 'Các bài HTB Forensics mức Medium.',
+    descEn: 'Medium-tier HTB Forensics challenges.',
   },
   {
     slug: 'easy',
     code: '03',
     title: 'Forensics — Easy',
     tag: 'CHALLENGE // EASY',
-    accent: 'var(--cyan)',
-    count: easy.length,
-    descVi: 'Kho bài HTB Forensics mức Easy: PCAP, disk image, event log, phishing và obfuscated scripts.',
-    descEn: 'Easy-tier HTB Forensics challenges covering PCAPs, disk images, logs, and obfuscated scripts.',
+    accent: 'var(--violet)',
+    stackDepth: 7,
+    flipMs: 390,
+    filesVi: toFileList(easy, 'vi'),
+    filesEn: toFileList(easy, 'en'),
+    descVi: 'Các bài HTB Forensics mức Easy.',
+    descEn: 'Easy-tier HTB Forensics challenges.',
   },
   {
     slug: 'very-easy',
@@ -48,9 +63,12 @@ const groups = [
     title: 'Forensics — Very Easy',
     tag: 'CHALLENGE // VERY EASY',
     accent: 'var(--cyan)',
-    count: veryEasy.length,
-    descVi: 'Các bài khởi động HTB Forensics mức Very Easy.',
-    descEn: 'Warm-up Very Easy HTB Forensics challenges.',
+    stackDepth: 3,
+    flipMs: 600,
+    filesVi: toFileList(veryEasy, 'vi'),
+    filesEn: toFileList(veryEasy, 'en'),
+    descVi: 'Các bài HTB Forensics mức Very Easy.',
+    descEn: 'VeryEz-tier HTB Forensics challenges.',
   },
 ];
 ---
@@ -58,7 +76,7 @@ const groups = [
 <BaseLayout title={`// HTB — ${SITE.handle.toUpperCase()}`} description="HackTheBox Sherlocks & Forensics Challenges.">
   <div class="mx-auto mt-8 max-w-6xl px-4 pb-12">
 
-    <div class="mb-8">
+    <div class="mb-10">
       <div class="flex items-center gap-4">
         <h1 class="font-display flex items-center gap-2 text-3xl font-extrabold tracking-widest sm:text-4xl">
           <span style="color: var(--pink);">//</span>
@@ -68,51 +86,446 @@ const groups = [
         <span class="hazard-stripe hidden h-3 w-16 sm:inline-block"></span>
       </div>
       <p class="mt-2 font-mono text-xs sm:text-sm" style="color: var(--text-muted);">
-        <span data-lang-only="vi">Chọn thư mục để xem danh sách writeup từng bài HackTheBox.</span>
-        <span data-lang-only="en">Select a directory to browse individual HackTheBox writeups.</span>
+        <span data-lang-only="vi">Chọn thư mục để xem danh sách writeups HackTheBox.</span>
+        <span data-lang-only="en">Select a directory to browse HackTheBox writeups.</span>
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
       {
-        groups.map((g) => (
-          <a
-            href={`/htb/${g.slug}/`}
-            class="cyber-card group flex flex-col justify-between p-6 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-3 font-mono text-xs">
-                <span style={`color: ${g.accent};`}>DIR_{g.code} // {g.tag}</span>
-                <span
-                  class="chamfer-sm px-2.5 py-0.5 font-bold"
-                  style="background: var(--surface-2); color: var(--text);"
-                >
-                  {g.count} LOGS
+        groups.map((g) => {
+          const backLayers = Array.from({ length: g.stackDepth - 1 }, (_, idx) => g.stackDepth - 1 - idx);
+          const totalStr = String(g.filesVi.length).padStart(2, '0');
+          const firstFile = g.filesVi[0] ?? 'empty_dir.log';
+          const secondFile = g.filesVi[1] ?? firstFile;
+          return (
+            <a
+              href={`/htb/${g.slug}/`}
+              class="htb-folder group block"
+              style={`--folder-accent: ${g.accent};`}
+              data-htb-folder
+              data-flip-ms={g.flipMs}
+              data-files-vi={JSON.stringify(g.filesVi)}
+              data-files-en={JSON.stringify(g.filesEn)}
+            >
+              <div class="htb-folder-back">
+                <div class="htb-folder-tab font-mono text-[0.7rem] font-bold tracking-wider">
+                  <span class="htb-tab-dot" />
+                  <span>DIR_{g.code} // {g.tag}</span>
+                </div>
+                <span class="htb-folder-count font-mono text-[0.7rem] font-bold">
+                  <span data-lang-only="vi">{g.filesVi.length} LOGS</span>
+                  <span data-lang-only="en">{g.filesEn.length} LOGS</span>
                 </span>
               </div>
 
-              <h2
-                class="font-display mt-4 text-2xl font-bold tracking-wider transition-colors group-hover:text-[var(--cyan)]"
-                style="color: var(--text);"
-              >
-                {g.title}
-              </h2>
+              <div class="htb-stack-well" aria-hidden="true">
+                {backLayers.map((depth) => (
+                  <div
+                    class="htb-stack-edge"
+                    style={`--layer: ${depth};`}
+                  />
+                ))}
 
-              <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-muted);">
-                <span data-lang-only="vi">{g.descVi}</span>
-                <span data-lang-only="en">{g.descEn}</span>
-              </p>
-            </div>
+                <div class="htb-doc-sheet is-next font-mono text-[0.72rem]" data-doc-next>
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span class="htb-doc-bullet" />
+                    <span class="truncate" data-doc-name>{secondFile}</span>
+                  </span>
+                  <span class="shrink-0 opacity-65" data-doc-idx>{g.filesVi.length > 1 ? `02/${totalStr}` : `00/00`}</span>
+                </div>
 
-            <div class="mt-6 flex items-center justify-between border-t pt-4 font-mono text-xs" style="border-color: var(--border-subtle);">
-              <span style="color: var(--text-muted);">/htb/{g.slug}/</span>
-              <span class="font-bold transition-colors group-hover:text-[var(--yellow)]" style={`color: ${g.accent};`}>
-                OPEN_DIR &gt;
-              </span>
-            </div>
-          </a>
-        ))
+                <div class="htb-doc-sheet is-active font-mono text-[0.74rem]" data-doc-active>
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span class="htb-doc-bullet" />
+                    <span class="truncate font-semibold" data-doc-name>{firstFile}</span>
+                  </span>
+                  <span class="shrink-0 font-bold" style="color: var(--folder-accent);" data-doc-idx>
+                    {g.filesVi.length > 0 ? `01/${totalStr}` : '00/00'}
+                  </span>
+                </div>
+
+                <div class="htb-riffle-stage" data-riffle-stage></div>
+              </div>
+
+              <div class="htb-folder-front flex flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <h2
+                      class="font-display text-2xl font-bold tracking-wider transition-colors group-hover:text-[var(--folder-accent)]"
+                      style="color: var(--text);"
+                    >
+                      {g.title}
+                    </h2>
+                    <svg
+                      class="h-5 w-5 shrink-0 opacity-80 transition-transform duration-300 group-hover:scale-110"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="var(--folder-accent)"
+                      stroke-width="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3V7Z" />
+                      <path d="M2.5 10h19l-1.6 8.2a2 2 0 0 1-2 1.8H6.1a2 2 0 0 1-2-1.8L2.5 10Z" />
+                    </svg>
+                  </div>
+
+                  <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-muted);">
+                    <span data-lang-only="vi">{g.descVi}</span>
+                    <span data-lang-only="en">{g.descEn}</span>
+                  </p>
+                </div>
+
+                <div
+                  class="mt-6 flex items-center justify-between border-t pt-4 font-mono text-xs"
+                  style="border-color: var(--border-subtle);"
+                >
+                  <span style="color: var(--text-muted);">/htb/{g.slug}/</span>
+                  <span
+                    class="font-bold tracking-wider transition-transform duration-200 group-hover:translate-x-1"
+                    style="color: var(--folder-accent);"
+                  >
+                    OPEN_DIR &gt;
+                  </span>
+                </div>
+              </div>
+            </a>
+          );
+        })
       }
     </div>
   </div>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const folders = document.querySelectorAll('[data-htb-folder]');
+
+    function activeUiLang() {
+      return document.documentElement.dataset.uiLang === 'en' ? 'en' : 'vi';
+    }
+
+    folders.forEach((folder) => {
+      const flipMs = Math.max(260, Number(folder.getAttribute('data-flip-ms') || 500));
+      const activeSheet = folder.querySelector('[data-doc-active]');
+      const nextSheet = folder.querySelector('[data-doc-next]');
+      const riffleStage = folder.querySelector('[data-riffle-stage]');
+      if (!activeSheet || !nextSheet || !riffleStage) return;
+
+      const activeName = activeSheet.querySelector('[data-doc-name]');
+      const activeIdx = activeSheet.querySelector('[data-doc-idx]');
+      const nextName = nextSheet.querySelector('[data-doc-name]');
+      const nextIdx = nextSheet.querySelector('[data-doc-idx]');
+
+      let files = [];
+      let totalStr = '00';
+      let current = 0;
+      let timer = 0;
+
+      function loadFiles() {
+        const lang = activeUiLang();
+        try {
+          const parsed = JSON.parse(folder.getAttribute(`data-files-${lang}`) || '[]');
+          files = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          files = [];
+        }
+        totalStr = String(files.length).padStart(2, '0');
+        current = 0;
+        syncDisplay();
+      }
+
+      function fmt(i) {
+        return `${String(i + 1).padStart(2, '0')}/${totalStr}`;
+      }
+
+      function syncDisplay() {
+        if (files.length === 0) {
+          if (activeName) activeName.textContent = 'empty_dir.log';
+          if (activeIdx) activeIdx.textContent = '00/00';
+          if (nextName) nextName.textContent = 'empty_dir.log';
+          if (nextIdx) nextIdx.textContent = '00/00';
+          return;
+        }
+        const next = (current + 1) % files.length;
+        if (activeName) activeName.textContent = files[current];
+        if (activeIdx) activeIdx.textContent = fmt(current);
+        if (nextName) nextName.textContent = files[next];
+        if (nextIdx) nextIdx.textContent = files.length > 1 ? fmt(next) : fmt(current);
+      }
+
+      function flipOnce() {
+        if (reducedMotion || files.length < 2) return;
+
+        const falling = activeSheet.cloneNode(true);
+        if (falling instanceof HTMLElement) {
+          falling.removeAttribute('data-doc-active');
+          falling.classList.remove('is-active', 'is-rising');
+          falling.classList.add('is-falling');
+          riffleStage.appendChild(falling);
+          setTimeout(() => {
+            falling.remove();
+          }, 520);
+        }
+
+        current = (current + 1) % files.length;
+        syncDisplay();
+
+        activeSheet.classList.remove('is-rising');
+        void activeSheet.offsetWidth;
+        activeSheet.classList.add('is-rising');
+      }
+
+      function startRiffle() {
+        if (reducedMotion || timer || files.length < 2) return;
+        timer = window.setTimeout(() => {
+          flipOnce();
+          timer = window.setInterval(flipOnce, flipMs);
+        }, 160);
+      }
+
+      function stopRiffle() {
+        if (timer) {
+          clearTimeout(timer);
+          clearInterval(timer);
+          timer = 0;
+        }
+        current = 0;
+        syncDisplay();
+        activeSheet.classList.remove('is-rising');
+        riffleStage.innerHTML = '';
+      }
+
+      folder.addEventListener('mouseenter', startRiffle);
+      folder.addEventListener('mouseleave', stopRiffle);
+      folder.addEventListener('focusin', startRiffle);
+      folder.addEventListener('focusout', stopRiffle);
+
+      window.addEventListener('kitnee:lang-change', () => {
+        stopRiffle();
+        loadFiles();
+      });
+
+      loadFiles();
+    });
+  })();
+</script>
+
+<style>
+  .htb-folder {
+    position: relative;
+    padding-top: 102px;
+    perspective: 1100px;
+  }
+
+  .htb-folder-back {
+    position: absolute;
+    inset: 26px 0 0 0;
+    background: linear-gradient(180deg, rgba(20, 16, 32, 0.95) 0%, rgba(9, 7, 15, 0.98) 100%);
+    border: 1px solid color-mix(in srgb, var(--folder-accent) 36%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--folder-accent) 24%, transparent);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .htb-folder-tab {
+    position: absolute;
+    top: -26px;
+    left: -1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 27px;
+    padding: 0 1.35rem 0 0.85rem;
+    background: rgba(20, 16, 32, 0.98);
+    border-top: 2px solid var(--folder-accent);
+    border-left: 1px solid color-mix(in srgb, var(--folder-accent) 45%, transparent);
+    color: var(--folder-accent);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  }
+
+  .htb-tab-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--folder-accent);
+    box-shadow: 0 0 8px var(--folder-accent);
+  }
+
+  .htb-folder-count {
+    position: absolute;
+    top: -24px;
+    right: 0;
+    padding: 0.16rem 0.62rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .htb-stack-well {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 32px;
+    height: 82px;
+    z-index: 2;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .htb-stack-edge {
+    position: absolute;
+    left: calc(var(--layer) * 4px);
+    right: calc(var(--layer) * 4px);
+    top: calc(28px - var(--layer) * 4.5px);
+    height: 24px;
+    background: rgba(22, 18, 36, 0.94);
+    border: 1px solid color-mix(in srgb, var(--folder-accent) 24%, rgba(255, 255, 255, 0.08));
+    border-bottom: 0;
+    opacity: calc(0.88 - var(--layer) * 0.09);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .htb-folder:hover .htb-stack-edge {
+    transform: translateY(calc(var(--layer) * -1.8px));
+  }
+
+  .htb-doc-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--folder-accent) 44%, transparent);
+    border-bottom: 0;
+    background: linear-gradient(180deg, rgba(31, 25, 50, 0.98) 0%, rgba(18, 14, 30, 0.98) 100%);
+    color: var(--text);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  }
+
+  .htb-doc-sheet.is-next {
+    left: 6px;
+    right: 6px;
+    top: 22px;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(24, 19, 39, 0.98) 0%, rgba(14, 11, 24, 0.98) 100%);
+    border-color: color-mix(in srgb, var(--folder-accent) 28%, transparent);
+    color: var(--text-muted);
+  }
+
+  .htb-doc-sheet.is-active {
+    top: 32px;
+    z-index: 3;
+  }
+
+  .htb-doc-sheet.is-rising {
+    animation: htbSheetRise 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .htb-riffle-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  :global(.htb-doc-sheet.is-falling) {
+    top: 32px;
+    z-index: 5;
+    border-color: var(--folder-accent);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.55),
+      0 0 14px color-mix(in srgb, var(--folder-accent) 32%, transparent);
+    transform-origin: bottom center;
+    animation: htbSheetDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .htb-doc-bullet {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    background: var(--folder-accent);
+  }
+
+  @keyframes htbSheetDrop {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    }
+    38% {
+      opacity: 0.96;
+      transform: translate3d(0, 14px, 16px) rotateX(-22deg) scale(1.015);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 52px, 24px) rotateX(-52deg) scale(0.98);
+    }
+  }
+
+  @keyframes htbSheetRise {
+    0% {
+      transform: translateY(-9px) scale(0.985);
+      opacity: 0.78;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .htb-folder-front {
+    position: relative;
+    z-index: 6;
+    min-height: 204px;
+    background: linear-gradient(175deg, rgba(19, 15, 30, 0.95) 0%, rgba(11, 9, 18, 0.98) 100%);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--folder-accent);
+    backdrop-filter: blur(8px);
+    transform-origin: bottom center;
+    transform: rotateX(-5deg);
+    box-shadow:
+      0 -8px 20px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 color-mix(in srgb, var(--folder-accent) 32%, transparent);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .htb-folder:hover .htb-folder-back {
+    border-color: color-mix(in srgb, var(--folder-accent) 75%, transparent);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--folder-accent) 18%, transparent);
+  }
+
+  .htb-folder:hover .htb-doc-sheet.is-active {
+    border-color: var(--folder-accent);
+  }
+
+  .htb-folder:hover .htb-folder-front {
+    transform: rotateX(-12deg);
+    border-color: color-mix(in srgb, var(--folder-accent) 76%, transparent);
+    box-shadow:
+      0 -12px 28px rgba(0, 0, 0, 0.62),
+      0 6px 24px color-mix(in srgb, var(--folder-accent) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .htb-stack-edge,
+    .htb-doc-sheet,
+    .htb-folder-front {
+      transition: none;
+      animation: none;
+    }
+    .htb-folder:hover .htb-folder-front {
+      transform: rotateX(-5deg);
+    }
+  }
+</style>
+

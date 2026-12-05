@@ -21,7 +21,7 @@ const isAbout = pathname.startsWith('/about');
     <a href="/" class="group flex shrink-0 items-center gap-3">
       <span
         class="chamfer-sm inline-flex h-8 w-8 items-center justify-center font-display text-sm font-extrabold transition-transform group-hover:scale-105"
-        style="background: var(--yellow); color: var(--yellow-ink);"
+        style="background: linear-gradient(135deg, var(--pink), var(--violet) 52%, var(--mint)); color: var(--yellow-ink);"
       >
         K
       </span>
@@ -29,8 +29,8 @@ const isAbout = pathname.startsWith('/about');
         <span class="font-display text-sm font-extrabold tracking-widest" style="color: var(--text);">
           {SITE.handle.toUpperCase()}
         </span>
-        <span class="mt-0.5 font-mono text-[0.66rem] tracking-widest" style="color: var(--cyan);">
-          NETRUNNER // LOG
+        <span class="mt-0.5 font-mono text-[0.66rem] tracking-widest" style="color: var(--violet);">
+          BLOG
         </span>
       </div>
     </a>
@@ -38,9 +38,9 @@ const isAbout = pathname.startsWith('/about');
     <div class="flex items-center gap-2">
       <span
         class="hidden items-center gap-1.5 border px-2.5 py-1 font-mono text-xs tracking-wider lg:inline-flex"
-        style="border-color: var(--border); background: var(--cyan-soft); color: var(--cyan);"
+        style="border-color: var(--border); background: var(--violet-soft); color: var(--mint);"
       >
-        <span class="inline-block h-1.5 w-1.5" style="background: var(--yellow);"></span>
+        <span class="inline-block h-1.5 w-1.5" style="background: var(--mint); box-shadow: 0 0 6px var(--mint);"></span>
         <span data-netrunner-badge>NETRUNNER #----</span>
       </span>
 
@@ -115,43 +115,6 @@ const isAbout = pathname.startsWith('/about');
       </button>
 
       <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-        title="Switch Night / Day"
-        class="chamfer-sm inline-flex h-8 w-8 cursor-pointer items-center justify-center border transition-colors hover:border-[var(--yellow)]"
-        style="background: var(--surface-solid); border-color: var(--border-subtle); color: var(--cyan);"
-      >
-        <svg
-          id="icon-sun"
-          class="hidden h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-        <svg
-          id="icon-moon"
-          class="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-      </button>
-
-      <button
         id="mobile-menu-btn"
         type="button"
         aria-label="Open menu"
@@ -216,33 +179,6 @@ const isAbout = pathname.startsWith('/about');
 
 <script is:inline>
   (() => {
-    const themeBtn = document.getElementById('theme-toggle');
-    const sun = document.getElementById('icon-sun');
-    const moon = document.getElementById('icon-moon');
-
-    function syncThemeIcons() {
-      const isDark = document.documentElement.classList.contains('dark');
-      if (sun) sun.classList.toggle('hidden', !isDark);
-      if (moon) moon.classList.toggle('hidden', isDark);
-    }
-
-    syncThemeIcons();
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const root = document.documentElement;
-        root.classList.add('disable-theme-transitions');
-        const nextDark = !root.classList.contains('dark');
-        root.classList.toggle('dark', nextDark);
-        root.classList.toggle('light', !nextDark);
-        try {
-          localStorage.setItem('kitnee-theme-v2', nextDark ? 'dark' : 'light');
-        } catch {}
-        syncThemeIcons();
-        requestAnimationFrame(() => root.classList.remove('disable-theme-transitions'));
-      });
-    }
-
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
       langBtn.addEventListener('click', () => {

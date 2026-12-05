@@ -3,14 +3,17 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, UI } from '../config/site';
-import { sortPosts } from '../utils/posts';
+import { getPostLang, sortPosts } from '../utils/posts';
 
 const allPosts = sortPosts(await getCollection('posts'));
 
 const mainPosts = allPosts.filter((p) => !(p.data.ctf || '').startsWith('HTB'));
-const latestPosts = mainPosts.slice(0, 3);
-const writeupCount = allPosts.filter((p) => p.data.category === 'writeup').length;
-const articleCount = allPosts.filter((p) => p.data.category === 'article').length;
+const latestVi = mainPosts.filter((p) => getPostLang(p) === 'vi').slice(0, 3);
+const latestEn = mainPosts.filter((p) => getPostLang(p) === 'en').slice(0, 3);
+const writeupCountVi = allPosts.filter((p) => getPostLang(p) === 'vi' && p.data.category === 'writeup').length;
+const articleCountVi = allPosts.filter((p) => getPostLang(p) === 'vi' && p.data.category === 'article').length;
+const writeupCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.category === 'writeup').length;
+const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.category === 'article').length;
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description.vi}>
@@ -26,8 +29,8 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
             style="border-color: var(--border-subtle);"
           >
             <div class="flex items-center gap-2">
-              <span class="inline-block h-2 w-2" style="background: var(--pink); box-shadow: 0 0 8px var(--pink);"></span>
-              <span style="color: var(--cyan);">CONNECTED TO // {SITE.handle.toUpperCase()}.ARCHIVE</span>
+              <span class="inline-block h-2 w-2" style="background: var(--mint); box-shadow: 0 0 8px var(--mint);"></span>
+              <span style="color: var(--violet);">CONNECTED TO // {SITE.handle.toUpperCase()}.TERMINAL</span>
             </div>
             <div class="hidden items-center gap-2 sm:flex">
               <span class="hazard-stripe inline-block h-2.5 w-14"></span>
@@ -67,7 +70,7 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
                 spellcheck="false"
                 placeholder="..."
                 class="w-full bg-transparent font-mono text-xs outline-none"
-                style="color: var(--cyan);"
+                style="color: var(--white);"
               />
             </form>
           </div>
@@ -123,7 +126,7 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
                 id="spotify-embed-toggle"
                 type="button"
                 aria-expanded="false"
-                class="chamfer-sm cursor-pointer border px-2.5 py-1 font-mono text-[0.68rem] font-bold tracking-wider transition-colors hover:bg-[var(--cyan)] hover:text-[#07080f]"
+                class="chamfer-sm cursor-pointer border px-2.5 py-1 font-mono text-[0.68rem] font-bold tracking-wider transition-colors hover:bg-[var(--cyan)] hover:text-[var(--yellow-ink)]"
                 style="border-color: var(--cyan); color: var(--cyan);"
               >
                 PLAY
@@ -163,11 +166,13 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
             <div class="text-[0.72rem]" style="color: var(--text-muted);">{SITE.terminal.sector}</div>
             <div class="mt-2 flex items-center gap-3">
               <span>
-                <strong style="color: var(--cyan);">{writeupCount}</strong>{' '}
+                <strong data-lang-only="vi" style="color: var(--cyan);">{writeupCountVi}</strong>
+                <strong data-lang-only="en" style="color: var(--cyan);">{writeupCountEn}</strong>{' '}
                 <span style="color: var(--text-muted);">WRITEUPS</span>
               </span>
               <span>
-                <strong style="color: var(--pink);">{articleCount}</strong>{' '}
+                <strong data-lang-only="vi" style="color: var(--pink);">{articleCountVi}</strong>
+                <strong data-lang-only="en" style="color: var(--pink);">{articleCountEn}</strong>{' '}
                 <span style="color: var(--text-muted);">NOTES</span>
               </span>
             </div>
@@ -177,8 +182,7 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
             type="button"
             data-lunar-trigger
             onclick="window.__triggerLunarDream && window.__triggerLunarDream()"
-            title="384,400 KM // Click the Moon"
-            aria-label="Activate Lunar Dream Easter Egg"
+            aria-label="Activate Lunar Dream"
             class="group cursor-pointer rounded-full p-1 transition-transform hover:scale-110"
           >
             <svg
@@ -203,10 +207,19 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
           </button>
         </div>
 
+        <div class="aside-gif-wrap relative flex flex-1 items-center justify-center overflow-hidden">
+          <img
+            src="/images/wife.gif"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="aside-gif-media max-h-48 w-full object-cover"
+          />
+        </div>
+
         <div class="space-y-3">
           <div class="flex items-center justify-between font-mono text-xs">
             <span style="color: var(--pink);">// {UI.en.aboutLabel}</span>
-            <span style="color: var(--text-muted);">384,400 KM</span>
           </div>
 
           <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
@@ -228,7 +241,7 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
     </section>
 
     {
-      latestPosts.length > 0 && (
+      (latestVi.length > 0 || latestEn.length > 0) && (
         <section>
           <div class="mb-6 flex items-center gap-4">
             <h2 class="font-display flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-widest sm:text-2xl">
@@ -247,8 +260,11 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
             </a>
           </div>
 
-          <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {latestPosts.map((post) => <PostCard post={post} />)}
+          <div data-lang-only="vi" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {latestVi.map((post) => <PostCard post={post} />)}
+          </div>
+          <div data-lang-only="en" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {latestEn.map((post) => <PostCard post={post} />)}
           </div>
         </section>
       )
@@ -302,10 +318,10 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
       }
 
       const statusColors = {
-        online: '#00f0ff',
-        idle: '#fcee09',
-        dnd: '#ff2a85',
-        offline: '#6b7280',
+        online: '#9ef7b8',
+        idle: '#b9a8ff',
+        dnd: '#f4a9d8',
+        offline: '#9c94b2',
       };
 
       async function pollLanyard() {
@@ -412,12 +428,12 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
       appendLine(`<span style="color:var(--pink)">$</span> <span style="color:var(--text)">${escapeHtml(raw)}</span>`);
 
       if (cmd === 'help') {
-        appendLine('commands: <span style="color:var(--cyan)">whoami</span>, <span style="color:var(--cyan)">ls</span>, <span style="color:var(--cyan)">cd</span>, <span style="color:var(--cyan)">cat flag.txt</span>, <span style="color:var(--pink)">lucy</span>, <span style="color:var(--yellow)">sandevistan</span>, <span style="color:var(--cyan)">reroll</span>, <span style="color:var(--cyan)">clear</span>');
+        appendLine('commands: <span style="color:var(--cyan)">whoami</span>, <span style="color:var(--cyan)">ls</span>, <span style="color:var(--cyan)">cd</span>, <span style="color:var(--cyan)">cat</span>, <span style="color:var(--cyan)">reroll</span>, <span style="color:var(--cyan)">clear</span>, <span style="color:var(--cyan)">...</span>');
       } else if (cmd === 'whoami') {
         const badge = document.querySelector('[data-netrunner-badge]')?.textContent || 'NETRUNNER #0000';
         appendLine(`<span style="color:var(--yellow)">${escapeHtml(badge)}</span> // clearance: GUEST_DIVER`);
       } else if (cmd === 'ls') {
-        appendLine('<span style="color:var(--cyan)">posts/</span>  <span style="color:var(--cyan)">htb/</span>  <span style="color:var(--cyan)">about/</span>  flag.txt  moon.log');
+        appendLine('<span style="color:var(--cyan)">posts/</span>  <span style="color:var(--cyan)">htb/</span>  <span style="color:var(--cyan)">about/</span>  flag.txt');
       } else if (cmd === 'cd posts' || cmd === 'cd posts/' || cmd === 'cd /posts') {
         appendLine('<span style="color:var(--cyan)">[NAV]</span> routing -> /posts/ ...');
         setTimeout(() => { window.location.href = '/posts/'; }, 220);
@@ -428,15 +444,18 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
         appendLine('<span style="color:var(--cyan)">[NAV]</span> routing -> /about/ ...');
         setTimeout(() => { window.location.href = '/about/'; }, 220);
       } else if (cmd === 'cd ~' || cmd === 'cd /' || cmd === 'cd') {
-        appendLine('<span style="color:var(--text-muted)">already at ~/</span>');
+        appendLine('<span style="color:var(--text-muted)">already at ~/ (NIGHT_CITY)</span>');
+      } else if (cmd === 'dive' || cmd === 'freecam') {
+        appendLine('<span style="color:var(--yellow)">[DIVE]</span> UI hidden — hold click to boost, [ESC] to exit.');
+        window.__enterFreeview && window.__enterFreeview();
       } else if (cmd === 'cat flag.txt') {
         appendLine('<span style="color:var(--yellow)">kitnee{w15h_w3_c0uld_g0_t0_th3_m00n_t0g3th3r}</span>');
-      } else if (cmd === 'cat moon.log' || cmd === 'lucy') {
-        appendLine('<span style="color:var(--pink)">[LUNA_UPLINK] engaging lunar dream...</span>');
-        window.__triggerLunarDream && window.__triggerLunarDream();
-      } else if (cmd === 'sandevistan') {
-        appendLine('<span style="color:var(--yellow)">[WARN]</span> Activating Sandevistan Mk.4...');
-        window.__triggerSandevistan && window.__triggerSandevistan();
+      } else if (cmd === 'lucy') {
+        appendLine('<span style="color:var(--pink)">[BREACH_PROTOCOL]</span>');
+        window.__triggerLucyBreach && window.__triggerLucyBreach();
+      } else if (cmd === 'david') {
+        appendLine('<span style="color:var(--pink)">[WARN]</span> Cyberpsychosis entered');
+        window.__triggerDavid && window.__triggerDavid();
       } else if (cmd === 'reroll') {
         window.__rerollNetrunner && window.__rerollNetrunner();
         const badge = document.querySelector('[data-netrunner-badge]')?.textContent || '';
@@ -449,3 +468,15 @@ const articleCount = allPosts.filter((p) => p.data.category === 'article').lengt
     });
   })();
 </script>
+
+<style>
+  .aside-gif-wrap {
+    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.72) 66%, transparent 98%);
+    mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.72) 66%, transparent 98%);
+  }
+
+  .aside-gif-media {
+    mix-blend-mode: screen;
+    filter: contrast(1.06) saturate(1.08);
+  }
+</style>
