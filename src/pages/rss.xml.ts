@@ -8,7 +8,7 @@ export const GET: APIRoute = async (context) => {
   const posts = sortPosts(await getCollection('posts'));
 
   return rss({
-    title: 'title' in SITE ? String(SITE.title) : SITE.handle,
+    title: SITE.handle,
     description: SITE.description.en,
     site: context.site ?? SITE.url,
     items: posts.map((post) => ({

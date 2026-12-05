@@ -14,7 +14,7 @@ export interface TimelineItem {
 export interface AchievementItem {
   year: string;
   title: string;
-  rank: string;
+  rank?: string;
   detail?: {
     vi: string;
     en: string;
@@ -138,10 +138,6 @@ export const SITE = {
   ],
   presence: {
     discordUserId: '757567296586776657',
-    fallbackStatus: {
-      vi: 'ngủ zzz ~~~',
-      en: 'sleeping',
-    },
     fallbackTrack: {
       title: 'I Really Want to Stay at Your House',
       artist: 'Rosa Walton, Hallie Coggins',
@@ -154,16 +150,13 @@ export const UI = {
   vi: {
     navHome: 'HOME',
     navPosts: 'POSTS',
-    navHtb: 'HTB',
     navAbout: 'ABOUT',
     search: 'SEARCH',
     searchTitle: 'BREACH',
     searchPlaceholder: 'Gõ tiêu đề, tag, CTF hoặc từ khóa...',
     searchEmpty: 'Không có log nào khớp.',
     searchHint: 'Gõ từ khóa để tìm trong toàn bộ writeup và bài viết.',
-    enterArchive: 'Vào kho bài viết',
     aboutLabel: 'DOSSIER',
-    aboutHeading: 'ABOUT_ME',
     aboutSub: 'Hồ sơ cá nhân, chặng đường, thành tích và sở thích.',
     pathTitle: 'PATH',
     achievementsTitle: 'ACHIEVEMENTS',
@@ -171,12 +164,8 @@ export const UI = {
     interestsTitle: 'INTERESTS',
     latestPostsTitle: 'LATEST_LOGS',
     viewAllPosts: 'XEM TẤT CẢ',
-    postsHeading: 'POSTS',
     postsSub: 'CTF writeups và blogs.',
     filterPlaceholder: 'Lọc theo tiêu đề, tag, CTF...',
-    allLangs: 'Tất cả (VI / EN)',
-    viLang: 'Tiếng Việt (vi)',
-    enLang: 'English (en)',
     allCategories: 'Tất cả',
     readMore: 'READ_FILE',
     minRead: 'phút',
@@ -191,16 +180,13 @@ export const UI = {
   en: {
     navHome: 'HOME',
     navPosts: 'POSTS',
-    navHtb: 'HTB',
     navAbout: 'ABOUT',
     search: 'SEARCH',
     searchTitle: 'BREACH',
     searchPlaceholder: 'Type a title, tag, CTF, or keyword...',
     searchEmpty: 'No matching logs found.',
     searchHint: 'Type to search across all writeups and articles.',
-    enterArchive: 'Enter archive',
     aboutLabel: 'DOSSIER',
-    aboutHeading: 'ABOUT_ME',
     aboutSub: 'Profile, path, achievements, and interests.',
     pathTitle: 'PATH',
     achievementsTitle: 'ACHIEVEMENTS',
@@ -208,12 +194,8 @@ export const UI = {
     interestsTitle: 'INTERESTS',
     latestPostsTitle: 'LATEST_LOGS',
     viewAllPosts: 'VIEW ALL',
-    postsHeading: 'POSTS',
     postsSub: 'CTF writeups and blogs.',
     filterPlaceholder: 'Filter by title, tag, CTF...',
-    allLangs: 'All languages (VI / EN)',
-    viLang: 'Vietnamese (vi)',
-    enLang: 'English (en)',
     allCategories: 'All',
     readMore: 'READ_FILE',
     minRead: 'min',

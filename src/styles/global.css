@@ -103,12 +103,6 @@
   }
 }
 
-.disable-theme-transitions *,
-.disable-theme-transitions *::before,
-.disable-theme-transitions *::after {
-  transition: none !important;
-}
-
 .chamfer {
   clip-path: polygon(
     0 0,

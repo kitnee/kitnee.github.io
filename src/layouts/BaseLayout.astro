@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import LunarMonowireBackground from '../components/LunarMonowireBackground.astro';
-import NetrunnerGate from '../components/NetrunnerGate.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
@@ -15,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = SITE.title,
+  title = SITE.handle.toUpperCase(),
   description = SITE.description.vi,
   ogType = 'website',
 } = Astro.props;
@@ -29,7 +28,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.handle.toUpperCase()} href="/rss.xml" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -52,8 +51,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     <script is:inline>
       (() => {
         try {
-          document.documentElement.classList.remove('light');
-          document.documentElement.classList.add('dark');
           const savedLang = localStorage.getItem('kitnee-lang');
           const lang = savedLang === 'en' ? 'en' : 'vi';
           document.documentElement.dataset.uiLang = lang;
@@ -93,12 +90,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
       class="pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#050408]/55 px-4 py-6 opacity-0 transition-opacity duration-500"
       aria-hidden="true"
     >
-      <p
-        class="mb-3 font-mono text-xs tracking-[0.26em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
-        style="color: var(--cyan);"
-      >
-      </p>
-
       <div class="relative flex w-full max-w-[min(86vw,1040px)] items-center justify-center">
         <video
           id="lunar-dream-video"
@@ -136,12 +127,41 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
       </button>
     </div>
 
-    <NetrunnerGate />
     <SearchModal />
     <ImageLightbox />
 
     <script is:inline>
       (() => {
+        const ROLE_KEY = 'kitnee-netrunner-id';
+        function generateId() {
+          return `NETRUNNER #${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+        function getOrCreateRole() {
+          try {
+            let id = localStorage.getItem(ROLE_KEY);
+            if (!id || !/^NETRUNNER #\d{4}$/.test(id)) {
+              id = generateId();
+              localStorage.setItem(ROLE_KEY, id);
+            }
+            return id;
+          } catch {
+            return generateId();
+          }
+        }
+        function syncBadges(role) {
+          document.querySelectorAll('[data-netrunner-badge]').forEach((el) => {
+            el.textContent = role;
+          });
+        }
+        syncBadges(getOrCreateRole());
+        window.__rerollNetrunner = () => {
+          const next = generateId();
+          try {
+            localStorage.setItem(ROLE_KEY, next);
+          } catch {}
+          syncBadges(next);
+        };
+
         if (window.__lucyEggsInit) return;
         window.__lucyEggsInit = true;
 
