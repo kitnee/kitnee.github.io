@@ -1,5 +1,5 @@
 ---
-title: "MTA 2026 — Forensics & Threat Intelligence Writeups"
+title: "MTA 2026 - Forensics & Threat Intelligence Writeups"
 description: "MTA CTF 2026 Threat Intelligence & Forensics Write-ups: DDoS và Hunt."
 pubDate: 2026-08-15
 lang: vi
@@ -32,7 +32,7 @@ Hint: Have you found the list of IOCs yet?
 
 Điểm xuất phát là tên miền `dalerocks.com`. Khi tìm kiếm tên miền này trên Internet, ta tìm thấy báo cáo [Thông tin các mối đe dọa bảo mật tháng 05/2026 của NCS Group](https://ncsgroup.vn/thong-tin-cac-moi-de-doa-bao-mat-thang-05-2026/). Báo cáo mô tả một chiến dịch phát tán PlugX nhắm vào Việt Nam, sử dụng tệp `LNK`, `PowerShell` và kỹ thuật `DLL side-loading`. Ở cuối chuỗi lây nhiễm, mã độc kết nối tới C2 `dalerocks.com`.
 
-Phần **4.2.1 – Chiến dịch phát tán mã độc PlugX nhắm mục tiêu vào Việt Nam** cung cấp danh sách IoC gồm tám mã băm SHA-256 và chính tên miền trên:
+Phần **4.2.1 - Chiến dịch phát tán mã độc PlugX nhắm mục tiêu vào Việt Nam** cung cấp danh sách IoC gồm tám mã băm SHA-256 và chính tên miền trên:
 
 ![](/images/posts/mta-2026-hunt/pic1.png)
 

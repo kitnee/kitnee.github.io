@@ -614,7 +614,7 @@ Chunk block 0:
 
 ![](/images/posts/stonks/pic40.png)
 
-- Mã hash SHA-256 của báo cáo đã kiểm toán là `b2db23c3b4c09467ed465cc6ffe7ba841412d03a3ad2444310f9e730c0eb6702`. Sau khi khôi phục file audited, mình mở ra và thấy lợi nhuận là `2,672,196`, trong khi ở báo cáo nội bộ (internal) là `–1,647,555` (đúng là số âm thật):
+- Mã hash SHA-256 của báo cáo đã kiểm toán là `b2db23c3b4c09467ed465cc6ffe7ba841412d03a3ad2444310f9e730c0eb6702`. Sau khi khôi phục file audited, mình mở ra và thấy lợi nhuận là `2,672,196`, trong khi ở báo cáo nội bộ (internal) là `-1,647,555` (đúng là số âm thật):
 
 ![](/images/posts/stonks/pic41.png)
 
@@ -623,7 +623,7 @@ Chunk block 0:
 Chênh lệch giữa báo cáo đã kiểm toán và báo cáo nội bộ là:
 
 ```math
-2,672,196 - (–1,647,555) = 4,319,751.
+2,672,196 - (-1,647,555) = 4,319,751.
 ```
 
 Vậy đáp án là: `4319751`.

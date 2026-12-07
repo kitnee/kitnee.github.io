@@ -1,5 +1,5 @@
 ---
-title: "CSCV 2026 Final — FOR02"
+title: "CSCV 2026 Final - FOR02"
 description: "FOR02 CSCV Final bảng B 2026"
 pubDate: 2026-10-18
 lang: vi

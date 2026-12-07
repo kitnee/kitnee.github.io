@@ -503,7 +503,7 @@ const htbGroupLabel =
 
     document.querySelectorAll('.prose-cyber pre.astro-code').forEach((pre) => {
       const langAttr = pre.getAttribute('data-language');
-      if (langAttr === 'mermaid' || langAttr === 'math') return;
+      if (langAttr === 'mermaid' || langAttr === 'math' || langAttr === 'latex' || langAttr === 'tex') return;
       if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
 
       const lang = pre.getAttribute('data-language') || 'text';

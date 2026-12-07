@@ -158,7 +158,7 @@ $r[$i] = $b[$i] -bxor $k[$i % $k.length]
 
 Rồi ghi kết quả đã decrypt ra `C:\ProgramData\www.dll`. Một chi tiết thú vị là cả năm đoạn giải mã đều ghi ra cùng một đường dẫn đầu ra, nên mỗi lần decrypt thành công sẽ ghi đè lên file trước đó.
 
-Sau đó malware thực thi payload cuối cùng — cụ thể là hàm `ldr` — trước khi xóa sạch mọi artifact:
+Sau đó malware thực thi payload cuối cùng - cụ thể là hàm `ldr` - trước khi xóa sạch mọi artifact:
 
 ```vb
 OK1 = "cmd /c rundll32.exe C:\ProgramData\www.dll,ldr"

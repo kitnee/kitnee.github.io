@@ -26,7 +26,7 @@ Opened the pcapng file, initially, I looked for `Protocol Hierarchy` and found s
 
 ![](/images/posts/marketdump/2026-04-05_14-51.png)
 
-**Telnet (Teletype Network):** is the ancestor of `SSH`. It is an application protocol used on the Internet or local area networks to provide a bidirectional interactive text-oriented communication facility. Crucially for this investigation, Telnet transmits all data—including usernames, passwords, and commands—in clear text without any encryption. This severe security weakness allows anyone capturing the network traffic to read the exact keystrokes and data exchanged between the client and the server.
+**Telnet (Teletype Network):** is the ancestor of `SSH`. It is an application protocol used on the Internet or local area networks to provide a bidirectional interactive text-oriented communication facility. Crucially for this investigation, Telnet transmits all data-including usernames, passwords, and commands-in clear text without any encryption. This severe security weakness allows anyone capturing the network traffic to read the exact keystrokes and data exchanged between the client and the server.
 
 Filtered the `Telnet` protocol, we can see the attacker tried to brute force the `USERNAME` and `PASSWORD` of a `SQL` database:
 

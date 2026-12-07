@@ -1,5 +1,5 @@
 ---
-title: "CSCV 2026 Qual — Forensics Writeups"
+title: "CSCV 2026 Qual - Forensics Writeups"
 description: "2 bài CSCV Qual 2026: From Update to Encrypt và Silent Room."
 pubDate: 2026-10-12
 lang: vi

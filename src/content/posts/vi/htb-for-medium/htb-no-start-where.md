@@ -100,7 +100,7 @@ Giờ ta đã biết payload bị mã hóa là sản phẩm của Havoc. Tiếp 
 
 > *Kinh nghiệm của mình là nếu đọc kỹ source code, ta có thể tiết kiệm được rất nhiều thời gian debug mấy tool trên mạng nếu nó không chạy đúng với case của mình.*
 
-Sau khi hiểu sơ về `Havoc`, mình tìm thấy [script này](https://github.com/Immersive-Labs-Sec/HavocC2-Forensics) có sẵn để dùng. Nó tự động tìm các tham số như `AES-key`, `AES-iv`, `agent-id`, ... nếu người dùng không truyền vào — quá xịn!
+Sau khi hiểu sơ về `Havoc`, mình tìm thấy [script này](https://github.com/Immersive-Labs-Sec/HavocC2-Forensics) có sẵn để dùng. Nó tự động tìm các tham số như `AES-key`, `AES-iv`, `agent-id`, ... nếu người dùng không truyền vào - quá xịn!
 
 Vậy chỉ cần chạy script là có flag đúng không? Mỡ đấy mà húp, ta có thể chạy thử bằng:
 

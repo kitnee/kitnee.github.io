@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { SITE, UI } from '../../config/site';
+import { UI } from '../../config/site';
 import { getPostLang, sortPosts } from '../../utils/posts';
 
 const allPosts = sortPosts(await getCollection('posts'));
@@ -24,7 +24,7 @@ const allTags = Array.from(tagMeta.entries())
   .map(([tag, meta]) => ({ tag, langs: Array.from(meta.langs).join(',') }));
 ---
 
-<BaseLayout title="Posts" description={SITE.description.vi}>
+<BaseLayout title="Posts">
   <div class="mx-auto mt-8 max-w-6xl px-4 pb-12">
 
     <div class="mb-6">
@@ -114,7 +114,7 @@ const allTags = Array.from(tagMeta.entries())
       </div>
     </div>
 
-    <div id="posts-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => <PostCard post={post} enableTagFilter={true} />)}
     </div>
 

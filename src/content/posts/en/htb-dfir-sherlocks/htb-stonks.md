@@ -31,7 +31,7 @@ The image revealed two NTFS partitions:
 * Partition 2 [40095MB]: NONAME [NTFS] (contains the root directories of the Windows `C:\` drive).
 * Partition 3 [512MB]: Data [NTFS] (contains departmental data such as HR, IT, Finance, etc., along with a specific directory named `System Volume Information`).
 
-I initially analyzed Partition 3. Inside almost every directory, most entries — except for $I30 — appeared in pairs: the original file and a corresponding `.FileSlack` entry:
+I initially analyzed Partition 3. Inside almost every directory, most entries - except for $I30 - appeared in pairs: the original file and a corresponding `.FileSlack` entry:
 
 > **File Slack**: The unused bytes between the logical EOF and the end of its last allocated cluster. These bytes are not part of the file's logical content, but may still contain residual data from previous filesystem activity. Read more about it here [File Slack](https://www.networkintelligence.ai/blogs/file-slack-vs-ram-slack-vs-drive-slack/).
 
@@ -67,7 +67,7 @@ Although the mechanism is the same, the structures used to store chunks have cha
 
 ![](/images/posts/stonks/pic5.png)
 
-The key `ProductName` is `Windows Server 2012 R2 Datacenter`. You can read more about it in [Microsoft — Data Deduplication Overview (Windows Server 2012 R2 and 2012)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831602(v=ws.11)). So those are a few initial investigation steps; now let's move to the questions.
+The key `ProductName` is `Windows Server 2012 R2 Datacenter`. You can read more about it in [Microsoft - Data Deduplication Overview (Windows Server 2012 R2 and 2012)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831602(v=ws.11)). So those are a few initial investigation steps; now let's move to the questions.
 
 ### Tasks
 #### Data Deduplication Configuration
@@ -107,7 +107,7 @@ So I set up a `Windows Server 2012 R2` VM. You can download the ISO file from Mi
 
 ![](/images/posts/stonks/pic9.png)
 
-The picture shows the earliest event ID `6153`—Optimization job completed—at `2025-09-18 10:11:07 UTC`. The job's elapsed time was 3 seconds, which checks out because the earlier event ID `6148`—Optimization job started—was recorded at `2025-09-18 10:11:04 UTC`, and `Saved space` was `6805707` bytes.
+The picture shows the earliest event ID `6153`-Optimization job completed-at `2025-09-18 10:11:07 UTC`. The job's elapsed time was 3 seconds, which checks out because the earlier event ID `6148`-Optimization job started-was recorded at `2025-09-18 10:11:04 UTC`, and `Saved space` was `6805707` bytes.
 
 ##### Task 5
 Using the same log, I checked the most recent completed job. At that point, the total number of optimized files was `168`. A side note is that `Optimized files count` is cumulative; it doesn't show the number of files optimized by that individual job but the total number of optimized files reported at that point:
@@ -614,7 +614,7 @@ Chunk block 0:
 
 ![](/images/posts/stonks/pic40.png)
 
-- The audited report's SHA-256 hash should be `b2db23c3b4c09467ed465cc6ffe7ba841412d03a3ad2444310f9e730c0eb6702`. After recovering the audited file, I opened it and found that the profit was `2,672,196`, while in the internal report, it was `–1,647,555` (yes, it's really a negative number):
+- The audited report's SHA-256 hash should be `b2db23c3b4c09467ed465cc6ffe7ba841412d03a3ad2444310f9e730c0eb6702`. After recovering the audited file, I opened it and found that the profit was `2,672,196`, while in the internal report, it was `-1,647,555` (yes, it's really a negative number):
 
 ![](/images/posts/stonks/pic41.png)
 
@@ -623,7 +623,7 @@ Chunk block 0:
 The difference between the audited and the internal report was:
 
 ```math
-2,672,196 - (–1,647,555) = 4,319,751.
+2,672,196 - (-1,647,555) = 4,319,751.
 ```
 
 So the answer is: `4319751`.

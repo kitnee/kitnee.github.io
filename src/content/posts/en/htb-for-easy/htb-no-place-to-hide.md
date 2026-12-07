@@ -24,7 +24,7 @@ cover: "/images/covers/htb.jpg"
 ### I CAN SEE YOUU
 The description mentions an `RDP - Remote Desktop Protocol` session. Usually, we can look for `.rdp` files or Event Logs. However, in this challenge, those are unavailable, so we can look into `RDP Bitmap Caching`.
 
-**RDP Bitmap Caching:** To improve performance and reduce network bandwidth, the RDP client saves frequently used graphical images (bitmaps) — such as icons, taskbar fragments, or wallpaper pieces — to the local disk. Even after a session ends, these tiles remain in the cache files (.bin or .bmc). By reassembling these tiles, we can literally see what the attacker saw on their screen. In this challenge, we are given:
+**RDP Bitmap Caching:** To improve performance and reduce network bandwidth, the RDP client saves frequently used graphical images (bitmaps) - such as icons, taskbar fragments, or wallpaper pieces - to the local disk. Even after a session ends, these tiles remain in the cache files (.bin or .bmc). By reassembling these tiles, we can literally see what the attacker saw on their screen. In this challenge, we are given:
 * bcache24.bmc: Used by older RDP clients (Windows XP/7), however this one is empty
 * Cache0000.bin: Used by modern RDP clients (Windows 8/10/11). 
 

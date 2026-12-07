@@ -1,4 +1,4 @@
-export interface TimelineItem {
+interface TimelineItem {
   period: string;
   org: string;
   role: {
@@ -11,7 +11,7 @@ export interface TimelineItem {
   };
 }
 
-export interface AchievementItem {
+interface AchievementItem {
   year: string;
   title: string;
   rank?: string;
@@ -156,12 +156,7 @@ export const UI = {
     searchPlaceholder: 'Gõ tiêu đề, tag, CTF hoặc từ khóa...',
     searchEmpty: 'Không có log nào khớp.',
     searchHint: 'Gõ từ khóa để tìm trong toàn bộ writeup và bài viết.',
-    aboutLabel: 'DOSSIER',
     aboutSub: 'Hồ sơ cá nhân, chặng đường, thành tích và sở thích.',
-    pathTitle: 'PATH',
-    achievementsTitle: 'ACHIEVEMENTS',
-    focusTitle: 'FOCUS_AREAS',
-    interestsTitle: 'INTERESTS',
     latestPostsTitle: 'LATEST_LOGS',
     viewAllPosts: 'XEM TẤT CẢ',
     postsSub: 'CTF writeups và blogs.',

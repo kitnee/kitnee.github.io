@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-:root,
-.dark {
+:root {
   --bg: #1f101e;
   --bg-grid: rgba(244, 169, 216, 0.05);
   --bg-glow-1: rgba(244, 169, 216, 0.18);
@@ -23,10 +20,8 @@
   --cyan: #9ef7b8;
   --cyan-soft: rgba(158, 247, 184, 0.11);
   --mint: #9ef7b8;
-  --mint-soft: rgba(158, 247, 184, 0.11);
   --yellow: #f7e27d;
   --yellow-ink: #07060b;
-  --accent: #b9a8ff;
   --accent-text: #9ef7b8;
   --code-bg: #0a0810;
   --code-border: rgba(185, 168, 255, 0.22);
@@ -82,11 +77,6 @@
     -webkit-user-select: text;
   }
 
-  .font-mono,
-  kbd {
-    font-family: 'Share Tech Mono', 'JetBrains Mono', ui-monospace, monospace;
-  }
-
   pre,
   pre code,
   .prose-cyber code {
@@ -101,17 +91,6 @@
     background-color: var(--yellow);
     color: var(--yellow-ink);
   }
-}
-
-.chamfer {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% 100%,
-    16px 100%,
-    0 calc(100% - 16px)
-  );
 }
 
 .chamfer-sm {
@@ -443,9 +422,7 @@ html[data-ui-lang="en"] [data-lang-only="vi"] {
   display: none !important;
 }
 
-html.dark .astro-code,
-html.dark .astro-code span {
-  color: var(--shiki-dark) !important;
+.astro-code {
   background-color: var(--code-bg) !important;
 }
 
@@ -453,6 +430,7 @@ html.dark .astro-code span {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.82;
+  overflow-wrap: anywhere;
 }
 
 .prose-cyber > * + * {
@@ -703,7 +681,7 @@ html.dark .astro-code span {
   padding: 0.1rem 0.38rem;
   font-size: 0.85em;
   font-weight: 500;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .prose-cyber .code-block-wrapper {
@@ -747,6 +725,7 @@ html.dark .astro-code span {
   margin: 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
+  overflow-wrap: normal;
   font-size: 0.85rem;
   line-height: 1.65;
 }
@@ -878,10 +857,11 @@ html.dark #mermaid-modal-stage .cluster-label {
 
 .prose-cyber .math-block {
   margin: 1.4rem 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  background: var(--code-bg);
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
   overflow-x: auto;
+  overflow-wrap: normal;
   max-width: 100%;
   text-align: center;
   color: var(--text);

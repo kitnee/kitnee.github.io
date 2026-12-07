@@ -200,7 +200,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
           root.classList.add('david-active');
           window.__showLucyToast(
             'DAVID // CYBERPSYCHOSIS',
-            'Sandevistan neural overload — afterimage desync engaged.',
+            'Sandevistan neural overload - afterimage desync engaged.',
             4200,
           );
 
@@ -288,7 +288,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
         let lucyBreachTimer = 0;
         let lucyBreachRaf = 0;
         let lucyBreachIntervals = [];
-        let lucyBreachTimeouts = [];
 
         function stopLucyBreach() {
           clearTimeout(lucyBreachTimer);
@@ -297,9 +296,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
             lucyBreachRaf = 0;
           }
           lucyBreachIntervals.forEach((id) => clearInterval(id));
-          lucyBreachTimeouts.forEach((id) => clearTimeout(id));
           lucyBreachIntervals = [];
-          lucyBreachTimeouts = [];
           document.documentElement.classList.remove('lucy-breach-active');
           const stage = document.getElementById('lucy-breach-stage');
           if (stage) stage.remove();

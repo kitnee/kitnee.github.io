@@ -16,7 +16,7 @@ const writeupCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
 const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.category === 'article').length;
 ---
 
-<BaseLayout description={SITE.description.vi}>
+<BaseLayout>
   <div class="mx-auto mt-6 flex max-w-6xl flex-col gap-10 px-4 pb-10">
 
     <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -70,7 +70,7 @@ const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
                 spellcheck="false"
                 placeholder="..."
                 class="w-full bg-transparent font-mono text-xs outline-none"
-                style="color: var(--white);"
+                style="color: var(--text);"
               />
             </form>
           </div>
@@ -116,7 +116,7 @@ const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
                   class="mt-0.5 truncate text-xs font-semibold transition-colors group-hover:text-[var(--cyan)] sm:text-sm"
                   style="color: var(--text);"
                 >
-                  {SITE.presence.fallbackTrack.title} — {SITE.presence.fallbackTrack.artist}
+                  {SITE.presence.fallbackTrack.title} - {SITE.presence.fallbackTrack.artist}
                 </div>
               </div>
             </a>
@@ -350,7 +350,7 @@ const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
               labelEl.style.color = 'var(--cyan)';
             }
             if (trackEl) {
-              trackEl.textContent = `${sp.song} — ${sp.artist}`;
+              trackEl.textContent = `${sp.song} - ${sp.artist}`;
             }
             if (sp.track_id) {
               currentTrackId = sp.track_id;
@@ -375,7 +375,7 @@ const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
               labelEl.style.color = 'var(--pink)';
             }
             if (trackEl) {
-              trackEl.textContent = `${feedBar.dataset.fallbackTitle} — ${feedBar.dataset.fallbackArtist}`;
+              trackEl.textContent = `${feedBar.dataset.fallbackTitle} - ${feedBar.dataset.fallbackArtist}`;
             }
             currentTrackId = extractTrackId(feedBar.dataset.fallbackUrl || '');
             if (trackLink instanceof HTMLAnchorElement) {
