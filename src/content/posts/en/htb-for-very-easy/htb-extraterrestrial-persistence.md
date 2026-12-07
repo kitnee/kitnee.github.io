@@ -1,6 +1,6 @@
 ---
 title: "Extraterrestrial Persistence"
-description: "Received the .sh file, I use VSCode to open it:"
+description: "There is a rumor that aliens have developed a persistence mechanism that is impossible to detect. After investigating her recently compromised Linux server, Pandora found a possible sample of this mechanism. Can you analyze it and find out how they install their persistence?"
 pubDate: 2026-03-23
 lang: en
 category: writeup
@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** a file named `persistence.sh`
-* **Description:**
+* **Description:** There is a rumor that aliens have developed a persistence mechanism that is impossible to detect. After investigating her recently compromised Linux server, Pandora found a possible sample of this mechanism. Can you analyze it and find out how they install their persistence?
 * **Hints:**   
     * No hints are given 
 

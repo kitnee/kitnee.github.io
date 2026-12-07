@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`
 * **Description:** Trong một đợt red team gần đây, một trong các server của chúng tôi đã bị xâm nhập. Sau khi kết thúc, đội red team đáng lẽ phải xóa toàn bộ artifact độc hại và cơ chế persistence đã dùng trong dự án. Tuy nhiên các kỹ sư của chúng tôi vẫn phát hiện còn sót lại khá nhiều thứ. Do đó chúng tôi tin rằng vẫn còn những cơ chế khác đang hoạt động. Ta có thể phát hiện ra chúng bằng cách điều tra file network capture này không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 File `pcap` khá nhỏ với 96.5% gói tin bắt được là giao thức TCP, nên mình follow thẳng TCP stream.
 
 Ở TCP stream 1, mình phát hiện một file `.ps1`:
@@ -143,5 +143,5 @@ Sau khi giải mã, shellcode đã đọc được, mình chạy `strings` và l
 
 ![](/images/posts/red-failure/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{00000ps_1_t0t4lly_f0rg0t_1t}`

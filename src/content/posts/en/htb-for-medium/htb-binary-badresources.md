@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a file named `wanted.msc`.
 * **Description:** From the spreadsheet
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
+## 2. Investigation
 An `.msc` file is a **Microsoft Management Console Snap-in Control** file. It is used by **Microsoft Management Console** (mmc.exe) to store console configurations, such as Services, Event Viewer, Device Manager, or other administrative snap-ins.
   
 Normally, an `.msc` file opens a Windows management interface. But do attackers only think that? Let's see.

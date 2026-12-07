@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `19-05-21_22532255.pcap`, một script php `support.php` và một file text `to-do.txt`.
 * **Description:** Một attacker đã tìm thấy lỗ hổng trên web server cho phép upload file PHP tùy ý lên Apache server của chúng tôi. Hacker đã upload lên thứ trông giống một webshell bị obfuscate (`support.php`). Chúng tôi giám sát mạng 24/7 và ghi log bằng tcpdump (file log được cung cấp ghi lại khoảng thời gian hai phút trước khi chúng tôi tắt dịch vụ HTTP để điều tra), tuy nhiên chúng tôi cần bạn giúp phân tích và xác định các lệnh attacker đã gõ để biết những gì đã bị xâm phạm.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### PASS ME THE KIIII
+## 2. Investigation
+### PASS ME THE KIIII
 File `to-do.txt` không có gì ngoài việc lặp lại mô tả đề bài, nên ta khởi động luôn với script php bị obfuscate:
 
 ```php
@@ -149,5 +149,5 @@ Mật khẩu là `chainsaw`. Mở lại app KeePass, điền mật khẩu vào l
 
 Ta sẽ thấy một mục tên `Flag` với username `artikrh` còn phần password đang bị ẩn. Copy password ra là có flag.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{pr0tect_y0_shellZ}`

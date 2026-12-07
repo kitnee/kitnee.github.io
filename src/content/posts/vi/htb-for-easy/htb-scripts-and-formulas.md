@@ -14,15 +14,19 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** thư mục `Log` của một máy tính, một file vbs `invoice.vbs` và một shortcut `Invoice_01.lnk`
 * **Description:** Sau khi mỏ cuối cùng mà UNZ dựa vào để khai thác phần lớn Vitalium bị cạn kiệt, UNZ đã thuê một nhà địa chất địa phương khảo sát các địa điểm tiềm năng từng được dùng trong quá khứ cho hoạt động khai thác phụ. Tuy nhiên, sau khi hoàn tất khảo sát và chuẩn bị nộp báo cáo, nhà địa chất này lại mất tích một cách bí ẩn! Vài tháng sau, một hóa đơn kỳ lạ liên quan đến cuộc khảo sát của ông được gửi tới Bộ phận. Vì là nhân viên mới, người thư ký không hay biết chuyện trước đây và đã mở hóa đơn đó lên. Đột nhiên, phe Arodor lại tiến rất sát đến việc dẫn đầu trong cuộc đua khai thác Vitalium! Với các file Logs từ máy tính của thư ký cùng tệp hóa đơn, hãy chỉ ra phương thức xâm nhập và cách phe Arodor đã chiếm quyền truy cập!
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### DEAD DROP RESOLVERRRR
-* **Câu hỏi thứ nhất:** `What program is being copied, renamed, and what is the final name? (Eg: notepad.exe:picture.jpeg)`
+## 2. Investigation
+### DEAD DROP RESOLVERRRR
+#### Task 1
+
+```text
+What program is being copied, renamed, and what is the final name? (Eg: notepad.exe:picture.jpeg)
+```
    * Với file shortcut được cho, ta cần xem nó trỏ tới đâu bằng cách chạy `strings` với tham số `-e l` vì Linux sẽ bỏ qua phần dữ liệu UTF-16LE của shortcut `.lnk`:
    ```bash
    strings -e l Invoice_01.lnk 
@@ -31,10 +35,14 @@ cover: "/images/covers/htb.jpg"
    * Ta thấy lệnh PowerShell copy file `cscript.exe` thành `calc.exe`
 Đáp án là: `cscript.exe:calc.exe`
 
-* **Câu hỏi thứ hai:** `What is the name of the function that is used for deobfuscating the strings, in the VBS script? (Eg: funcName)`
-    * Câu này yêu cầu ta mở `invoice.vbs`. Mình dùng `VSCode` để mở.
-    * Bên trong, ngoài các dòng chú thích vô nghĩa, có hai hàm bị obfuscate đập vào mắt mình:
- 
+#### Task 2
+
+```text
+What is the name of the function that is used for deobfuscating the strings, in the VBS script? (Eg: funcName)
+```
+* Câu này yêu cầu ta mở `invoice.vbs`. Mình dùng `VSCode` để mở.
+* Bên trong, ngoài các dòng chú thích vô nghĩa, có hai hàm bị obfuscate đập vào mắt mình:
+
 ```vb
 Function ZbVxxAHCsiTnKpIJ()
         Dim yNSlalZeGAsokjsP
@@ -70,49 +78,69 @@ Function ZbVxxAHCsiTnKpIJ()
 
 Đáp án là: `LLdunAaXwVgKfowf`
 
-* **Câu hỏi thứ ba:** `What program is used for executing the next stage? `
-    * Ở cuối hàm `ZbVxxAHCsiTnKpIJ`, ta thấy lệnh `iex` của PowerShell để thực thi một file ps1.
-    * Vậy ta chốt được đáp án.
+#### Task 3
+
+```text
+What program is used for executing the next stage?
+```
+* Ở cuối hàm `ZbVxxAHCsiTnKpIJ`, ta thấy lệnh `iex` của PowerShell để thực thi một file ps1.
+* Vậy ta chốt được đáp án.
 
 Vậy đáp án là: `powershell.exe`
 
-* **Câu hỏi thứ tư:** `What is the Spreadsheet ID the malicious actor downloads the next stage from? (Eg: U3ByZWFkU2hlZXQgSUQK)`
-    * Giờ ta cần deobfuscate đoạn VBScript, bắt đầu từ hàm giải mã:
+#### Task 4
+
+```text
+What is the Spreadsheet ID the malicious actor downloads the next stage from? (Eg: U3ByZWFkU2hlZXQgSUQK)
+```
+* Giờ ta cần deobfuscate đoạn VBScript, bắt đầu từ hàm giải mã:
        1. Nhận chuỗi `t` làm đầu vào, rồi cấp phát mảng `msStr` có đúng `Len(t)` phần tử
        2. Vòng lặp for chạy từ 1 đến hết chuỗi, gán từng ký tự vào `msStr[i]`
        3. Vòng lặp thứ hai duyệt từng ký tự trong `msStr`, nếu là chữ thường và không phải chữ số thì nối vào chuỗi mới.
-    * Giờ ta dễ dàng giải mã hàm `ZbVxxAHCsiTnKpIJ` bằng cách xóa `| iex` và `WScript.Shell.Run`, thay bằng lệnh in ra màn hình `WScript.StdOut.WriteLine cMtARTHTmbqbxauA`:
-    ```vb
-    ' Remember to delete the invoke-request and objShell.Run cMtARTHTmbqbxauA
-    ' Replace the Run line by this line
-    WScript.StdOut.WriteLine cMtARTHTmbqbxauA
-    ``` 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-33.png)
+* Giờ ta dễ dàng giải mã hàm `ZbVxxAHCsiTnKpIJ` bằng cách xóa `| iex` và `WScript.Shell.Run`, thay bằng lệnh in ra màn hình `WScript.StdOut.WriteLine cMtARTHTmbqbxauA`:
+```vb
+' Remember to delete the invoke-request and objShell.Run cMtARTHTmbqbxauA
+' Replace the Run line by this line
+WScript.StdOut.WriteLine cMtARTHTmbqbxauA
+``` 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-33.png)
 
-    * Decode chuỗi base64 ta thu được một `URL`: `https://sheets.googleapis.com/v4/spreadsheets/1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ?key=AIzaSyDUpjSf7R1l1dQohA5Qv9EdyWA3KB...&ranges=Sheet1!O37&includeGridData=true`
-    * Ta xác định được Spreadsheet ID là `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
+* Decode chuỗi base64 ta thu được một `URL`: `https://sheets.googleapis.com/v4/spreadsheets/1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ?key=AIzaSyDUpjSf7R1l1dQohA5Qv9EdyWA3KB...&ranges=Sheet1!O37&includeGridData=true`
+* Ta xác định được Spreadsheet ID là `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
 Vậy đáp án là: `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
 
-* **Câu hỏi thứ năm:** `What is the Sheet Name and Cell Number that houses the payload? (Eg: Sheet1:A1)`
-    * Trong cùng URL đó ta thấy `ranges=Sheet1!O37`, nên biết payload nằm ở `Sheet1:O37`.
-    * Kỹ thuật này gọi là **Dead Drop Resolver:** Đây là một kỹ thuật né tránh (evasion) nâng cao, trong đó attacker lợi dụng các dịch vụ web hợp pháp, có độ tin cậy cao của bên thứ ba (như Google Sheets, Twitter, Pastebin hay GitHub) để lưu trữ payload độc hại hoặc cấu hình C2.
-    * Thay vì kết nối trực tiếp tới một IP hay domain khả nghi, malware truy vấn tới một domain uy tín (`googleapis.com` trong trường hợp này). Vì hầu hết firewall doanh nghiệp và công cụ giám sát mạng đều whitelist sẵn dịch vụ của Google, traffic này hòa lẫn hoàn toàn vào hoạt động bình thường của người dùng, giúp attacker bypass thành công các lớp phát hiện ở tầng mạng.
-      
+#### Task 5
+
+```text
+What is the Sheet Name and Cell Number that houses the payload? (Eg: Sheet1:A1)
+```
+* Trong cùng URL đó ta thấy `ranges=Sheet1!O37`, nên biết payload nằm ở `Sheet1:O37`.
+* Kỹ thuật này gọi là **Dead Drop Resolver:** Đây là một kỹ thuật né tránh (evasion) nâng cao, trong đó attacker lợi dụng các dịch vụ web hợp pháp, có độ tin cậy cao của bên thứ ba (như Google Sheets, Twitter, Pastebin hay GitHub) để lưu trữ payload độc hại hoặc cấu hình C2.
+* Thay vì kết nối trực tiếp tới một IP hay domain khả nghi, malware truy vấn tới một domain uy tín (`googleapis.com` trong trường hợp này). Vì hầu hết firewall doanh nghiệp và công cụ giám sát mạng đều whitelist sẵn dịch vụ của Google, traffic này hòa lẫn hoàn toàn vào hoạt động bình thường của người dùng, giúp attacker bypass thành công các lớp phát hiện ở tầng mạng.
+
 Vậy đáp án là: `Sheet1:O37`
 
-* **Câu hỏi thứ sáu:** `What is the Event ID that relates to Powershell execution? (Eg: 5991)`
-    * Trong Windows Event Viewer, Event ID `4104` ghi lại đoạn code PowerShell thực tế được thực thi.
-    * Bạn có thể mở file log `Microsoft-Windows-PowerShell%4Operational.evtx` để tự kiểm tra:
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-55.png)
-    
+#### Task 6
+
+```text
+What is the Event ID that relates to Powershell execution? (Eg: 5991)
+```
+* Trong Windows Event Viewer, Event ID `4104` ghi lại đoạn code PowerShell thực tế được thực thi.
+* Bạn có thể mở file log `Microsoft-Windows-PowerShell%4Operational.evtx` để tự kiểm tra:
+![](/images/posts/scripts-and-formulas/2026-04-06_00-55.png)
+
 Vậy đáp án là: `4104`
 
-* **Câu hỏi thứ bảy:** `In the final payload, what is the XOR Key used to decrypt the shellcode? (Eg: 1337)`
-    * Vì đoạn script vừa thu được chỉ curl một payload khác từ web về, ta cần xem nó đã tải payload gì.
-    * Do đã có file log nên ta dùng `chainsaw` để săn các event khả nghi:
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-45_1.png) 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-45.png) 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-46.png)
+#### Task 7
+
+```text
+In the final payload, what is the XOR Key used to decrypt the shellcode? (Eg: 1337)
+```
+* Vì đoạn script vừa thu được chỉ curl một payload khác từ web về, ta cần xem nó đã tải payload gì.
+* Do đã có file log nên ta dùng `chainsaw` để săn các event khả nghi:
+![](/images/posts/scripts-and-formulas/2026-04-06_00-45_1.png) 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-45.png) 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-46.png)
 Vậy đáp án là: `35`
 
 ```bash

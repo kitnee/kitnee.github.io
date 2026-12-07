@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `capture.pcapng`
 * **Description:** We noticed some interesting traffic coming from outer space. An unknown group is using a Command and Control server. After an exhaustive investigation, we discovered they had infected multiple scientists from Pandora's private research lab. Valuable research is at risk. Can you find out how the server works and retrieve what was stolen?
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 A C2 challenge go with a pcapng file, what a combo, let's analyze it.
 
 Analyzed the file by checking hierarchy protocol, I could see almost entire payload is transmitted via TCP, so I chose to follow TCP stream.
@@ -133,5 +133,5 @@ Opened the image I could retrieve the flag:
 
 ![](/images/posts/interstellar-c2/pic17.png)
     
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{hOw_c4N_y0U_s3e_pOSH_cOmM4nd?}`

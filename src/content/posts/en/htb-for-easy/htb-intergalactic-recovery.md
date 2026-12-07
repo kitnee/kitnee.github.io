@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a folder include 3 disk image.
 * **Description:** Miyuki's team stores all the evidence from important cases in a shared RAID 5 disk. Especially now that the case IMW-1337 is almost completed, evidences and clues are needed more than ever. Unfortunately for the team, an electromagnetic pulse caused by Draeger's EMP cannon has partially destroyed the disk. Can you help her and the rest of team recover the content of the failed disk?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### RAIDER
+## 2. Investigation
+### RAIDER
 From the description, we know that these 3 disks are from a shared RAID 5 disk. Doing some research to find more information about RAID5:
 
 ![](/images/posts/intergalactic-recovery/2026-03-29_23-34.png)
@@ -89,5 +89,5 @@ sudo mdadm --stop /dev/md0
 sudo losetup -d #<device loop you use>
 ```
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{f33ls_g00d_t0_b3_1nterg4l4ct1c_m0st_w4nt3d}`

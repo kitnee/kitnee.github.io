@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `sustraffic` và một file exe tên `smphost`.
 * **Description:** Tôi đã phát hiện một chương trình khả nghi trong máy đang gửi các HTTP request tới một web server. Hãy kiểm tra file traffic capture và file thực thi được cung cấp để phân tích. (Lưu ý: Flag gồm 2 phần)
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### there's only ONE fish in my sea
+## 2. Investigation
+### there's only ONE fish in my sea
 Đầu tiên, sau khi mở file pcapng, mình xem **Protocol Hierarchy** để tìm giao thức đáng ngờ nhất, nhưng như bạn thấy `TCP` chiếm tới 100% số gói tin nên ta cần tập trung hoàn toàn vào `TCP stream`.
 
 ![](/images/posts/fishy-http/2026-03-24_22-22.png)
@@ -93,7 +93,7 @@ Mình làm tương tự với `stream 3`, `stream 5` và `stream 7`. `stream 3` 
 
 Phần 2 của flag là: `h77P_s73417hy_revSHELL}`
 
-#### I DON'T WANT UR BODY
+### I DON'T WANT UR BODY
 Sau khi decode hết các TCP stream chứa chuỗi base64, mình chuyển sang kiểm tra `smphost.exe`. Ném file vào **Detect it Easy** thì thấy nó chủ yếu viết bằng C++ và C#, nên mình mở bằng **dotPeek**:
 
 ![](/images/posts/fishy-http/2026-03-24_23-03.png)
@@ -403,5 +403,5 @@ int main()
 
 ![](/images/posts/fishy-http/2026-03-24_23-44.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Th4ts_d07n37_h77P_s73417hy_revSHELL}`

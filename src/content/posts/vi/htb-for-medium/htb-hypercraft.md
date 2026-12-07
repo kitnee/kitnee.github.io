@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `hypercraft.eml`
 * **Description:** Email này có vẻ đến từ một đặc vụ của chúng ta, Axel Knight, nhưng Axel đã mất tích nhiều tuần và chúng ta tin rằng anh ta đã bị khống chế. Email tuyên bố có thông tin quan trọng giúp ta thắng cuộc chiến này, nhưng trước khi dùng ta muốn chắc chắn nó an toàn để mở. Hãy phân tích email này xem nó là thật hay chỉ là phe Arodorians đang phishing, và tìm flag.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đầu tiên, mở file `.eml` bằng VSCode để xem nội dung email, bên trong có một tệp đính kèm mã hóa base64:
 
 ![](/images/posts/hypercraft/pic1.png)
@@ -230,5 +230,5 @@ Sau khi decode các mảng byte xor, logic còn lại của PowerShell trở nê
 
 ![](/images/posts/hypercraft/pic10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{l0ts_of_l4Y3rs_iN_th4t_1}`

@@ -14,28 +14,36 @@ cover: "/images/covers/cyberbenchmark-2026.jpg"
 
 ## The Gilded Ghost
 
-#### 1. Analysis
-**Task 1:** What filesystem is used in the USB image?
+### 1. Analysis
+#### Task 1
+
+```text
+What filesystem is used in the USB image?
+```
 
 - We're given a file named `usb.img`. Running `file` on it shows it's a `DOS/MBR boot sector` with a partition starting at sector `2048`. So we can use `fsstat` to inspect it further:
 
 ![](/images/posts/the-gilded-ghost/2026-05-15_21-06.png)
 
-> *DOS/MBR boot sector:* the first sector of a storage device using the MBR partitioning scheme. It contains boot code and a partition table where each entry describes the partition type, starting offset, and size.
+> **DOS/MBR boot sector**: the first sector of a storage device using the MBR partitioning scheme. It contains boot code and a partition table where each entry describes the partition type, starting offset, and size.
 
-> *FAT32:* a filesystem in Microsoft's FAT family that uses a 32-bit File Allocation Table to manage clusters and store files. It's commonly used on USB drives, SD cards, and removable media because of its broad cross-OS compatibility.
+> **FAT32**: a filesystem in Microsoft's FAT family that uses a 32-bit File Allocation Table to manage clusters and store files. It's commonly used on USB drives, SD cards, and removable media because of its broad cross-OS compatibility.
 
 So the answer is: `FAT32`
 
-
-**Task 2:** What is the partition start offset (in sectors) for the filesystem?
+#### Task 2
+```text
+What is the partition start offset (in sectors) for the filesystem?
+```
 
 - We already found this in the previous task.
 
 So the answer is: `2048`
 
-
-**Task 3:** What file explains how to use the payload?
+#### Task 3
+```text
+What file explains how to use the payload?
+```
 
 - Let's open the `.img` file in `FTK Imager` to check its contents:
 
@@ -62,16 +70,19 @@ bash /tmp/stage.sh
 
 ![](/images/posts/the-gilded-ghost/2026-05-15_21-06_2.png)
 
-> *openssl:* an open-source toolkit for cryptographic tasks such as encrypting/decrypting data, generating and managing certificates, keys, hashes, and digital signatures, as well as SSL/TLS protocols. In the command above, `enc` is OpenSSL's file encryption/decryption subcommand.
+> **openssl**: an open-source toolkit for cryptographic tasks such as encrypting/decrypting data, generating and managing certificates, keys, hashes, and digital signatures, as well as SSL/TLS protocols. In the command above, `enc` is OpenSSL's file encryption/decryption subcommand.
 
 - From those steps, we can recover `stage.sh` by following the instructions in `README.txt`.
 
 So the answer is: `README.txt`
 
 
-**Task 4:** What is the Sleuth Kit metadata address (inode number shown by fls) for the deleted setup.sh file?
+#### Task 4
+```text
+What is the Sleuth Kit metadata address (inode number shown by fls) for the deleted setup.sh file?
+```
 
-> *Sleuth Kit:* a forensic toolkit for analyzing filesystem images. Its `fls` utility lists files along with their metadata address/inode for each entry, including deleted files.
+> **Sleuth Kit**: a forensic toolkit for analyzing filesystem images. Its `fls` utility lists files along with their metadata address/inode for each entry, including deleted files.
 
 - So we can run `fls` to check the metadata address of `setup.sh`:
 
@@ -85,7 +96,10 @@ So the answer is: `13`
 
 
 
-**Task 5:** What encryption algorithm is used to protect the payload? (format: ***-***-***)
+#### Task 5
+```text
+What encryption algorithm is used to protect the payload? (format: ***-***-***)
+```
 
 - We already analyzed `setup.sh` above.
 
@@ -93,14 +107,20 @@ So the answer is: `aes-256-cbc`
 
 
 
-**Task 6:** What key/passphrase is used to decrypt the encrypted payload?
+#### Task 6
+```text
+What key/passphrase is used to decrypt the encrypted payload?
+```
 
 - We already analyzed `setup.sh` above.
 
 So the answer is: `AllH4!lVANE!!!`
 
 
-**Task 7:** What is the attacker's SSH public key comment/identity string?
+#### Task 7
+```text
+What is the attacker's SSH public key comment/identity string?
+```
 
 - Let's decrypt `payload.enc` to recover `stage.sh`:
 
@@ -180,20 +200,26 @@ So the answer is: `D9:GildedWeaver:Ghost`
 
 
 
-**Task 8:** What is the full path of the file that was exfiltrated?
+#### Task 8
+```text
+What is the full path of the file that was exfiltrated?
+```
 
 - We see `OUTDIR` is set to `"/tmp/gw"`, and the collected data is archived to `"${OUTDIR}/loot.tar.gz"`.
 
 So the answer is: `/tmp/gw/loot.tar.gz`
 
 
-**Task 9:** What is the exfiltration destination (full URL path)?
+#### Task 9
+```text
+What is the exfiltration destination (full URL path)?
+```
 
 - We can find this URL right at the top of `stage.sh`.
 
 So the answer is: `http://uplink.korvia.gov:8080/api/v1/ingest`
 
-#### 2. Questions and Answers
+### 2. Questions and Answers
 <table style="width: 100%; border-collapse: collapse; color: #ffffff; background-color: #1e1e1e; font-family: sans-serif;">
   <thead>
     <tr style="background-color: #333333;">
@@ -255,8 +281,8 @@ So the answer is: `http://uplink.korvia.gov:8080/api/v1/ingest`
 
 ## Stay Hydrated
 
-#### 1. Evidence Analysis
-##### Initial Analysis
+### 1. Evidence Analysis
+#### Initial Analysis
 Unzipping the provided archive gives us a `.vhdx` virtual disk and an EWF image (`.E01`) of a data volume.
 
 ![](/images/posts/stay-hydrated/pic1.png)
@@ -292,7 +318,7 @@ A quick look shows that each `.enc` file is consistently 256 bytes larger than i
 
 ![](/images/posts/stay-hydrated/pic5.png)
 
-##### Wiper's Logic
+#### Wiper's Logic
 After extracting `main.exe` and checking it with [VirusTotal](www.virustotal.com) and `Detect It Easy`, it turns out this is indeed the wiper/ransomware executable mentioned in the challenge.
 
 ![](/images/posts/stay-hydrated/pic6.png)
@@ -468,7 +494,7 @@ Here's how the malware works:
 
 Since we don't have the RSA private key, decrypting the `.enc` files directly is out of the question.
 
-##### NTFS Data Deduplication
+#### NTFS Data Deduplication
 Continuing to browse the directory tree of `D.E01`, a very interesting set of files shows up under:
 
 ```text
@@ -572,7 +598,7 @@ That's the core insight of this challenge.
 
 ![](/images/posts/stay-hydrated/pic10.jpeg)
 
-##### Rehydration + Final Goal
+#### Rehydration + Final Goal
 So our next goal is to recover these deleted files. This reconstruction process is called `rehydration`. To be clear, I broke it down into the following steps:
 
 **Step 1: Find which files are Dedup reparse points**
@@ -656,7 +682,7 @@ At this point, I pivoted to recovering those two `.7z` archives.
 
 Once I knew which records to recover, I took their logical sizes: `240726` and `243588` bytes. These sizes let us track down the matching `Stream map` inside `Stream\*.ccc`:
 
-> `Stream map`: a metadata structure inside `Stream` that maps a logical file to its list of chunks in the ChunkStore. For a deduplicated file, Windows uses the stream map to know which chunks belong to the file, what order to assemble them in, how large each chunk is, and which hash verifies each chunk in `Data`.
+> **Stream map**: a metadata structure inside `Stream` that maps a logical file to its list of chunks in the ChunkStore. For a deduplicated file, Windows uses the stream map to know which chunks belong to the file, what order to assemble them in, how large each chunk is, and which hash verifies each chunk in `Data`.
 
 Since there isn't much public documentation on this online, with a bit of help from AI I worked out the structure of a valid `Stream map` for a file:
 
@@ -944,7 +970,7 @@ Once I had `StarlineTicketing_Release_1.0.0.7z`, I saw its contents were encrypt
 
 So next, I went hunting for the password to unlock this `.7z` archive.
 
-##### Masqueraded Process Lasso
+#### Masqueraded Process Lasso
 Browsing the original disk tree under:
 
 ```text
@@ -1034,7 +1060,7 @@ This time, the output looked much more interesting:
 
 ![](/images/posts/stay-hydrated/pic20.png)
 
-##### Keepass
+#### Keepass
 From the `keepass` context, `ED6zY3HDy1CLR` isn't the archive password itself, it's the master password for KeePass.
 
 Checking back in `D.E01`, there are several `.kdbx` databases inside `Password Mangager`. After testing them, this master password unlocked `Dev.kdbx`:
@@ -1064,7 +1090,7 @@ Meanwhile, repeating the same recovery process on the other `StarlineTicketing_R
 
 ![](/images/posts/stay-hydrated/pic24.png)
 
-#### 2. Flag
+### 2. Flag
 * The flag is: `HTB{d4t@_d3dupl1c4t10n_1s_sup3r_und3rRat3d}`.
 
 ![](/images/posts/stay-hydrated/solve.png)

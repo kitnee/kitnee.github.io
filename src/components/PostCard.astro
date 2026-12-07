@@ -26,18 +26,10 @@ const isWriteup = category === 'writeup';
   data-category={category}
   data-tags={tags.map((t) => t.toLowerCase()).join(',')}
 >
-
-  <div
-    class="h-[2px] w-full"
-    style={isWriteup
-      ? 'background: linear-gradient(90deg, var(--pink), var(--violet), var(--mint), transparent);'
-      : 'background: linear-gradient(90deg, var(--mint), var(--violet), transparent);'}
-  ></div>
-
   <a
     href={href}
-    class="relative block aspect-video w-full shrink-0 overflow-hidden border-b"
-    style="border-color: var(--border-subtle);"
+    class="relative block aspect-video w-full shrink-0 overflow-hidden"
+    style="background: var(--code-bg);"
   >
     {
       cover ? (
@@ -83,6 +75,11 @@ const isWriteup = category === 'writeup';
       )
     }
   </a>
+
+  <div
+    class="h-px w-full shrink-0 opacity-65"
+    style="background: linear-gradient(90deg, transparent, var(--pink) 24%, var(--violet) 52%, var(--mint) 78%, transparent);"
+  ></div>
 
   <div class="flex min-h-0 flex-1 flex-col gap-3 p-4">
     <h2 class="line-clamp-2 text-base font-bold leading-snug tracking-tight">

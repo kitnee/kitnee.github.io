@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a vbscript named `SatelliteGuidance.vbs`.
 * **Description:** Miyuki has come across what seems to be a suspicious process running on one of her spaceship's navigation systems. After investigating the origin of this process, it seems to have been initiated by a script called "SatelliteGuidance.vbs". Eventually, one of your engineers informs her that she found this file in the spaceship's Intergalactic Inbox and thought it was an interactive guide for the ship's satellite operations. She tried to run the file but nothing happened. You and Miyuki start analysing it and notice you don't understand its code... it is obfuscated! What could it be and who could be behind its creation? Use your skills to uncover the truth behind the obfuscation layers.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 The malicious script is highly obfuscated:
 
 ![](/images/posts/precious-guidance/pic1.png)
@@ -72,28 +72,28 @@ cscript.exe //nologo SatelliteGuidance_edit.vbs
 
 After running the edited script, I got all the real functions after being deobfuscated, I group the functions into 3 categories:
 
-> *Anti-Analysis & System Checks*
-> * femoral(): Checks if the CPU has fewer than 3 cores. If true, it terminates the script to evade sandboxes.
-> * Kim(): Checks the system uptime. If the computer was booted less than 10 minutes ago, it terminates.
-> * RKKOG(): Checks the machine's RAM. If it's less than ~1GB, it assumes it's in a VM and terminates
-> * LBUd(): Checks running processes against a blacklist of analysis tools (e.g., Wireshark, Procmon) and ensures there are at least 28 processes running
-> * RCtu(): Checks the size of the logical disk. If the hard drive is smaller than ~50GB, it terminates.
-> * zWY(): Acts as an execution delay by running a large loop and sleeping, aiming to outlast sandbox analysis timeouts
-> 
-> *Execution & Payload Handling:*
-> * pooch(): Drops the embedded payload by decrypting an array and saving it as `textual.m3u` in the `Temp` folder.
-> * dciwP(): Uses `Shell.Application` to extract the contents of the dropped `textual.m3u` file, then deletes the original archive.
-> * serenade(): The main execution routine. It executes the extracted malicious payload via `rundll32` (or runs `calc.exe` if in debug mode).
-> * DRYX(): Creates an `adobe.url` shortcut in the Temp folder to ensure the malware only runs once.
-> * WIqe(): Sends an `HTTP GET` request to a specified URL using `MSXML2.ServerXMLHTTP`
->
-> *Helpers:*
-> * hNZCG(): Helper function that retrieves the path to the Windows %TEMP% directory.
-> * coherent(): Deletes the original VBScript file `WScript.ScriptFullName` to hide its tracks.
-> * LgA(): Termination routine. Calls the self-delete function and forces the script to quit.
-> * tarpon(): Checks for a specific file `76795.txt` in `Downloads` to determine if the script should run in developer/debug mode
-> * enamel(): Logging function. Displays debug messages in a MsgBox if the debug mode is active.
-> * hTGtM(): Displays a fake "MSVCR101.dll is missing" error message to trick the victim.
+* Anti-Analysis & System Checks:
+  * femoral(): Checks if the CPU has fewer than 3 cores. If true, it terminates the script to evade sandboxes.
+  * Kim(): Checks the system uptime. If the computer was booted less than 10 minutes ago, it terminates.
+  * RKKOG(): Checks the machine's RAM. If it's less than ~1GB, it assumes it's in a VM and terminates
+  * LBUd(): Checks running processes against a blacklist of analysis tools (e.g., Wireshark, Procmon) and ensures there are at least 28 processes running
+  * RCtu(): Checks the size of the logical disk. If the hard drive is smaller than ~50GB, it terminates.
+  * zWY(): Acts as an execution delay by running a large loop and sleeping, aiming to outlast sandbox analysis timeouts
+
+* Execution & Payload Handling:
+  * pooch(): Drops the embedded payload by decrypting an array and saving it as `textual.m3u` in the `Temp` folder.
+  * dciwP(): Uses `Shell.Application` to extract the contents of the dropped `textual.m3u` file, then deletes the original archive.
+  * serenade(): The main execution routine. It executes the extracted malicious payload via `rundll32` (or runs `calc.exe` if in debug mode).
+  * DRYX(): Creates an `adobe.url` shortcut in the Temp folder to ensure the malware only runs once.
+  * WIqe(): Sends an `HTTP GET` request to a specified URL using `MSXML2.ServerXMLHTTP`
+
+* Helpers:
+  * hNZCG(): Helper function that retrieves the path to the Windows %TEMP% directory.
+  * coherent(): Deletes the original VBScript file `WScript.ScriptFullName` to hide its tracks.
+  * LgA(): Termination routine. Calls the self-delete function and forces the script to quit.
+  * tarpon(): Checks for a specific file `76795.txt` in `Downloads` to determine if the script should run in developer/debug mode
+  * enamel(): Logging function. Displays debug messages in a MsgBox if the debug mode is active.
+  * hTGtM(): Displays a fake "MSVCR101.dll is missing" error message to trick the victim.
 
 So now we know `pooch` is the main function to make the `textual.m3u` output. I decided to copy all deobfuscate functions and paste them to `SatelliteGuidance_edit.vbs` above. NThen I remove the comment in `pooch` and run the script again:
 
@@ -107,7 +107,7 @@ However, a crash happens due to an error in line 800, scroll up, it was this lin
 
 ![](/images/posts/precious-guidance/pic8.png)
 
-> This error is fundamentally a `VBScript` syntax and scoping issue. In VBScript, methods or properties that begin with a dot such as `.WriteText` or `.SaveToFile` must be enclosed strictly within a `With [ObjectName]` ... `End With` block.
+> *This error is fundamentally a `VBScript` syntax and scoping issue. In VBScript, methods or properties that begin with a dot such as `.WriteText` or `.SaveToFile` must be enclosed strictly within a `With [ObjectName]` ... `End With` block.*
 
 Since the `SECRET` array decryption is called outside of this `With` block, the interpreter encounters the `.WriteText` method but does not know which object it belongs to. Since the `ADODB.Stream` reference is missing or out of scope, the script immediately crashes.
 
@@ -192,5 +192,5 @@ It appends a hex string then use `ToString` to decode then assigns it to a varia
 
 ![](/images/posts/precious-guidance/pic15.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{TrAvEl_GuIdAncE_AftEr_LifE}`

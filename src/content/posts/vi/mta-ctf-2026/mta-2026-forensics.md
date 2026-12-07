@@ -19,7 +19,7 @@ cover: "/images/covers/mta-2026.jpg"
 
 ## Hunt
 
-### 1. Miêu tả bài
+### 1. Scenario
 
 Trong quá trình Threat Hunting, chúng tôi phát hiện một địa chỉ C&C được kết nối bởi nhiều máy tính khác nhau trong tổ chức, có lưu lượng mạng đáng ngờ xuất hiện. Đồng thời, chúng tôi đã thu thập được một số tài liệu được cho là đã bị thu thập bởi mã độc có liên quan đến C&C này và bị mã độc lạm dụng. Bạn có thể tìm ra thông tin Username đã tạo tài liệu và hash SHA256 của tài liệu này được không? C&C: dalerocks.com
 
@@ -27,7 +27,8 @@ Format flag: MTA60{username_hash SHA256}
 
 Hint: Have you found the list of IOCs yet?
 
-### 2. Phân tích domain `dalerocks.com`
+### 2. Investigate
+#### `dalerocks.com`
 
 Điểm xuất phát là tên miền `dalerocks.com`. Khi tìm kiếm tên miền này trên Internet, ta tìm thấy báo cáo [Thông tin các mối đe dọa bảo mật tháng 05/2026 của NCS Group](https://ncsgroup.vn/thong-tin-cac-moi-de-doa-bao-mat-thang-05-2026/). Báo cáo mô tả một chiến dịch phát tán PlugX nhắm vào Việt Nam, sử dụng tệp `LNK`, `PowerShell` và kỹ thuật `DLL side-loading`. Ở cuối chuỗi lây nhiễm, mã độc kết nối tới C2 `dalerocks.com`.
 
@@ -47,7 +48,7 @@ Mẫu này có thể tra cứu trên [MalwareBazaar](https://bazaar.abuse.ch/sam
 
 ![](/images/posts/mta-2026-hunt/pic2.png)
 
-### 3. Phân tích `Giấy mời.docx.zip`
+#### `Giấy mời.docx.zip`
 
 Sau khi tải mẫu về và kiểm tra lại mã băm, kết quả khớp với IoC:
 
@@ -108,7 +109,7 @@ Các mã băm liên quan trực tiếp tới `Giấy mời` là:
 | `CNCLID.dll` | `f93923341c3e4b43015a2a1ca0b21ec115035447f2398eaea1aff1377f6d9d5d` |
 | `Canon.dat` | `1e05e5ec247641bfcfa51ea16d45a5330a8bcd2d4d5c8593be375c3e2acf9b82` |
 
-### 4. Tách tài liệu mồi khỏi `Canon.dat`
+#### `Canon.dat`
 
 Khi kiểm tra `Canon.dat`, ta có thể tìm thấy chữ ký đầu tệp ZIP `PK\x03\x04` tại offset `276574`. Khác với phần payload bị mã hóa, vùng dữ liệu này là một tệp ZIP đọc được trực tiếp. Bên cạnh đó nội dung trong file zip còn thể hiện các thuộc tính của 1 file `.docx` đó là `[Content_Types].xml`, `rels\.rels`,... Đây là dấu hiệu cho thấy một tài liệu Word đã được nối vào `Canon.dat`.
 
@@ -132,7 +133,7 @@ Phần overlay có kích thước `18158` byte. Tệp thu được là một DOC
 
 Nội dung tài liệu là giấy mời của Viện Đào tạo và Phát triển nhân lực mời tham dự khai mạc. Nội dung có tính thực tế nên có vẻ đây là tài liệu bị thu thập rồi tái sử dụng làm mồi nhử, đúng với dữ kiện của đề bài.
 
-### 5. Xác định username tạo tài liệu
+#### Lure Document
 
 Metadata của tài liệu nằm trong `docProps/core.xml`. Có thể đọc trực tiếp mà không cần mở tài liệu:
 
@@ -151,7 +152,7 @@ Các trường đáng chú ý:
 
 ![](/images/posts/mta-2026-hunt/pic9.png)
 
-### 6. Flag
+### 3. Flag
 
 Trường `lastModifiedBy` là trường đáp án chứ không phải trường creator. Ghép username của người tạo tài liệu với SHA-256 của chính tài liệu theo định dạng đề bài:
 
@@ -170,13 +171,14 @@ MTA60{HieuGLLite_0e1af119fcdf669dc18377ab346217b6b0d247c28d330a5a80f14aadc1d9222
 
 ## DDoS
 
-### 1. Miêu tả bài
+### 1. Scenario
 
 Ứng dụng thanh toán quốc tế của một ngân hàng đã bị tấn công DDoS. Nhóm điều tra đã trích xuất nhật ký từ ứng dụng đó để điều tra nguyên nhân của cuộc tấn công DDoS vào cổng thanh toán quốc tế. Điều tra cách thức nhóm tấn công thực hiện cuộc tấn công DDoS vào cổng thanh toán quốc tế của ngân hàng và tìm ra địa chỉ IP của kẻ tấn công.
 
 Format: MTA60{sha256(IP)}
 
-### 2. Phân tích log
+### 2. Investigate
+#### Bank's Log & DDoS Traffic Patterns
 
 File log có dạng JSON theo từng dòng, trong đó các trường quan trọng gồm:
 
@@ -207,7 +209,7 @@ GET /payment/checkout?data?q=<random>
 GET /payment/checkout?data=<token>
 ```
 
-#### Nhóm 1:
+**Nhóm 1: Malformed-query flood**
 
 Nhóm đầu tiên có số lượng rất lớn. Sau tham số `q` luôn là chuỗi ngẫu nhiên 12 ký tự, ví dụ:
 
@@ -227,7 +229,7 @@ Sau khi về nhà và sử dụng AI phân tích sâu hơn, mình phát hiện �
 
 Tiếp tục steer và dùng AI để tìm hiểu thêm thông tin, mình biết thêm rằng một request sai định dạng vẫn có thể khiến ứng dụng thử nhiều backend trước khi trả lỗi, làm tăng chi phí xử lý phía ngân hàng. Đây là dấu hiệu của HTTP Layer-7 GET flood vào endpoint checkout.
 
-#### Nhóm 2:
+**Nhóm 2: Valid-token replay**
 
 Nhóm thứ hai là replay một token thanh toán hợp lệ:
 
@@ -250,7 +252,7 @@ Pha 1: malformed-query flood qua proxy pool
 Pha 2: valid-token flood qua proxy/Tor/VPS pool
 ```
 
-### 3. Workflow của phiên thanh toán bình thường
+#### Normal Payment Session Workflow
 
 Sau một lúc quan sát, ta thấy được một phiên thanh toán bình thường thường có flow:
 
@@ -276,7 +278,7 @@ Thông thường, người dùng chỉ làm việc với một token tại một
 
 Nhưng đấy lại là những gì mà attacker đã làm trong chall này xD.
 
-### 4. Dấu vết operator
+#### Operator's Traces
 
 Khi kiểm tra các request trước thời điểm DDoS, ta thấy IP `42.114.215.243` có hành vi bất thường:
 
@@ -390,7 +392,7 @@ request: GET /payment/checkout?data=eyJpZCI6MTg2MjExMDM3NywiY29udHJvbCI6IjlhMzg1
 
 Request được lặp lại sau hai giây nhưng không có flow hoàn tất giao dịch. Điều này tiếp tục củng cố giả thuyết IP này đang kiểm tra endpoint thanh toán, không thực hiện giao dịch bình thường.
 
-### 5. Liên hệ với thời điểm DDoS
+#### Cross-Referencing with DDoS Timestamp
 
 Trong thời gian DDoS đang diễn ra, token `1862103823` mà `42.114.215.243` từng mở trước đó lại xuất hiện.
 
@@ -423,7 +425,7 @@ Dòng cuối cực key: IP `42.114.215.243` quay lại kiểm tra token cũ tron
 
 IP này không kiểm tra token DDoS `1862156129` trực tiếp. Thay vào đó, nó dùng token cũ làm một control URL để xem cổng thanh toán còn hoạt động hay không. Kết quả `500` rồi timeout cho thấy cuộc tấn công đã ảnh hưởng đến backend ntn. Hành vi này rất phù hợp với attacker kiểm tra hiệu quả của cuộc tấn công.
 
-### 6. Kết luận
+### 3. Attack Chain
 
 Cuộc tấn công được thực hiện theo hướng:
 
@@ -474,7 +476,7 @@ printf '42.114.215.243' | sha256sum
 
 ```
 
-### 7. Flag
+### 4. Flag
 
 ```text
 MTA{5d8ff637aa91217932331185a75808fdc42762b0dd5173f25db0caca4383c403}

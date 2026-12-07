@@ -1,6 +1,6 @@
 ---
 title: "Urgent"
-description: "First, we need to know that the .eml file is a file format used to store and archive individual email messages, including the subject, sender, body, and attachments."
+description: "In the midst of Cybercity's \"Fray,\" a phishing attack targets its factions, sparking chaos. As they decode the email, cyber sleuths race to trace its source, under a tight deadline. Their mission: unmask the attacker and restore order to the city..."
 pubDate: 2026-03-23
 lang: en
 category: writeup
@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** a file named `Urgent Faction Recruitment Opportunity - Join Forces Against KORP™ Tyranny.eml`
-* **Description:**
+* **Description:** In the midst of Cybercity's \"Fray,\" a phishing attack targets its factions, sparking chaos. As they decode the email, cyber sleuths race to trace its source, under a tight deadline. Their mission: unmask the attacker and restore order to the city. In the neon-lit streets, the battle for cyber justice unfolds, determining the factions' destiny.
 * **Hints:**   
     * No hints are given 
 

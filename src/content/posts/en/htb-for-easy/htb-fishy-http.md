@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `sustraffic`, and an exe file named `smphost`.
 * **Description:** I found a suspicious program on my computer making HTTP requests to a web server. Please review the provided traffic capture and executable file for analysis. (Note: Flag has two parts)
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### there's only ONE fish in my sea
+## 2. Investigation
+### there's only ONE fish in my sea
 Firstly, after opening the pcapng, I investigated the **Protocol Hierarchy** to find the most sus protocol, however as you can see the `TCP` accounts for 100% packets so we need to fully focus on the `TCP stream`.
 
 ![](/images/posts/fishy-http/2026-03-24_22-22.png)
@@ -93,7 +93,7 @@ I do the same thing with `stream 3`, `stream 5` and `stream 7`. So `stream 3` an
 
 part 2 of the flag is: `h77P_s73417hy_revSHELL}` 
 
-#### I DON'T WANT UR BODY
+### I DON'T WANT UR BODY
 After decoding all the TCP stream that contains the base64 string, I tried something new with the `smphost.exe`. Loading the file to **Detect it Easy**, this file mostly written in C++ and C#, so I opened it by **dotPeek**:
 
 ![](/images/posts/fishy-http/2026-03-24_23-03.png)
@@ -403,5 +403,5 @@ That script gives me the first part of the flag: `HTB{Th4ts_d07n37_`
 
 ![](/images/posts/fishy-http/2026-03-24_23-44.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{Th4ts_d07n37_h77P_s73417hy_revSHELL}`

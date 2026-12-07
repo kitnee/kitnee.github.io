@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a `.xlsm` file named `free_decryption.js`
 * **Description:** Intergalactic Federation stated that it managed to prevent a large-scale phishing campaign that targeted all space personnel across the galaxy. The enemy's goal was to add as many spaceships to their space-botnet as possible so they can conduct distributed destruction of intergalactic services (DDOIS) using their fleet. Since such a campaign can be easily detected and prevented, malicious actors have changed their tactics. As stated by officials, a new spear phishing campaign is underway aiming high value targets. Now Klaus asks your opinion about a mail it received from "sales@unlockyourmind.gal", claiming that in their galaxy it is possible to recover its memory back by following the steps contained in the attached file.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### WHAT'S JOKER SAID ???
+## 2. Investigation
+### WHAT'S JOKER SAID ???
 Initially, you don't wanna click on the file, since`.xlsm` is actually a zip file, let's unzip it first to see its `.xml`.
 
 After unzipping, there are three subfolders `_rels`, `docProps`, `xl` and a file named `[Content_Types].xml`. After investigating, I found this `sheet1.xml` laid in this path `xl\macrosheets\sheet1.xml` with suspicious keyword:
@@ -98,5 +98,5 @@ print(strings)
 
 ![](/images/posts/free-services/2026-03-27_00-56.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{1s_th1s_g4l4xy_l0st_1n_t1m3??!}`

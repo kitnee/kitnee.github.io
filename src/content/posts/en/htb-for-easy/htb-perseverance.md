@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** 1 BTR file named `INDEX.BTR`, 3 MAP files `MAPPING1.MAP`, `MAPPING2.MAP`, `MAPPING3.MAP` and a DATA file `OBJECTS.DATA`.
 * **Description:** During a recent security assessment of a well-known consulting company, the competent team found some employees' credentials in publicly available breach databases. Thus, they called us to trace down the actions performed by these users. During the investigation, it turned out that one of them had been compromised. Although their security engineers took the necessary steps to remediate and secure the user and the internal infrastructure, the user was getting compromised repeatedly. Narrowing down our investigation to find possible persistence mechanisms, we are confident that the malicious actors use WMI to establish persistence. You are given the WMI repository of the user's workstation. Can you analyze and expose their technique?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### WMI REPOSITORY PARSERRRR
+## 2. Investigation
+### WMI REPOSITORY PARSERRRR
 Based on the information from the description, we can identify these files belong to a `WMI repository`. After a research, I found these information in this link: [WMI repository file format](https://github.com/libyal/dtformats/blob/main/documentation/WMI%20repository%20file%20format.asciidoc)
 
 * **WMI repository - Windows Management Instrumentation:** is a central database storing Windows management data. 
@@ -83,5 +83,5 @@ Now using the script logic to decode the payload, we can use `CyberChef` with re
 
 Often I use `remove null bytes` recipe but from this challenge I could notice such a small change can lead through a consequece. Back to the decoded payload, I found a `HTB` base64 format string. Decode the string then I easily got the flag. 
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{1_th0ught_WM1_w4s_just_4_M4N4g3m3nt_T00l}`

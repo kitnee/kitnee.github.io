@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** 1 file BTR tên `INDEX.BTR`, 3 file MAP `MAPPING1.MAP`, `MAPPING2.MAP`, `MAPPING3.MAP` và 1 file DATA `OBJECTS.DATA`.
 * **Description:** Trong một đợt đánh giá bảo mật gần đây của một công ty tư vấn nổi tiếng, đội chuyên trách phát hiện thông tin đăng nhập của một số nhân viên trong các cơ sở dữ liệu bị lộ công khai. Họ đã nhờ chúng tôi truy vết hành động của những user này. Quá trình điều tra cho thấy một người trong số họ đã bị xâm nhập. Dù các kỹ sư bảo mật đã thực hiện các bước xử lý và tăng cường bảo vệ cho user cũng như hạ tầng nội bộ, tài khoản đó vẫn liên tục bị xâm nhập lại. Thu hẹp phạm vi điều tra để tìm cơ chế persistence, chúng tôi khá chắc kẻ tấn công đã dùng WMI để duy trì quyền truy cập. Bạn được cung cấp WMI repository từ máy trạm của user đó. Hãy phân tích và làm rõ kỹ thuật của chúng.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### WMI REPOSITORY PARSERRRR
+## 2. Investigation
+### WMI REPOSITORY PARSERRRR
 Dựa vào thông tin từ đề bài, ta biết các file này thuộc về một `WMI repository`. Sau khi tìm hiểu, mình có thêm thông tin từ link này: [WMI repository file format](https://github.com/libyal/dtformats/blob/main/documentation/WMI%20repository%20file%20format.asciidoc)
 
 * **WMI repository - Windows Management Instrumentation:** là cơ sở dữ liệu trung tâm lưu trữ dữ liệu quản trị của Windows.
@@ -83,5 +83,5 @@ Giờ áp dụng đúng logic của script để decode payload, ta dùng `Cyber
 
 Thường mình hay dùng recipe `remove null bytes`, nhưng qua bài này mình mới thấy một thay đổi nhỏ như vậy cũng có thể dẫn đến hậu quả lớn. Quay lại payload đã decode, mình thấy một chuỗi base64 dạng `HTB`. Decode nó ra là dễ dàng lấy được flag.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{1_th0ught_WM1_w4s_just_4_M4N4g3m3nt_T00l}`

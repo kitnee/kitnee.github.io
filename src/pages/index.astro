@@ -16,7 +16,7 @@ const writeupCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
 const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.category === 'article').length;
 ---
 
-<BaseLayout title={SITE.handle.toUpperCase()} description={SITE.description.vi}>
+<BaseLayout description={SITE.description.vi}>
   <div class="mx-auto mt-6 flex max-w-6xl flex-col gap-10 px-4 pb-10">
 
     <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -445,9 +445,6 @@ const articleCountEn = allPosts.filter((p) => getPostLang(p) === 'en' && p.data.
         setTimeout(() => { window.location.href = '/about/'; }, 220);
       } else if (cmd === 'cd ~' || cmd === 'cd /' || cmd === 'cd') {
         appendLine('<span style="color:var(--text-muted)">already at ~/ (NIGHT_CITY)</span>');
-      } else if (cmd === 'dive' || cmd === 'freecam') {
-        appendLine('<span style="color:var(--yellow)">[DIVE]</span> UI hidden — hold click to boost, [ESC] to exit.');
-        window.__enterFreeview && window.__enterFreeview();
       } else if (cmd === 'cat flag.txt') {
         appendLine('<span style="color:var(--yellow)">kitnee{w15h_w3_c0uld_g0_t0_th3_m00n_t0g3th3r}</span>');
       } else if (cmd === 'lucy') {

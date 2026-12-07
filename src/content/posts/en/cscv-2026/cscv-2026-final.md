@@ -14,7 +14,7 @@ cover: "/images/covers/cscv-2026.jpg"
 ---
 
 ## FOR02
-
+### Description
 * **Scenario:** A workstation holding internal data was compromised. The attacker wiped the data and overwrote all free disk space to make recovery impossible. It is known that a very important text file once existed on the data partition but no longer does. Recover the full directory path of that file.
 * **Flag format:** `CSCV2026{<full_filepath>}`
 
@@ -47,9 +47,9 @@ At record numbers `672-681` and `710`, I found a suspicious file named `playlist
 
 Normally, when parsing `$J` with `$MFT` together, the parent path of the file should be resolved; however, in this disk, the folder containing the file was also deleted and overwritten, so the tool can't resolve this path anymore. However, it's still able to keep the `ParentEntryNumber` as well as `ParentSequenceNumber` of this file:
 
-> *ParentEntryNumber:* The MFT record index of the parent directory containing the file.
+> **ParentEntryNumber**: The MFT record index of the parent directory containing the file.
 
-> *ParentSequenceNumber:* A counter tracking how many times the parent directory's MFT record has been reused, combined with the entry number to prevent false path resolution when MFT entries are overwritten.
+> **ParentSequenceNumber**: A counter tracking how many times the parent directory's MFT record has been reused, combined with the entry number to prevent false path resolution when MFT entries are overwritten.
 
 So we just need to do a backtrack homework until the root archive to find the full path:
 
@@ -67,7 +67,7 @@ So we just need to do a backtrack homework until the root archive to find the fu
 
 The `EntryNumber = 5` stands for the root archive, which means we have reached the full path of the deleted file, it's `\Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt`.
 
-> In NTFS architecture, the first 16 MFT records (0-15) are strictly reserved for system metadata files, where Entry Number 5 is hardcoded as the root directory (.) of the volume.
+> **EntryNumber**: In NTFS architecture, the first 16 MFT records (0-15) are strictly reserved for system metadata files, where Entry Number 5 is hardcoded as the root directory (.) of the volume.
 
 ### Flag
 * The flag is: `CSCV2026{\Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt}`

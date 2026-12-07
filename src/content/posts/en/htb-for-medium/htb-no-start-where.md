@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`
 * **Description:** As echoes of the Dark War lingered in UNZ's cyber-warfare HQ, a beacon blinked ominously. An analyst turned a wary eye to the screen. The alarm signal originated from the main system that controls the mining machinery! It was an attack from the Board of Arodor, aimed at crippling the mining infrastructure. Initial investigation of the network traffic revealed that the system has been compromised! Your task is to disinfect the system by uncovering the infiltration method and potential post-exploitation steps!
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 Opening the pcap file using `Wireshark`, using `Hierarchy Protocol`, I can see that majority of packages are sending via `HTTP` method, so let's follow the trace:
 
 ![](/images/posts/no-start-where/pic1.png)
@@ -69,8 +69,8 @@ The malware tries to create new folder `CB56.tmp` in my vm `%TEMP`, then create 
 
 As you can see, the `CB58.bat` file is highly obfuscated, I can deobfuscate it manually, but it will cost lot of time, so I use [this tool](https://github.com/dissectmalware/batch_deobfuscator) to save up my time:
 
-> If you want to do by hand, the deobfuscate logic is: with every strings look like this `%x:~a,b%`, you take `b` characters starting from index `a` of the `x` variable.
-> Such as a environment variable `%Public%` which points to `C:\Users\Public`, `%pUBLIc:~13,1%` is take 1 character from index 13 of `C:\Users\Public`, which is the letter `i`.
+> *If you want to do by hand, the deobfuscate logic is: with every strings look like this `%x:~a,b%`, you take `b` characters starting from index `a` of the `x` variable.*
+> *Such as a environment variable `%Public%` which points to `C:\Users\Public`, `%pUBLIc:~13,1%` is take 1 character from index 13 of `C:\Users\Public`, which is the letter `i`.*
 
 ```bash
 python3 batch_deobfuscator/batch_deobfuscator/batch_interpreter.py -f CB56.tmp/CB57.tmp/CB58.bat
@@ -90,15 +90,15 @@ So now I have the password to extract the first `WINWORD.EXE`, and get the `bund
 
 Uploading the file to [VirusTotal](https://www.virustotal.com/) again, it turns out to be a [Havoc C2 framework](https://github.com/havocframework/havoc):
 
-> *About Havoc: Havoc is a modern and malleable post-exploitation command and control (C2) framework created by **@C5pider**. Designed as an open-source tool, it is highly favored by both Red Teams and real-world threat actors. Its primary payload, known as the `Demon` implant, features advanced EDR evasion capabilities, including sleep obfuscation, indirect syscalls, and return address spoofing.*
+> **Havoc**: Havoc is a modern and malleable post-exploitation command and control (C2) framework created by **@C5pider**. Designed as an open-source tool, it is highly favored by both Red Teams and real-world threat actors. Its primary payload, known as the `Demon` implant, features advanced EDR evasion capabilities, including sleep obfuscation, indirect syscalls, and return address spoofing.
 >
-> *Havoc also provides malleable C2 profiles to blend in with legitimate network traffic, and users can custimize their payload configs to whaterver they want*
+> Havoc also provides malleable C2 profiles to blend in with legitimate network traffic, and users can custimize their payload configs to whaterver they want
  
 ![](/images/posts/no-start-where/pic15.png)
 
 So now we know that the encrypted payload is Havoc's products. Now we can read through Havoc source script to see how it encrypts data, how it set up the payloads, ...:
 
-> My experience is, if you read the source script carefully, you can save up a lot of time debug online tool if it doesn't work with the case.
+> *My experience is, if you read the source script carefully, you can save up a lot of time debug online tool if it doesn't work with the case.*
 
 After understanding a bit about `Havoc`, I found [this script](https://github.com/Immersive-Labs-Sec/HavocC2-Forensics) which is available already to be used. It automatically searchs for arguments such as `AES-key`, `AES-iv`, `agent-id`, ... if not being provided by the user, what's a tool!
 
@@ -244,5 +244,5 @@ print(f" Stage2: {decoded2}")
 
 ![](/images/posts/no-start-where/pic30.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{4_r4ns0mw4r3_4lw4ys_wr34k5_h4v0c}`

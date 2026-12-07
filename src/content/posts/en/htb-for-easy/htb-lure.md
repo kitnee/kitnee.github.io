@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a doc file named `UrgentPayment`.
 * **Description:** The finance team received an important looking email containing an attached Word document. Can you take a look and confirm if it&#039;s malicious?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### EZ PZ
+## 2. Investigation
+### EZ PZ
 Given a `.docm` file, let's use `oletools` to analyze it. First I ran `oleid` to determine the uncommon thing in this file
 
 ![](/images/posts/lure/2026-03-27_01-41.png)
@@ -46,5 +46,5 @@ This challenge is quite easy, even without knowing about what's going on, you wi
 After a few times, I could decode the hidden payload: `http://ow.ly/HTB7BBk4REfUl_w1Th_Y0UR_d0CuMeNT5%7D`
 In URL encoding, `7B` and `7D` represent the brackets `{}`, so we get the flag in the concatinated url.
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{Bk4REfUl_w1Th_Y0UR_d0CuMeNT5}`

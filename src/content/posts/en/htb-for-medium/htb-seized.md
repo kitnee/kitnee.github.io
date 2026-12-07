@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** an `AppData` directory
 * **Description:** Miyuki is now after a newly formed ransomware division which works for Longhir. This division's goal is to target any critical infrastructure and cause financial losses to their opponents. They never restore the encrypted files, even if the victim pays the ransom. This case is the number one priority for the team at the moment. Miyuki has seized the hard-drive of one of the members and it is believed that inside of which there may be credentials for the Ransomware's Dashboard. Given the AppData folder, can you retrieve the wanted credentials?
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 The description mentions `retrieve the wanted credentials`, open the folder in FTK Imager, I found a folder named `Google` in `Local`:
 
 ![](/images/posts/seized/pic1.png)
@@ -38,7 +38,7 @@ When I do a research, I find these information about this chrome version:
 * These passwords are encrypted using the AES standard.
 * The AES Master Key itself is protected by Windows' DPAPI (Data Protection API) mechanism.
 
-> However, to be specified, Chrome has changed how it encrypts password, credentials several times within other versions, so you gotta be careful when decrypt the hidden data.
+> **How Chrome Stores Password**: However, to be specified, Chrome has changed how it encrypts password, credentials several times within other versions, so you gotta be careful when decrypt the hidden data.
 >
 > Here some comparisons:
 > 
@@ -187,5 +187,5 @@ conn.close()
 
 ![](/images/posts/seized/pic10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{Br0ws3rs_C4nt_s4v3_y0u_n0w}`

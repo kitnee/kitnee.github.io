@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`
 * **Description:** During a recent red team engagement one of our servers got compromised. Upon completion the red team should have deleted any malicious artifact or persistence mechanism used throughout the project. However, our engineers have found numerous of them left behind. It is therefore believed that there are more such mechanisms still active. Can you spot any, by investigating this network capture?
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 The `pcap` file is quite small with 96.5% of packets captured is TCP protocol, so I directly follow TCP stream.
 
 In the tcp stream 1, I spotted a `.ps1` file:
@@ -143,5 +143,5 @@ After decoding, the shellcode became readable, I used strings and obtained the f
 
 ![](/images/posts/red-failure/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{00000ps_1_t0t4lly_f0rg0t_1t}`

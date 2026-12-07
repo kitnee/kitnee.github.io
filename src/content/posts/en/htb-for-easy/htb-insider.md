@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a folder named `Mozilla`
 * **Description:** A potential insider threat has been reported, and we need to find out what they accessed. Can you help?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### FIREFOX DECRYPTOR
+## 2. Investigation
+### FIREFOX DECRYPTOR
 So we were given a folder from `Roaming` directory from a user's profile. Inside `Mozilla` is 3 subfolders `Extensions`, `Firefox`, `SystemExtensionsDev`. However, only `Firefox` contains data, so we will stick to this folder.
 
 Using FTK Imager, I could open the `Mozilla`:
@@ -48,5 +48,5 @@ Followed exactly the README file with a small change in the file path of the mai
 
 ![](/images/posts/insider/2026-03-27_01-38_1.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{ur_8RoW53R_H157Ory}`

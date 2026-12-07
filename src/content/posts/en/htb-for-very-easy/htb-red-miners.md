@@ -1,6 +1,6 @@
 ---
 title: "Red Miners"
-description: "Received the .sh file, I use VSCode to open it:"
+description: "In the race for Vitalium on Mars, the villainous Board of Arodor resorted to desperate measures, needing funds for their mining attempts. They devised a botnet specifically crafted to mine cryptocurrency covertly. We stumbled upon a sample of Arodor's miner's installer on our server..."
 pubDate: 2026-03-23
 lang: en
 category: writeup
@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** a file named `miner_installer.sh`
-* **Description:**
+* **Description:** In the race for Vitalium on Mars, the villainous Board of Arodor resorted to desperate measures, needing funds for their mining attempts. They devised a botnet specifically crafted to mine cryptocurrency covertly. We stumbled upon a sample of Arodor's miner's installer on our server. Recognizing the gravity of the situation, we launched a thorough investigation. With you as its leader, you need to unravel the inner workings of the installation mechanism. The discovery served as a turning point, revealing the extent of Arodor's desperation. However, the battle for Vitalium continued, urging us to remain vigilant and adapt our cyber defenses to counter future threats.
 * **Hints:**   
     * No hints are given 
 

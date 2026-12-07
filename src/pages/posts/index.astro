@@ -24,7 +24,7 @@ const allTags = Array.from(tagMeta.entries())
   .map(([tag, meta]) => ({ tag, langs: Array.from(meta.langs).join(',') }));
 ---
 
-<BaseLayout title={`// POSTS — ${SITE.handle.toUpperCase()}`} description={SITE.description.vi}>
+<BaseLayout title="Posts" description={SITE.description.vi}>
   <div class="mx-auto mt-8 max-w-6xl px-4 pb-12">
 
     <div class="mb-6">

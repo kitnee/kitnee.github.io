@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `capture.pcapng`.
 * **Description:** Trong bóng tối của The Fray, một thử thách mới mang tên "Fake Boost" hứa hẹn mang lại các đặc quyền Discord Nitro miễn phí. Đây là một cái bẫy đặt khi trong thế giới nơi không có gì là miễn phí. Khi các phe phái xung đột và liên minh liên tục thay đổi, sự thật đằng sau Fake Boost có thể là chìa khóa của sống còn hay sụp đổ. Liệu phe của bạn có nhìn thấu được màn lừa đảo này không? KORP™ thách thức bạn phân biệt thật giả trong thử thách đầy mưu mẹo này.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### U GET WHAT U PAY FOR
+## 2. Investigation
+### U GET WHAT U PAY FOR
 Đề cho ta một file pcapng, mở bằng `Wireshark` để kiểm tra.
 
 Follow `HTTP stream`, ta thấy một **GET** request tải về một chương trình tên `freediscordnitro`, bên trong chương trình là một payload mã hóa base64 như sau:

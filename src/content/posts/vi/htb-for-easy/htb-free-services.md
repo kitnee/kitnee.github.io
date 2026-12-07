@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file `.xlsm` tên `free_decryption.js`
 * **Description:** Liên bang Liên ngân hà tuyên bố đã ngăn chặn được một chiến dịch phishing quy mô lớn nhắm vào toàn bộ nhân sự không gian khắp thiên hà. Mục tiêu của kẻ địch là bổ sung càng nhiều phi thuyền vào space-botnet của chúng càng tốt để tiến hành phá hủy phân tán các dịch vụ liên ngân hà (DDOIS) bằng hạm đội đó. Vì chiến dịch kiểu này dễ bị phát hiện và ngăn chặn, các tác nhân độc hại đã đổi chiến thuật. Theo giới chức, một chiến dịch spear phishing mới đang nhắm vào các mục tiêu giá trị cao. Giờ Klaus hỏi ý kiến bạn về một email nhận được từ "sales@unlockyourmind.gal", tuyên bố rằng ở thiên hà của họ có thể khôi phục trí nhớ bằng cách làm theo các bước trong tệp đính kèm.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### WHAT'S JOKER SAID ???
+## 2. Investigation
+### WHAT'S JOKER SAID ???
 Ban đầu bạn không nên click mở trực tiếp file này; vì `.xlsm` thực chất là một file zip nên ta cứ unzip nó ra trước để xem các file `.xml`.
 
 Sau khi giải nén, có ba thư mục con `_rels`, `docProps`, `xl` và một file `[Content_Types].xml`. Kiểm tra qua thì mình thấy file `sheet1.xml` nằm ở đường dẫn `xl\macrosheets\sheet1.xml` có chứa từ khóa khả nghi:
@@ -98,5 +98,5 @@ print(strings)
 
 ![](/images/posts/free-services/2026-03-27_00-56.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{1s_th1s_g4l4xy_l0st_1n_t1m3??!}`

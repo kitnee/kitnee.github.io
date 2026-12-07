@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a file named `query`.
 * **Description:** We're noticing some strange connections from a critical PC that can't be replaced. We've run an AV scan to delete the malicious files and rebooted the box, but the connections get re-established. We've taken a backup of some critical system files, can you help us figure out what's going on?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### PERSISTENCE
+## 2. Investigation
+### PERSISTENCE
 First, I ran `file` to see what type of file `query` is:
 
 ![](/images/posts/persistence/2026-04-04_17-35.png)
@@ -51,5 +51,5 @@ The data looks like a base64 string, using CyberChef we should easily decode it 
 ![](/images/posts/persistence/2026-03-29_23-06.png)
 
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{1_C4n_kw3ry_4LR19h7}`

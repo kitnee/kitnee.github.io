@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a html application script named `wanted`.
 * **Description:** From Spreadsheet
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
+## 2. Investigation
 Given an `HTML Application - HTA` file, I used strings to see if there's something interesting:
 
 ![](/images/posts/wanted-alive/2026-03-27_22-12.png)
@@ -180,5 +180,5 @@ This script try to download a string from another remote server `http://wanted.a
 ![](/images/posts/wanted-alive/2026-03-27_22-34.png)
 
 Voilà, there you go.
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{c4tch3d_th3_m4lw4r3_w1th_th3_l4ss0_l1k3_1t_w4s_n0th1ng}`

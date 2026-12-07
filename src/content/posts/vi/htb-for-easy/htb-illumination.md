@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một folder tên `Illumination.JS`, bên trong gồm file json `config.json`, script js `bot.js` và thư mục con `.git`
 * **Description:** Một Junior Developer vừa chuyển sang một nền tảng quản lý mã nguồn mới. Bạn có thể tìm ra secret token không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### COMMITMENT ISSUEEEE
+## 2. Investigation
+### COMMITMENT ISSUEEEE
 Đầu tiên, mình mở `config.json` trong `VSCode`:
 
 ```json
@@ -67,5 +67,5 @@ git diff c9e94d1a85dc5db6fe95bf94b1953ffb328e6780
 
 Sau khi nhấn enter để xem các thay đổi trong `config.json`, ta sẽ thấy một chuỗi token base64. Decode nó ra là có flag.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{v3rsi0n_c0ntr0l_am_I_right?}`

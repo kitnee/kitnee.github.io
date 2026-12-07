@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `capture.pcapng`
 * **Description:** SecCorp has reached us about a recent cyber security incident. They are confident that a malicious entity has managed to access a shared folder that stores confidential files. Our threat intel informed us about an active dark web forum where disgruntled employees offer to give access to their employer's internal network for a financial reward. In this forum, one of SecCorp's employees offers to provide access to a low-privileged domain-joined user for 10K in cryptocurrency. Your task is to find out how they managed to gain access to the folder and what corporate secrets did they steal.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 With the pcapng file, used `Protocol Hierarchy` I acknowledged that most of packets captures are transmitted via TCP, so I entirely focused on this protocol.
 
 In tcp stream 0, I found PowerShell history of the machine:
@@ -210,5 +210,5 @@ Opening the PDF revealed the flag on page 3:
 
 ![](/images/posts/rogue/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{n0th1ng_c4n_st4y_un3ncrypt3d_f0r3v3r}`

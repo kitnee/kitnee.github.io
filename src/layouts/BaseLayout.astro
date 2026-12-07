@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = SITE.handle.toUpperCase(),
+  title,
   description = SITE.description.vi,
   ogType = 'website',
 } = Astro.props;
@@ -28,17 +28,17 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.handle.toUpperCase()} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
 
-    <title>{title}</title>
+    {title && <title>{title}</title>}
     <meta name="description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.handle} />
-    <meta property="og:title" content={title} />
+    {title && <meta property="og:title" content={title} />}
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
+    {title && <meta name="twitter:title" content={title} />}
     <meta name="twitter:description" content={description} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,20 +112,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
     </div>
 
     <div id="david-vignette-flash" aria-hidden="true"></div>
-
-    <div id="freeview-hud" role="region" aria-label="Background freecam controls">
-      <span style="color: var(--violet);">NIGHT_CITY</span>
-      <span class="hidden sm:inline" style="color: var(--mint);">[HOLD CLICK] BOOST</span>
-      <span class="hidden sm:inline opacity-75">[ESC] EXIT</span>
-      <button
-        id="freeview-exit-btn"
-        type="button"
-        class="cursor-pointer border px-2 py-0.5 text-[0.68rem] font-bold transition-colors hover:border-[var(--violet)] hover:text-[var(--violet)]"
-        style="border-color: var(--border-subtle); color: var(--text);"
-      >
-        EXIT
-      </button>
-    </div>
 
     <SearchModal />
     <ImageLightbox />
@@ -531,19 +517,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
           lucyBreachTimer = setTimeout(stopLucyBreach, 3850);
         };
 
-        window.__enterFreeview = () => {
-          document.documentElement.classList.add('freeview-active');
-        };
-
-        function exitFreeview() {
-          document.documentElement.classList.remove('freeview-active');
-        }
-
-        const fvExit = document.getElementById('freeview-exit-btn');
-        if (fvExit) {
-          fvExit.addEventListener('click', exitFreeview);
-        }
-
         function endLunarDream() {
           document.documentElement.classList.remove('lunar-dream');
           const vid = document.getElementById('lunar-dream-video');
@@ -575,10 +548,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && document.getElementById('lucy-breach-stage')) {
             stopLucyBreach();
-            return;
-          }
-          if (e.key === 'Escape' && document.documentElement.classList.contains('freeview-active')) {
-            exitFreeview();
             return;
           }
           if (e.key === 'Escape' && document.documentElement.classList.contains('lunar-dream')) {

@@ -14,7 +14,7 @@ cover: "/images/covers/cscv-2026.jpg"
 ---
 
 ## FOR02
-
+### Description
 * **Scenario:** Một máy trạm lưu trữ dữ liệu nội bộ đã bị xâm nhập. Attacker đã xóa sạch dữ liệu và ghi đè toàn bộ vùng trống trên ổ đĩa để khiến việc khôi phục trở nên bất khả thi. Biết rằng một file văn bản rất quan trọng từng tồn tại trên phân vùng dữ liệu nhưng nay không còn nữa. Hãy khôi phục đường dẫn thư mục đầy đủ của file đó.
 * **Flag format:** `CSCV2026{<full_filepath>}`
 
@@ -47,9 +47,9 @@ Tại các bản ghi số `672-681` và `710`, mình tìm thấy một file kh�
 
 Thông thường khi parse `$J` cùng với `$MFT`, đường dẫn thư mục cha của file sẽ được tự động phân giải; tuy nhiên trên ổ đĩa này thư mục chứa file cũng đã bị xóa và ghi đè nên tool không phân giải được nữa. Dù vậy, nó vẫn giữ lại được `ParentEntryNumber` cũng như `ParentSequenceNumber` của file này:
 
-> *ParentEntryNumber:* Chỉ số MFT record của thư mục cha chứa file đó.
+> **ParentEntryNumber**: Chỉ số MFT record của thư mục cha chứa file đó.
 
-> *ParentSequenceNumber:* Bộ đếm theo dõi số lần MFT record của thư mục cha đã được tái sử dụng, kết hợp với entry number để tránh phân giải sai đường dẫn khi các MFT entry bị ghi đè.
+> **ParentSequenceNumber**: Bộ đếm theo dõi số lần MFT record của thư mục cha đã được tái sử dụng, kết hợp với entry number để tránh phân giải sai đường dẫn khi các MFT entry bị ghi đè.
 
 Vậy ta chỉ cần backtrack dần cho tới thư mục gốc để tìm ra đường dẫn đầy đủ:
 
@@ -67,7 +67,7 @@ Vậy ta chỉ cần backtrack dần cho tới thư mục gốc để tìm ra đ
 
 `EntryNumber = 5` đại diện cho thư mục gốc, nghĩa là ta đã lần ra được đường dẫn đầy đủ của file bị xóa: `\Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt`.
 
-> Trong kiến trúc NTFS, 16 MFT record đầu tiên (0-15) được dành riêng cho các file metadata hệ thống, trong đó Entry Number 5 được hardcode làm thư mục gốc (`.`) của phân vùng.
+> **EntryNumber**: Trong kiến trúc NTFS, 16 MFT record đầu tiên (0-15) được dành riêng cho các file metadata hệ thống, trong đó Entry Number 5 được hardcode làm thư mục gốc (`.`) của phân vùng.
 
 ### Flag
 * Flag là: `CSCV2026{\Archive\legal_14\proj_F3\vault_CA\ops_7B\playlist_balladsong.txt}`

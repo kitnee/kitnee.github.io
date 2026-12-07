@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file dump OpenWRT tên `openwrt-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin`
 * **Description:** Đã có một cuộc tấn công vào NOC (Network Operations Center) của Đại học Hackster và kết quả là rất nhiều thiết bị mạng bị xâm nhập! Sau khi đẩy lùi thành công cuộc tấn công, các thiết bị đã được ngừng sử dụng và gửi đi kiểm tra. Tuy nhiên, đồng nghiệp nghi ngờ rằng không phải mọi thiết bị đều đã được phát hiện, và attacker vẫn duy trì được quyền truy cập vào mạng bất chấp nỗ lực của cả đội! Nhiệm vụ của chúng ta là điều tra một disk image vừa được sử dụng và tìm ra cách các Zombie duy trì quyền truy cập! Note: Nhớ chỉnh `/etc/hosts` để mọi hostname tìm được trỏ về Docker IP.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đề cho một bản dump router OpenWRT; nếu chưa biết nó là gì thì nên thử một bài khác cũng trên `HackTheBox` tên `Silicon Data Sleuthing` để làm quen, còn nếu đã thử rồi thì bắt đầu điều tra bài này thôi.
 
 Cho ai chưa biết:
@@ -248,5 +248,5 @@ Sau khi có đủ artifact, mình dùng cyberchef này để decrypt các byte m
 
 ![](/images/posts/zombienet/pic13.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Z0mb13s_h4v3_inf3ct3d_0ur_c0mmun1c4t10ns!!}`

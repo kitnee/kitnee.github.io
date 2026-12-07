@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file doc tên `emo.doc`.
 * **Description:** Ransomware WearRansom vừa bùng phát trong công ty của chúng tôi. Đội SOC đã lần ra điểm xâm nhập ban đầu là một chiến dịch phishing qua file Word có chứa macro. Hãy kiểm tra tài liệu này xem bạn có tìm thêm được thông tin gì về mã độc và cả flag không.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### EMO BOI
+## 2. Investigation
+### EMO BOI
 Đề cho ta một file doc, dùng `oletools` để phân tích nó.
 
 Đầu tiên, mình chạy `oleid` để xem file này có gì bất thường:

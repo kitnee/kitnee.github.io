@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `capture.pcapng`.
 * **Description:** In the shadow of The Fray, a new test called &quot;Fake Boost&quot; whispers promises of free Discord Nitro perks. It&#039;s a trap, set in a world where nothing comes without a cost. As factions clash and alliances shift, the truth behind Fake Boost could be the key to survival or downfall. Will your faction see through the deception? KORP™ challenges you to discern reality from illusion in this cunning trial
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### U GET WHAT U PAY FOR
+## 2. Investigation
+### U GET WHAT U PAY FOR
 So we were given a pcapng file, let's use `Wireshark` to investigate it.
 
 Follow the `HTTP stream` we see a **GET** request to download a program name `freediscordnitro`, inside the program is a base64 encoded payload that looks like this:

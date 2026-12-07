@@ -14,22 +14,23 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`
 * **Description:** Our SOC team detected a suspicious activity on one of our redis instance. Despite the fact it was password protected it seems that the attacker still obtained access to it. We need to put in place a remediation strategy as soon as possible, to do that it's necessary to gather more informations about the attack used. NOTE: flag is composed by three parts.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
-#### The second flag
+## 2. Investigation
+### The second flag
 The pcap file is quite small, so I don't focus on investigating any specific protocol first.
 
 In several first packets, I identify a `RESP` protocol:
 
 ![](/images/posts/redtrails/pic1.png)
 
-> * **RESP** (REdis Serialization Protocol): The standard wire protocol used by the `Redis` database to communicate between clients and servers. It is a simple, human-readable, and text-based protocol, which makes it easy to parse and analyze in plain text during packet inspection. 
-> * **Redis** (Remote Dictionary Server): An advanced, open-source, in-memory data structure store. Unlike traditional relational databases, Redis uses a `NoSQL` key-value architecture, allowing for extremely fast data retrieval. It operates entirely in memory and communicates with clients using the `RESP` protocol. 
+> **RESP (REdis Serialization Protocol)**: The standard wire protocol used by the `Redis` database to communicate between clients and servers. It is a simple, human-readable, and text-based protocol, which makes it easy to parse and analyze in plain text during packet inspection. 
+
+> **Redis (Remote Dictionary Server)**: An advanced, open-source, in-memory data structure store. Unlike traditional relational databases, Redis uses a `NoSQL` key-value architecture, allowing for extremely fast data retrieval. It operates entirely in memory and communicates with clients using the `RESP` protocol. 
 
 Follow the `RESP` stream:
 
@@ -41,7 +42,7 @@ Below, the attackers use `HGETALL` to get the email and passwors of several user
 
 The second part of the flag is: `_c0uld_0p3n_n3w`
 
-#### The first flag
+### The first flag
 In the same stream, at the end of the payload, we can see that the attackers use 3 different tools to install a file named `VgLy8V0Zxo` from `http://files.pypi-install.com/packages` and use `bash VgLy8V0Zxo` to run the suspicious file:
 
 ![](/images/posts/redtrails/pic4.png)
@@ -122,7 +123,7 @@ The first part of the flag can be spotted at the end of the RSA public key:
 
 The first part of the flag is: `HTB{r3d15_1n574nc35`
 
-#### The third flag
+### The third flag
 The next stream is also a channel of Redis's client and server, where the attackers uploaded a suspicious `.so` module to the database:
 
 ![](/images/posts/redtrails/pic8.png)
@@ -174,5 +175,5 @@ Now I can decrypt the encrypted hex strings in stream2 to ciphertext:
 
 I find the last part of the flag: `_un3xp3c73d_7r41l5!}`
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{r3d15_1n574nc35_c0uld_0p3n_n3w_un3xp3c73d_7r41l5!}`

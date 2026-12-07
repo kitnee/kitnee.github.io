@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`.
 * **Description:** Đó là một đêm yên tĩnh tại trụ sở The Phreaks, cho đến khi cả khu vực rơi vào hỗn loạn. Những kẻ tấn công không rõ danh tính, được đồn là một phe nổi loạn bên ngoài, đã xâm nhập vào hệ thống nhắn tin và hạ tầng trọng yếu của thành phố. Các tín hiệu nhiễu loạn phát tán thông tin sai lệch và làm gián đoạn kênh liên lạc. Chúng ta cần tìm hiểu những dữ liệu nào đã bị lấy đi trong cuộc tấn công này để giành lại quyền kiểm soát hạ tầng liên lạc. Lưu ý: Flag được chia làm 3 phần.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 File pcap khá nhỏ nên mình xem thẳng qua các TCP stream để biết chuyện gì đã xảy ra. Ở stream 2 và 3, mình thấy vài thứ khá thú vị:
 
 ![](/images/posts/data-siege/pic1.png)

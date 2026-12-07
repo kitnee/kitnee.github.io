@@ -1,0 +1,85 @@
+---
+export interface TocNode {
+  slug: string;
+  text: string;
+  depth: number;
+  children: TocNode[];
+}
+
+interface Props {
+  nodes: TocNode[];
+  level?: number;
+}
+
+const { nodes, level = 0 } = Astro.props;
+---
+
+<ul
+  class={level === 0 ? 'toc-list mt-3 space-y-1.5 font-mono text-xs' : 'toc-sublist space-y-1 border-l pl-2.5 pt-1'}
+  style={level > 0 ? 'border-color: var(--border-subtle);' : undefined}
+>
+  {
+    nodes.map((node) => (
+      <li class="toc-node">
+        <a
+          href={`#${node.slug}`}
+          class="toc-link flex items-start gap-1.5 py-0.5 leading-snug transition-colors hover:text-[var(--cyan)]"
+          style={level === 0 ? 'color: var(--text);' : 'color: var(--text-muted);'}
+        >
+          {node.children.length > 0 && (
+            <span class="toc-caret mt-[1px] inline-block shrink-0 text-[0.65rem]" style="color: var(--pink);" aria-hidden="true">
+              ▸
+            </span>
+          )}
+          <span class="min-w-0 break-words">{node.text}</span>
+        </a>
+        {node.children.length > 0 && (
+          <div class="toc-branch">
+            <div class="toc-branch-inner">
+              <Astro.self nodes={node.children} level={level + 1} />
+            </div>
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .toc-branch {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.18s ease;
+  }
+
+  .toc-branch-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .toc-node.is-open > .toc-branch,
+  .toc-node.is-scroll-open > .toc-branch,
+  .toc-node:focus-within > .toc-branch {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .toc-caret {
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .toc-node.is-open > .toc-link > .toc-caret,
+  .toc-node.is-scroll-open > .toc-link > .toc-caret,
+  .toc-node:focus-within > .toc-link > .toc-caret {
+    transform: rotate(90deg);
+    color: var(--cyan);
+  }
+
+  .toc-link.is-active {
+    color: var(--cyan) !important;
+    font-weight: 700;
+  }
+</style>

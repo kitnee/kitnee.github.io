@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `wanted.msc`.
 * **Description:** From the spreadsheet
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 File `.msc` là một tệp **Microsoft Management Console Snap-in Control**. Nó được **Microsoft Management Console** (`mmc.exe`) dùng để lưu cấu hình bảng điều khiển như Services, Event Viewer, Device Manager hoặc các snap-in quản trị khác.
   
 Thông thường file `.msc` chỉ mở giao diện quản lý của Windows. Nhưng liệu attacker chỉ nghĩ như vậy không? Cùng xem thử.

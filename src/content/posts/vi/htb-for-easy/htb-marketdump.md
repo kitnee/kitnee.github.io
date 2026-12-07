@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file `.pcapng` tên `MarketDump.pcapng`
 * **Description:** Chúng tôi nhận được thông tin rằng một hacker đã xâm nhập vào mạng nội bộ sau khi pivot qua nền tảng web chạy trên Internet công cộng. Hắn đã vượt qua nền tảng quản lý sản phẩm tồn kho nhỏ của chúng tôi rồi lấy được file cơ sở dữ liệu của khách hàng. Chúng tôi tin rằng chỉ có duy nhất một khách hàng bị nhắm mục tiêu. Bạn có thể tìm xem khách hàng đó là ai không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### TELNET SNIFFINGGGGG
+## 2. Investigation
+### TELNET SNIFFINGGGGG
 Mở file pcapng lên, đầu tiên mình kiểm tra `Protocol Hierarchy` và thấy một vài giao thức đáng chú ý như `Telnet`, `MySQL Protocol`, ...
 
 ![](/images/posts/marketdump/2026-04-05_14-51.png)
@@ -53,5 +53,5 @@ Ném chuỗi khả nghi này vào CyberChef với recipe `Magic` là ta dễ dà
 
 ![](/images/posts/marketdump/2026-03-29_10-10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{DonTRuNAsRoOt!MESsEdUpMarket}`

@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file docm tên `invisible_shield.docm` và một file text `mail.txt`
 * **Description:** Trong một đợt red team gần đây, một trong các server của chúng tôi đã bị xâm nhập. Sau khi kết thúc, đội red team đáng lẽ phải xóa toàn bộ artifact độc hại và cơ chế persistence đã dùng trong dự án. Tuy nhiên các kỹ sư của chúng tôi vẫn phát hiện còn sót lại khá nhiều thứ. Do đó chúng tôi tin rằng vẫn còn những cơ chế khác đang hoạt động. Bạn có thể phát hiện ra chúng không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đầu tiên mình dùng `cat` để xem nội dung file text, nhưng nội dung email trông như đã bị mã hóa:
 
 ![](/images/posts/one-of-us/pic1.png)
@@ -288,5 +288,5 @@ $pt = $decryptor.TransformFinalBlock($ct, 0, $ct.Length)
 
 ![](/images/posts/one-of-us/pic8.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{th3s3_sp3lls_4r3_t00_d4ng3r0us}`

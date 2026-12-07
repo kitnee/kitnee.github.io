@@ -38,7 +38,7 @@ Investigate to figure it out what happened and find the information to restore t
 #### 1. Sysmon log
 Phần mô tả challenge có nói rằng nạn nhân vừa chạy một bản cập nhật sau đó dữ liệu bị mã hóa, nên suy nghĩ đầu tiên là cần xác định file nào đã được tải và tiến trình nào đã mã hóa dữ liệu, và không gì tốt hơn `sysmon.evtx` ở điểm này:
 
-> `Sysmon.evtx`: 
+> **Sysmon.evtx**: 
 
 Mình mở file log này bằng công cụ `Event Viewer`, lọc ra các Event ID `1 -  Process Create`, `3 - Network Connection` và `11 - File Create`, và thấy 1 loạt các sự kiện khả nghi bắt đầu xảy ra từ `2026-08-25 04:34:17 UTC`:
 

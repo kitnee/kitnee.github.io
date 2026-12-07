@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `deadly_arthropod.pcap`
 * **Description:** Đặc vụ của chúng tôi đã chặn được thông tin quan trọng. Nguồn gốc? Tuyệt mật. <br>Mục tiêu: Lấy được flag!
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đầu tiên, mình mở file pcap bằng `Wireshark`, lướt qua dữ liệu thì thấy giao thức được dùng là USB. Trước đó mình đã làm một bài HTB khác cũng cho file pcap giao thức USB tên là `Logger`, nên giúp ích được khá nhiều.
 
 Chỉ có duy nhất một nguồn chính là `1.12.1`. Độ dài frame gửi từ nguồn này là `35`, sau khi kiểm tra mình biết dữ liệu được gửi từ bàn phím.
@@ -288,5 +288,5 @@ except FileNotFoundError:
 
 ![](/images/posts/deadly-arthropod/pic3.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{If_It_Quack5_It'5_a_K3yb0ard...}`

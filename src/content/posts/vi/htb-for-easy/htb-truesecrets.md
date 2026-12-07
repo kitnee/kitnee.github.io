@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file memory dump tên `TrueSecrets.raw`.
 * **Description:** Đơn vị phòng chống tội phạm mạng của chúng tôi đã điều tra một nhóm APT khét tiếng suốt nhiều tháng. Nhóm này đứng sau nhiều vụ tấn công lớn nhắm vào các tổ chức doanh nghiệp. Điều thú vị ở vụ này là chúng đã tự phát triển một command & control server riêng. May mắn là đơn vị của chúng tôi đã đột kích được vào nhà của thủ lĩnh nhóm APT và chụp lại memory capture máy tính của hắn khi máy vẫn đang bật. Hãy phân tích bản capture này để tìm mã nguồn của server đó.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### TRUE SECRETS
+## 2. Investigation
+### TRUE SECRETS
 Đề cho ta một file memory dump, dùng `Volatility` để phân tích.
   * **Note:** Phiên bản mình dùng trong bài này là Volatility 3.
 
@@ -138,5 +138,5 @@ Dùng CyberChef với đúng recipe ta dễ dàng giải mã ra payload:
 
 ![](/images/posts/truesecrets/2026-03-26_19-03.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{570r1ng_53cr37_1n_m3m0ry_15_n07_g00d}`

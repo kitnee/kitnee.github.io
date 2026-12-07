@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `deadly_arthropod.pcap`
 * **Description:** Our operatives have intercepted critical information. Origin? Classified. <br>Objective: Retrieve the flag!
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 First, I used `Wireshark` to open the pcap file, looked through its data, I saw the protocol used is USB, so there's another HTB challenge I've done also give me a pcap file of USB protocol named `Logger`, so that helped me alot, however let's get back to this challenge.
 
 There is only one main source which is `1.12.1`. The frame length sent from it is `35`, after some investigations I knew that the data was sent from keyboard. 
@@ -288,5 +288,5 @@ except FileNotFoundError:
 
 ![](/images/posts/deadly-arthropod/pic3.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{If_It_Quack5_It'5_a_K3yb0ard...}`

@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một folder tên `Mozilla`
 * **Description:** Một mối đe dọa nội gián tiềm ẩn vừa được báo cáo, và chúng tôi cần biết kẻ đó đã truy cập những gì. Bạn có thể giúp không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### FIREFOX DECRYPTOR
+## 2. Investigation
+### FIREFOX DECRYPTOR
 Đề cho ta một folder lấy từ thư mục `Roaming` trong profile của người dùng. Bên trong `Mozilla` có 3 thư mục con là `Extensions`, `Firefox`, `SystemExtensionsDev`. Tuy nhiên chỉ có `Firefox` chứa dữ liệu nên ta sẽ tập trung vào folder này.
 
 Dùng FTK Imager để mở `Mozilla`:
@@ -48,5 +48,5 @@ Làm đúng theo file README chỉ sửa lại một chút đường dẫn file 
 
 ![](/images/posts/insider/2026-03-27_01-38_1.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{ur_8RoW53R_H157Ory}`

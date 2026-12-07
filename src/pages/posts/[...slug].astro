@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE, UI } from '../../config/site';
+import TocTree, { type TocNode } from '../../components/TocTree.astro';
+import { UI } from '../../config/site';
 import {
   formatDate,
   getPostDisplaySlug,
@@ -42,8 +43,21 @@ const { title, description, pubDate, updatedDate, category, tags, ctf, difficult
 const lang = getPostLang(post);
 const readMin = getReadingTime(post.body);
 
-const h2Only = headings.filter((h) => h.depth === 2);
-const tocHeadings = h2Only.length >= 6 ? h2Only : headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const tocHeadings = headings.filter((h) => h.depth >= 2);
+const tocTree: TocNode[] = [];
+const tocStack: TocNode[] = [];
+for (const h of tocHeadings) {
+  const node: TocNode = { slug: h.slug, text: h.text, depth: h.depth, children: [] };
+  while (tocStack.length > 0 && tocStack[tocStack.length - 1].depth >= node.depth) {
+    tocStack.pop();
+  }
+  if (tocStack.length === 0) {
+    tocTree.push(node);
+  } else {
+    tocStack[tocStack.length - 1].children.push(node);
+  }
+  tocStack.push(node);
+}
 const isWriteup = category === 'writeup';
 const isHtb = (ctf || '').startsWith('HTB');
 const htbGroupSlug =
@@ -64,7 +78,7 @@ const htbGroupLabel =
         : 'VERY_EASY';
 ---
 
-<BaseLayout title={`${title} — ${SITE.handle.toUpperCase()}`} description={description} ogType="article">
+<BaseLayout title={title} description={description} ogType="article">
   <div class="mx-auto mt-8 max-w-6xl px-4 pb-12">
 
     <nav aria-label="Breadcrumb" class="mb-5 font-mono text-xs" style="color: var(--text-muted);">
@@ -97,7 +111,7 @@ const htbGroupLabel =
       </ol>
     </nav>
 
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_230px]">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_250px]">
 
       <article
         class="hud-panel min-w-0 px-5 py-7 sm:px-9 sm:py-10"
@@ -221,27 +235,15 @@ const htbGroupLabel =
       </article>
 
       {
-        tocHeadings.length > 0 && (
+        tocTree.length > 0 && (
           <aside class="hidden lg:block">
             <div class="sticky top-24">
-              <div class="hud-panel max-h-[calc(100vh-8rem)] overflow-y-auto p-4">
+              <div id="toc-panel" class="hud-panel max-h-[calc(100vh-8rem)] overflow-y-auto p-4">
                 <h2 class="font-mono text-xs font-bold tracking-wider" style="color: var(--cyan);">
                   // <span data-lang-only="vi">{UI.vi.toc}</span>
                   <span data-lang-only="en">{UI.en.toc}</span>
                 </h2>
-                <ul class="mt-3 space-y-2 font-mono text-xs">
-                  {tocHeadings.map((h) => (
-                    <li class={h.depth === 3 ? 'pl-3' : ''}>
-                      <a
-                        href={`#${h.slug}`}
-                        class="block leading-snug transition-colors hover:text-[var(--cyan)]"
-                        style="color: var(--text-muted);"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <TocTree nodes={tocTree} />
               </div>
             </div>
           </aside>
@@ -253,6 +255,113 @@ const htbGroupLabel =
 
 <script is:inline>
   (() => {
+    const tocPanel = document.getElementById('toc-panel');
+    if (tocPanel) {
+      let collapseTimer = 0;
+      let panelHovered = false;
+      const allNodes = Array.from(tocPanel.querySelectorAll('.toc-node'));
+      const tocLinks = Array.from(tocPanel.querySelectorAll('.toc-link'));
+      const linkById = new Map();
+      tocLinks.forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (href.startsWith('#')) linkById.set(decodeURIComponent(href.slice(1)), a);
+      });
+      const trackedHeadings = Array.from(document.querySelectorAll('.prose-cyber h2, .prose-cyber h3, .prose-cyber h4, .prose-cyber h5, .prose-cyber h6'))
+        .filter((h) => h.id && linkById.has(h.id));
+
+      function cancelCollapse() {
+        if (collapseTimer) {
+          clearTimeout(collapseTimer);
+          collapseTimer = 0;
+        }
+      }
+
+      tocPanel.addEventListener('mouseenter', () => {
+        panelHovered = true;
+        cancelCollapse();
+      });
+
+      tocPanel.addEventListener('mouseleave', () => {
+        panelHovered = false;
+        cancelCollapse();
+        collapseTimer = window.setTimeout(() => {
+          allNodes.forEach((n) => n.classList.remove('is-open'));
+        }, 320);
+      });
+
+      allNodes.forEach((node) => {
+        node.addEventListener('mouseenter', () => {
+          cancelCollapse();
+          let cur = node;
+          while (cur && tocPanel.contains(cur)) {
+            if (cur.classList.contains('toc-node')) {
+              cur.classList.add('is-open');
+              let nextSib = cur.nextElementSibling;
+              while (nextSib) {
+                if (nextSib.classList.contains('toc-node')) {
+                  nextSib.classList.remove('is-open');
+                  nextSib.querySelectorAll('.toc-node.is-open').forEach((d) => d.classList.remove('is-open'));
+                }
+                nextSib = nextSib.nextElementSibling;
+              }
+            }
+            cur = cur.parentElement;
+          }
+        });
+      });
+
+      let activeId = '';
+      let scrollRaf = 0;
+
+      function syncActiveHeading() {
+        scrollRaf = 0;
+        if (trackedHeadings.length === 0) return;
+
+        const threshold = 135;
+        let current = trackedHeadings[0];
+        for (let i = 0; i < trackedHeadings.length; i++) {
+          if (trackedHeadings[i].getBoundingClientRect().top <= threshold) {
+            current = trackedHeadings[i];
+          } else {
+            break;
+          }
+        }
+
+        if (!current || current.id === activeId) return;
+        activeId = current.id;
+
+        tocLinks.forEach((a) => a.classList.remove('is-active'));
+        allNodes.forEach((n) => n.classList.remove('is-scroll-open'));
+
+        const activeLink = linkById.get(activeId);
+        if (!activeLink) return;
+        activeLink.classList.add('is-active');
+
+        let cur = activeLink.parentElement;
+        while (cur && tocPanel.contains(cur)) {
+          if (cur.classList.contains('toc-node')) {
+            cur.classList.add('is-scroll-open');
+          }
+          cur = cur.parentElement;
+        }
+
+        if (!panelHovered) {
+          const panelRect = tocPanel.getBoundingClientRect();
+          const linkRect = activeLink.getBoundingClientRect();
+          if (linkRect.top < panelRect.top + 32 || linkRect.bottom > panelRect.bottom - 32) {
+            activeLink.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        }
+      }
+
+      function onScroll() {
+        if (!scrollRaf) scrollRaf = requestAnimationFrame(syncActiveHeading);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      syncActiveHeading();
+    }
+
     const articleEl = document.querySelector('[data-post-article]');
     if (articleEl instanceof HTMLElement) {
       window.addEventListener('kitnee:lang-change', (e) => {
@@ -264,6 +373,115 @@ const htbGroupLabel =
         }
       });
     }
+
+    const calloutIcons = {
+      explanation:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><polygon points="7 2 17 2 22 7 22 17 17 22 7 22 2 17 2 7"/><path d="M9.2 9.2 10.6 7.5h3.1l1.6 1.6v2.2L12 13.4v1.1"/><rect x="11.1" y="16.7" width="1.8" height="1.8" fill="currentColor" stroke="none"/></svg>',
+      note:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="7.5" x2="12" y2="13.2"/><rect x="11.1" y="15.4" width="1.8" height="1.8" fill="currentColor" stroke="none"/></svg>',
+      warning:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><line x1="9.5" y1="7.5" x2="9.5" y2="13.1"/><line x1="14.5" y1="7.5" x2="14.5" y2="13.1"/><rect x="8.6" y="15.2" width="1.8" height="1.8" fill="currentColor" stroke="none"/><rect x="13.6" y="15.2" width="1.8" height="1.8" fill="currentColor" stroke="none"/></svg>',
+    };
+
+    document.querySelectorAll('.prose-cyber blockquote').forEach((bq) => {
+      const firstEl = bq.firstElementChild;
+      if (!firstEl || firstEl.tagName !== 'P') return;
+
+      let type = '';
+      let summaryTitle = '';
+
+      const childNodes = Array.from(firstEl.childNodes).filter(
+        (n) => !(n.nodeType === Node.TEXT_NODE && !(n.textContent || '').trim()),
+      );
+      const firstNode = childNodes[0];
+
+      if (firstNode && firstNode.nodeType === Node.ELEMENT_NODE && firstNode.tagName === 'STRONG') {
+        const strongText = (firstNode.textContent || '').trim();
+        const nextNode = firstNode.nextSibling;
+        const hasInternalColon = strongText.endsWith(':');
+        const hasExternalColon =
+          nextNode && nextNode.nodeType === Node.TEXT_NODE && /^\s*:/.test(nextNode.textContent || '');
+
+        if (hasInternalColon || hasExternalColon) {
+          summaryTitle = strongText.replace(/:$/, '').trim();
+          firstNode.remove();
+          if (hasExternalColon && nextNode) {
+            nextNode.textContent = (nextNode.textContent || '').replace(/^\s*:\s*/, '');
+          } else if (nextNode && nextNode.nodeType === Node.TEXT_NODE) {
+            nextNode.textContent = (nextNode.textContent || '').replace(/^\s+/, '');
+          }
+          if (!(firstEl.textContent || '').trim() && firstEl.children.length === 0) {
+            firstEl.remove();
+          }
+
+          if (/^(warning|cảnh báo|caution)\b/i.test(summaryTitle)) {
+            type = 'warning';
+          } else if (/^(note|lưu ý|ghi chú)\b/i.test(summaryTitle)) {
+            type = 'note';
+          } else {
+            type = 'explanation';
+            summaryTitle = `Explanation - ${summaryTitle}`;
+          }
+        }
+      } else if (
+        childNodes.length > 0 &&
+        childNodes.every(
+          (n) => n.nodeType === Node.ELEMENT_NODE && (n.tagName === 'EM' || n.tagName === 'BR'),
+        )
+      ) {
+        type = 'note';
+        summaryTitle = 'Note';
+        childNodes.forEach((n) => {
+          if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'EM') {
+            const frag = document.createDocumentFragment();
+            while (n.firstChild) frag.appendChild(n.firstChild);
+            n.replaceWith(frag);
+          }
+        });
+      }
+
+      if (!type) return;
+
+      const details = document.createElement('details');
+      details.className = 'cyber-callout';
+      details.dataset.callout = type;
+
+      const summary = document.createElement('summary');
+      summary.className = 'cyber-callout-summary';
+
+      const left = document.createElement('span');
+      left.className = 'cyber-callout-head';
+
+      const icon = document.createElement('span');
+      icon.className = 'cyber-callout-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = calloutIcons[type] || calloutIcons.explanation;
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'cyber-callout-title';
+      titleSpan.textContent = summaryTitle;
+
+      const chevron = document.createElement('span');
+      chevron.className = 'cyber-callout-chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      chevron.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="m6 9 6 6 6-6"/></svg>';
+
+      left.appendChild(icon);
+      left.appendChild(titleSpan);
+      summary.appendChild(left);
+      summary.appendChild(chevron);
+
+      const body = document.createElement('div');
+      body.className = 'cyber-callout-body';
+      while (bq.firstChild) {
+        body.appendChild(bq.firstChild);
+      }
+
+      details.appendChild(summary);
+      details.appendChild(body);
+      bq.replaceWith(details);
+    });
 
     const mermaidPres = Array.from(
       document.querySelectorAll('.prose-cyber pre.astro-code[data-language="mermaid"]'),

@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `chase.pcapng`.
 * **Description:** One of our web servers triggered an AV alert, but none of the sysadmins say they were logged onto it. We've taken a network capture before shutting the server down to take a clone of the disk. Can you take a look at the PCAP and see if anything is up?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### CHASING A GHOST
+## 2. Investigation
+### CHASING A GHOST
 Đề cho ta một file pcapng, mở bằng `Wireshark` để kiểm tra.
 
 File này khá nhỏ nên chỉ cần lướt nhanh là đủ thông tin rằng phải xem `TCP stream`. Ở `stream 1`, ta thấy máy gửi một **GET** request để tải netcat: `nc64.exe`

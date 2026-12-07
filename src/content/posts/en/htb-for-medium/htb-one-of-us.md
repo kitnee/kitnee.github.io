@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a docm file named `invisible_shield.docm` and a text file `mail.txt`
 * **Description:** During a recent red team engagement one of our servers got compromised. Upon completion the red team should have deleted any malicious artifact or persistence mechanism used throughout the project. However, our engineers have found numerous of them left behind. It is therefore believed that there are more such mechanisms still active. Can you spot any, by investigating this network capture?
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 First, I used `cat` to see the text file's content. However, the mail looks like it's encrypted:
 
 ![](/images/posts/one-of-us/pic1.png)
@@ -288,5 +288,5 @@ $pt = $decryptor.TransformFinalBlock($ct, 0, $ct.Length)
 
 ![](/images/posts/one-of-us/pic8.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{th3s3_sp3lls_4r3_t00_d4ng3r0us}`

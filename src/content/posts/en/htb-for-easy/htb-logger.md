@@ -14,7 +14,7 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `keystrokes`
 * **Description:** A client reported that a PC might have been infected, as it's running slow. We've collected all the evidence from the suspect workstation, and found a suspicious trace of USB traffic. Can you identify the compromised data?
 * **Observation:**
@@ -23,8 +23,8 @@ cover: "/images/covers/htb.jpg"
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
-#### AMERICAN BEEEEE
+## 2. Investigation
+### AMERICAN BEEEEE
 First, I used `Wireshark` to open the pcapng file, looked through its data, I saw the protocol used is USB which matches with the description so let's analyze it.
 
 There are two main source which are from `1.16.1` and `1.13.1`. The frame length sent from `1.16.1` is `35` while the other is `33`, after some investigations I knew that happened because the data was sent from 2 devices: mouse and keyboard (keystroke). 

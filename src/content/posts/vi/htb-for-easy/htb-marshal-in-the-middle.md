@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file `.pcapng` tên `chalcap.pcapng`, một file `bundle.pem`, một file `secrets.log`, và một thư mục con tên `bro` chứa thêm 7 file log nữa.
 * **Description:** Đội bảo mật nhận được cảnh báo về hoạt động mạng đáng ngờ từ một production web server. Bạn có thể xác định xem có dữ liệu nào bị đánh cắp không và đó là gì không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### SHAKE MY HANDSSSS
+## 2. Investigation
+### SHAKE MY HANDSSSS
 Vì đây là lần đầu tiên mình nhận được một file `.pem`, mình tìm hiểu nhanh xem đây là loại file gì:
 
 **PEM (Privacy-Enhanced Mail):** là một định dạng container dạng văn bản dùng để lưu trữ và truyền tải dữ liệu mật mã như public/private key và chứng chỉ số (digital certificates). Ban đầu được thiết kế cho email bảo mật, nay nó trở thành chuẩn công nghiệp cho bảo mật web (SSL/TLS) và xác thực server (SSH).
@@ -54,5 +54,5 @@ Lần này attacker lại chạy `curl` để exfiltrate thông tin từ `/etc/s
 1. Cuối cùng là `tls stream 119`, có hàng loạt dữ liệu thẻ tín dụng American Express đang bị tuồn ra ngoài. Kéo xuống dưới là flag ta cần tìm:
 ![](/images/posts/marshal-in-the-middle/2026-04-05_18-01.png) 
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Th15_15_4_F3nD3r_Rh0d35_M0m3NT!!}`

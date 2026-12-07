@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a `.pcapng` file named `chalcap.pcapng`, a file named `bundle.pem`, a file named `secrets.log`, a subfolder named `bro` which contains 7 more log files.
 * **Description:** The security team was alerted to suspicous network activity from a production web server.Can you determine if any data was stolen and what it was?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### SHAKE MY HANDSSSS
+## 2. Investigation
+### SHAKE MY HANDSSSS
 Since this is the first time I received a `.pem` file, I did a quick research to see what type of file is it:
 
 **PEM (Privacy-Enhanced Mail)**:  file is a text-based container format used to store and transport cryptographic data, such as public/private keys and digital certificates. Originally designed for secure email, it has become the industry standard for web security (SSL/TLS) and server authentication (SSH).
@@ -54,5 +54,5 @@ The attacker now ran another `curl` to exfiltrate information from `/etc/shadow`
 1. The last one is `tls stream 119`, there are lines of American Express credit card data being exfiltrated. Scrolling down is the flag we need to find:
 ![](/images/posts/marshal-in-the-middle/2026-04-05_18-01.png) 
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{Th15_15_4_F3nD3r_Rh0d35_M0m3NT!!}`

@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a `.pcapng` file named `MarketDump.pcapng`
 * **Description:** We have got informed that a hacker managed to get into our internal network after pivoiting through the web platform that runs in public internet. He managed to bypass our small product stocks logging platform and then he got our costumer database file. We believe that only one of our costumers was targeted. Can you find out who the customer was?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### TELNET SNIFFINGGGGG
+## 2. Investigation
+### TELNET SNIFFINGGGGG
 Opened the pcapng file, initially, I looked for `Protocol Hierarchy` and found some interesting protocols which are `Telnet`, `MySQL Protocol`,...
 
 ![](/images/posts/marketdump/2026-04-05_14-51.png)
@@ -53,5 +53,5 @@ Upload the suspicious string using `Magic` recipe we should easily find the flag
 
 ![](/images/posts/marketdump/2026-03-29_10-10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{DonTRuNAsRoOt!MESsEdUpMarket}`

@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `2023-03-09T132449_PANDORA.vhdk`
 * **Description:** Pandora đang dùng máy tính để tìm hiểu bí mật về cổ vật bí ẩn. Cô ấy không ngừng rà soát toàn bộ các báo cáo về những lần nó xuất hiện. Tuy nhiên, khi quay lại sau giờ nghỉ uống cà phê, tim cô đập thình thịch khi thấy tab Windows Event Viewer đang mở ở mục Security log. Quá kỳ lạ! Lập tức kiểm soát tình hình, cô rút dây mạng, chụp lại snapshot của máy rồi tắt nguồn. Cô quyết tâm tìm ra kẻ nào đang cố phá hoại nghiên cứu của mình, và cách duy nhất là đào sâu theo mọi dấu vết còn sót lại...
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### POOR PANDORA
+## 2. Investigation
+### POOR PANDORA
 Đề cho ta một snapshot máy của Pandora, giờ dùng `FTK Imager` để điều tra nó.
 
 Mở snapshot trong FTK, đầu tiên mình tìm file `ConsoleHost_history.txt`. File này thường nằm ở `C:\Users\<USER_NAME>\AppData\Roaming\Windows\PowerShell\PSReadLine` và hay lưu lại toàn bộ lệnh PowerShell mà máy đã gõ, nên nếu attacker có chạy lệnh nào khả nghi thì ta sẽ dễ dàng phát hiện ra.
@@ -30,7 +30,7 @@ Mở snapshot trong FTK, đầu tiên mình tìm file `ConsoleHost_history.txt`.
 
 Ta có thể thấy rõ dòng đầu tiên trông rất khả nghi. Attacker đã ghi `finalpayload` vào `Alternate data stream` tên `hidden.ps1` của file `C:\Windows\Tasks\ActiveSyncProvider.dll`, sau đó gọi `wevtutil.exe` để xóa một số `Event Log`.
 
-#### DYNAMIC ANALYSIS
+### DYNAMIC ANALYSIS
 Giờ ta đi tìm file `hidden.ps1` đó. Lần theo đường dẫn vừa thấy, mình đã tìm ra nó:
 
 ![](/images/posts/artifact-of-dangerous-sighting/2026-03-31_09-06.png)
@@ -138,7 +138,7 @@ $TopSecretCodeToDisableScript = "HTB{Y0U_C4nt_St0p_Th3_Alli4nc3}"
 
 
 
-#### STATIC ANALYSIS
+### STATIC ANALYSIS
 Sau khi giải xong bài này mình có tìm hiểu thêm để thực sự hiểu `hidden.ps1` làm gì, cụ thể như sau:
 ```ps1
 ${[~@} = $(); ${!!@!!]} = ++${[~@}; ${[[!} = --${[~@} + ${!!@!!]} + ${!!@!!]}; ${~~~]} = ${[[!} + ${!!@!!]}; ${[!![!} = ${[[!} + ${[[!}; ${(~(!} = ${~~~]} + ${[[!}; ${!~!))} = ${[!![!} + ${[[!}; ${((!} = ${!!@!!]} + ${[!![!} + ${[[!}; ${=!!@!!}  = ${~~~]} - ${!!@!!]} + ${!~!))}; ${!=} =  ${((!} - ${~~~]} + ${!~!))} - ${!!@!!]}; ${=@!~!} = "".("$(@{})"[14]+"$(@{})"[16]+"$(@{})"[21]+"$(@{})"[27]+"$?"[1]+"$(@{})"[3]); ${=@!~!} = "$(@{})"[14]+"$?"[3]+"${=@!~!}"[27]; ${@!=} = "["+"$(@{})"[7]+"$(@{})"[22]+"$(@{})"[20]+"$?"[1]+"]";

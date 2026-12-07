@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file vbscript tên `SatelliteGuidance.vbs`.
 * **Description:** Miyuki phát hiện một tiến trình có vẻ khả nghi đang chạy trên một trong các hệ thống điều hướng tàu vũ trụ của cô ấy. Sau khi điều tra nguồn gốc tiến trình này, có vẻ nó được khởi chạy từ một script tên "SatelliteGuidance.vbs". Sau đó một kỹ sư cho biết cô ấy tìm thấy file này trong hộp thư Intergalactic Inbox của con tàu và tưởng đó là hướng dẫn tương tác cho hoạt động vệ tinh. Cô thử chạy file nhưng không thấy gì xảy ra. Ta và Miyuki bắt đầu phân tích nhưng không hiểu nổi code của nó... nó đã bị obfuscate! Nó là gì và ai đứng sau việc tạo ra nó? Hãy vận dụng kỹ năng để vén màn sự thật đằng sau các lớp obfuscation này.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Script độc hại bị obfuscate rất nặng:
 
 ![](/images/posts/precious-guidance/pic1.png)
@@ -72,28 +72,28 @@ cscript.exe //nologo SatelliteGuidance_edit.vbs
 
 Sau khi chạy script đã sửa, mình lấy được toàn bộ các hàm thật sau khi deobfuscate và chia chúng thành 3 nhóm:
 
-> *Anti-Analysis & System Checks*
-> * femoral(): Kiểm tra xem CPU có ít hơn 3 nhân không. Nếu đúng thì dừng script để né sandbox.
-> * Kim(): Kiểm tra uptime của hệ thống. Nếu máy vừa khởi động chưa tới 10 phút thì dừng.
-> * RKKOG(): Kiểm tra RAM của máy. Nếu dưới ~1GB thì coi như đang chạy trong VM và dừng.
-> * LBUd(): Kiểm tra các tiến trình đang chạy theo danh sách đen các công cụ phân tích (như Wireshark, Procmon) và đảm bảo có ít nhất 28 tiến trình đang chạy.
-> * RCtu(): Kiểm tra dung lượng ổ đĩa logic. Nếu ổ cứng nhỏ hơn ~50GB thì dừng.
-> * zWY(): Tạo độ trễ thực thi bằng cách chạy vòng lặp lớn và sleep nhằm vượt quá timeout của sandbox.
-> 
-> *Execution & Payload Handling:*
-> * pooch(): Thả payload nhúng bằng cách giải mã một mảng và lưu thành `textual.m3u` trong thư mục `Temp`.
-> * dciwP(): Dùng `Shell.Application` để giải nén nội dung của file `textual.m3u` vừa thả, rồi xóa file nén gốc.
-> * serenade(): Hàm thực thi chính. Chạy payload độc hại vừa giải nén qua `rundll32` (hoặc chạy `calc.exe` nếu đang ở chế độ debug).
-> * DRYX(): Tạo một shortcut `adobe.url` trong thư mục Temp để đảm bảo malware chỉ chạy một lần.
-> * WIqe(): Gửi một `HTTP GET` request tới URL chỉ định bằng `MSXML2.ServerXMLHTTP`.
->
-> *Helpers:*
-> * hNZCG(): Hàm phụ trợ lấy đường dẫn tới thư mục `%TEMP%` của Windows.
-> * coherent(): Xóa file VBScript gốc `WScript.ScriptFullName` để xóa dấu vết.
-> * LgA(): Hàm kết thúc. Gọi hàm tự xóa và ép script thoát.
-> * tarpon(): Kiểm tra sự tồn tại của file `76795.txt` trong `Downloads` để quyết định có chạy ở chế độ developer/debug hay không.
-> * enamel(): Hàm ghi log. Hiển thị thông báo debug trong MsgBox nếu chế độ debug đang bật.
-> * hTGtM(): Hiển thị thông báo lỗi giả "MSVCR101.dll is missing" để đánh lừa nạn nhân.
+* Anti-Analysis & System Checks:
+  * femoral(): Kiểm tra xem CPU có ít hơn 3 nhân không. Nếu đúng thì dừng script để né sandbox.
+  * Kim(): Kiểm tra uptime của hệ thống. Nếu máy vừa khởi động chưa tới 10 phút thì dừng.
+  * RKKOG(): Kiểm tra RAM của máy. Nếu dưới ~1GB thì coi như đang chạy trong VM và dừng.
+  * LBUd(): Kiểm tra các tiến trình đang chạy theo danh sách đen các công cụ phân tích (như Wireshark, Procmon) và đảm bảo có ít nhất 28 tiến trình đang chạy.
+  * RCtu(): Kiểm tra dung lượng ổ đĩa logic. Nếu ổ cứng nhỏ hơn ~50GB thì dừng.
+  * zWY(): Tạo độ trễ thực thi bằng cách chạy vòng lặp lớn và sleep nhằm vượt quá timeout của sandbox.
+
+* Execution & Payload Handling:
+  * pooch(): Thả payload nhúng bằng cách giải mã một mảng và lưu thành `textual.m3u` trong thư mục `Temp`.
+  * dciwP(): Dùng `Shell.Application` để giải nén nội dung của file `textual.m3u` vừa thả, rồi xóa file nén gốc.
+  * serenade(): Hàm thực thi chính. Chạy payload độc hại vừa giải nén qua `rundll32` (hoặc chạy `calc.exe` nếu đang ở chế độ debug).
+  * DRYX(): Tạo một shortcut `adobe.url` trong thư mục Temp để đảm bảo malware chỉ chạy một lần.
+  * WIqe(): Gửi một `HTTP GET` request tới URL chỉ định bằng `MSXML2.ServerXMLHTTP`.
+
+* Helpers:
+  * hNZCG(): Hàm phụ trợ lấy đường dẫn tới thư mục `%TEMP%` của Windows.
+  * coherent(): Xóa file VBScript gốc `WScript.ScriptFullName` để xóa dấu vết.
+  * LgA(): Hàm kết thúc. Gọi hàm tự xóa và ép script thoát.
+  * tarpon(): Kiểm tra sự tồn tại của file `76795.txt` trong `Downloads` để quyết định có chạy ở chế độ developer/debug hay không.
+  * enamel(): Hàm ghi log. Hiển thị thông báo debug trong MsgBox nếu chế độ debug đang bật.
+  * hTGtM(): Hiển thị thông báo lỗi giả "MSVCR101.dll is missing" để đánh lừa nạn nhân.
 
 Vậy giờ ta biết `pooch` là hàm chính tạo ra file `textual.m3u`. Mình quyết định copy toàn bộ các hàm đã deobfuscate dán vào file `SatelliteGuidance_edit.vbs` ở trên, bỏ comment ở `pooch` rồi chạy lại script:
 
@@ -107,7 +107,7 @@ Tuy nhiên script bị crash do lỗi ở dòng 800, kéo lên xem thì là dòn
 
 ![](/images/posts/precious-guidance/pic8.png)
 
-> Về bản chất đây là lỗi cú pháp và phạm vi (scoping) trong `VBScript`. Trong VBScript, các phương thức hoặc thuộc tính bắt đầu bằng dấu chấm như `.WriteText` hay `.SaveToFile` bắt buộc phải nằm bên trong một khối `With [ObjectName]` ... `End With`.
+> *Về bản chất đây là lỗi cú pháp và phạm vi (scoping) trong `VBScript`. Trong VBScript, các phương thức hoặc thuộc tính bắt đầu bằng dấu chấm như `.WriteText` hay `.SaveToFile` bắt buộc phải nằm bên trong một khối `With [ObjectName]` ... `End With`.*
 
 Vì đoạn giải mã mảng `SECRET` được gọi bên ngoài khối `With`, trình thông dịch gặp `.WriteText` nhưng không biết nó thuộc object nào. Do thiếu tham chiếu `ADODB.Stream` hoặc nằm ngoài phạm vi nên script crash ngay lập tức.
 
@@ -192,5 +192,5 @@ Nó nối một chuỗi hex rồi dùng `ToString` để giải mã và gán và
 
 ![](/images/posts/precious-guidance/pic15.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{TrAvEl_GuIdAncE_AftEr_LifE}`

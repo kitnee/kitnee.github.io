@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `phreaky.pcap`
 * **Description:** Trong vùng đất bóng tối nơi phe Phreaks nắm quyền, một kẻ nội gián đang ẩn mình dẫn lối chúng sai đường. Gửi chìa khóa cho phe Talents đầy xảo quyệt và tinh vi, bản network packet capture này phải lật tẩy được mánh khóe đó. Qua từng dữ liệu và từng byte, người điều tra truy tìm dấu vết, giải mã thông điệp và vượt qua ranh giới. Kẻ phản bội bị phơi bày, không còn chỗ trốn, Sự phản bội được xác nhận và không thể dung thứ thêm nữa.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 File pcap khá lớn, nên đầu tiên mình phân tích bằng `Protocol Hierarchy` để xem có giao thức nào khả nghi không:
 
 ![](/images/posts/phreaky/pic1.png)
@@ -43,5 +43,5 @@ Sau đó mở file pdf ra là lấy được flag:
 
 ![](/images/posts/phreaky/pic5.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Th3Phr3aksReadyT0Att4ck}`

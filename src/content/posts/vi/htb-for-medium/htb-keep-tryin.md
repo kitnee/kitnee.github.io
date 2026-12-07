@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `keeptryin.pcap`
 * **Description:** File packet capture này có vẻ chứa một số traffic khả nghi
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 File `pcap` được cho khá nhỏ, chỉ bắt được 26 gói tin. 4 gói trong số đó là giao thức DNS còn lại là TCP/HTTP:
 
 ![](/images/posts/keep-tryin/pic1.png)
@@ -63,5 +63,5 @@ Key mình dùng ở đây là `TryHarder`, lấy từ POST request đầu tiên:
 
 Sau khi decrypt thì hiện ra một file zip, mình lưu lại rồi giải nén, bên trong có file `secret.txt` chứa flag.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{$n3aky_DN$_Tr1ck$}`

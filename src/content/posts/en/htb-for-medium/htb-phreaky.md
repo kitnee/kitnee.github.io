@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `phreaky.pcap`
 * **Description:** In the shadowed realm where the Phreaks hold sway, A mole lurks within leading them astray. Sending keys to the Talents, so sly and so slick, A network packet capture must reveal the trick. Through data and bytes, the sleuth seeks the sign, Decrypting messages, crossing the line. The traitor unveiled, with nowhere to hide, Betrayal confirmed, they'd no longer abide.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 The pcap file is quite big, so I first analyzed it using `Protocol Hierarchy` to see if there was any suspicious protocol:
 
 ![](/images/posts/phreaky/pic1.png)
@@ -43,5 +43,5 @@ After that, I opened the pdf file and obtained the flag:
 
 ![](/images/posts/phreaky/pic5.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{Th3Phr3aksReadyT0Att4ck}`

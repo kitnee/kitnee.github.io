@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file router dump `chal_router_dump.bin`
 * **Description:** Giữa lớp cát bụi quanh hầm chứa, bạn đào được một bảng mạch PCB gỉ sét... Bạn cố đọc dòng chữ khắc trên đó, nó ghi Open..W...RT, một chiếc router! Bạn đưa nó cho các cao thủ phần cứng và thật bất ngờ là chip ROM vẫn còn nguyên vẹn! Họ đọc được dữ liệu từ con chip xỉn màu đó và đưa lại cho bạn một firmware image. Giờ nhiệm vụ của bạn là kiểm tra firmware này và thử khôi phục các thông tin hữu ích giúp mở khóa cũng như vượt qua một số cơ chế phòng vệ của vault!
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### OPEN WRT CONFIG
+## 2. Investigation
+### OPEN WRT CONFIG
 Trước khi làm bài, hãy tìm hiểu qua về `Open WRT` để xem cấu trúc của nó như thế nào:
 
 **OpenWRT:** là một hệ điều hành Linux mã nguồn mở dành cho các thiết bị nhúng, phổ biến nhất là router. Thay vì dùng firmware tĩnh và bị giới hạn của nhà sản xuất, người dùng flash OpenWrt để có một hệ thống file ghi được hoàn chỉnh cùng trình quản lý gói, cho phép tùy biến sâu.
@@ -42,41 +42,69 @@ binwalk -e chal_router_dump.bin
 
 Sau khi extract file bin, bắt đầu giải thôi:
 
-* **Câu hỏi thứ nhất:** `What version of OpenWRT runs on the router (ex: 21.02.0)`
-    * Vì đây là câu hỏi về cấu hình mặc định nên ta tìm đáp án trong folder `squashfs-root`. Hơn nữa vì đây là một bản phân phối Linux nên nó tuân theo chuẩn Linux Filesystem Hierarchy Standard: [Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html), nên mình tìm thấy version tại `/squashfs-root/etc/openwrt_release`:
-    ![](/images/posts/silicon-data-sleuthing/2026-03-28_16-47.png) 
+#### Task 1
+
+```text
+What version of OpenWRT runs on the router (ex: 21.02.0)
+```
+* Vì đây là câu hỏi về cấu hình mặc định nên ta tìm đáp án trong folder `squashfs-root`. Hơn nữa vì đây là một bản phân phối Linux nên nó tuân theo chuẩn Linux Filesystem Hierarchy Standard: [Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html), nên mình tìm thấy version tại `/squashfs-root/etc/openwrt_release`:
+![](/images/posts/silicon-data-sleuthing/2026-03-28_16-47.png) 
 
 Đáp án là: `23.05.0`
 
-* **Câu hỏi thứ hai:** `What is the Linux kernel version (ex: 5.4.143)`
-    * Trong link ở trên, mục 3.9 là `/lib : Essential shared libraries and kernel modules`, nên ta tìm được phiên bản kernel trong `/squashfs-root/lib/modules`
+#### Task 2
+
+```text
+What is the Linux kernel version (ex: 5.4.143)
+```
+* Trong link ở trên, mục 3.9 là `/lib : Essential shared libraries and kernel modules`, nên ta tìm được phiên bản kernel trong `/squashfs-root/lib/modules`
 
 Đáp án là: `5.15.134`
 
-* **Câu hỏi thứ ba:** `What's the hash of the root account's password, enter the whole line (ex: root:$2$JgiaOAai....)`
-    * Câu này hỏi hash mật khẩu. Đáng chú ý đây là thông tin có thể thay đổi cấu hình, nên mình chuyển sang folder `jffs2-root`.
-    * Với `jffs2` thì không dùng cấu trúc cây thư mục Linux chuẩn được nữa vì nó chỉ lưu các file đã chỉnh sửa trong các thư mục con như `#1`, `#3`, ...
-    * Sau vài phút mình tìm thấy hash ở đường dẫn `jffs2-root/work/work/#32`
-    ![](/images/posts/silicon-data-sleuthing/2026-03-28_17-20.png)
+#### Task 3
+
+```text
+What's the hash of the root account's password, enter the whole line (ex: root:$2$JgiaOAai....)
+```
+* Câu này hỏi hash mật khẩu. Đáng chú ý đây là thông tin có thể thay đổi cấu hình, nên mình chuyển sang folder `jffs2-root`.
+* Với `jffs2` thì không dùng cấu trúc cây thư mục Linux chuẩn được nữa vì nó chỉ lưu các file đã chỉnh sửa trong các thư mục con như `#1`, `#3`, ...
+* Sau vài phút mình tìm thấy hash ở đường dẫn `jffs2-root/work/work/#32`
+![](/images/posts/silicon-data-sleuthing/2026-03-28_17-20.png)
 
 Vậy đáp án là: `root:$1$YfuRJudo$cXCiIJXn9fWLIt8WY2Okp1:19804:0:99999:7:::`
 
-* **Câu hỏi thứ tư và thứ năm:** `What is the PPPoE username` và `What is the PPPoE password`
-    * PPPoE (Point-to-Point Protocol over Ethernet) thường được lưu trong `/etc/config/network`
-    * Ta tìm được đáp án cho 2 câu này trong `/jffs2-root/work/work/#4/network`
-    ![](/images/posts/silicon-data-sleuthing/2026-03-28_17-16.png)
+#### Task 4 & Task 5
+
+```text
+What is the PPPoE username
+
+What is the PPPoE password
+```
+* PPPoE (Point-to-Point Protocol over Ethernet) thường được lưu trong `/etc/config/network`
+* Ta tìm được đáp án cho 2 câu này trong `/jffs2-root/work/work/#4/network`
+![](/images/posts/silicon-data-sleuthing/2026-03-28_17-16.png)
 
 Vậy đáp án là: `yohZ5ah` và `ae-h+i$i^Ngohroorie!bieng6kee7oh`
 
-* **Câu hỏi thứ sáu và thứ bảy:** `What is the WiFi SSID` và `What is the WiFi Password`
-    * Trong cùng folder `#4` ta thấy thêm file `wireless` lưu thông tin về thiết bị không dây:
-    ![](/images/posts/silicon-data-sleuthing/2026-03-28_17-19.png) 
+#### Task 6 & Task 7
+
+```text
+What is the WiFi SSID
+
+What is the WiFi Password
+```
+* Trong cùng folder `#4` ta thấy thêm file `wireless` lưu thông tin về thiết bị không dây:
+![](/images/posts/silicon-data-sleuthing/2026-03-28_17-19.png) 
 
 Vậy đáp án là: `VLT-AP01` và `french-halves-vehicular-favorable`
 
-* **Câu hỏi thứ tám:** `What are the 3 WAN ports that redirect traffic from WAN -> LAN (numerically sorted, comma sperated: 1488,8441,19990)`
-    * Trong file `/jffs2-root/work/work/#b`, ta tìm được loại thông tin này:
-    ![](/images/posts/silicon-data-sleuthing/2026-03-28_17-26.png) 
+#### Task 8
+
+```text
+What are the 3 WAN ports that redirect traffic from WAN -> LAN (numerically sorted, comma sperated: 1488,8441,19990)
+```
+* Trong file `/jffs2-root/work/work/#b`, ta tìm được loại thông tin này:
+![](/images/posts/silicon-data-sleuthing/2026-03-28_17-26.png) 
 Vậy đáp án là: `1778,2289,8088`
 
 ```bash

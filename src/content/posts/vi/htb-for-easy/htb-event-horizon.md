@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** thư mục `Logs` và `TraceFormat`
 * **Description:** Máy tính của CEO chúng tôi đã bị xâm nhập trong một chiến dịch phishing. Attacker đã cẩn thận xóa sạch PowerShell logs, nên chúng tôi không biết chúng đã thực thi những gì. Bạn có thể giúp chúng tôi không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### EVENT HORIZON
+## 2. Investigation
+### EVENT HORIZON
 Vì đề cho thư mục `Logs`, ta có thể dùng `chainsaw` - một công cụ rất mạnh để phát hiện các event khả nghi trên máy. Do phần mô tả có nhắc tới `Powershell`, ta chỉ cần hunt trong file PowerShell log:
 
 ```bash

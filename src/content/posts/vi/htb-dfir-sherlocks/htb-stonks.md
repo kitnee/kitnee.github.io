@@ -33,7 +33,7 @@ Image này cho thấy có hai phân vùng NTFS:
 
 Ban đầu mình phân tích Partition 3. Bên trong hầu hết các thư mục, phần lớn các entry (ngoại trừ `$I30`) đều xuất hiện theo cặp: file gốc và một entry `.FileSlack` tương ứng:
 
-> **File Slack:** Phần byte chưa sử dụng nằm giữa logical EOF của file và điểm cuối của cluster cuối cùng được cấp phát cho nó. Các byte này không thuộc nội dung logic của file, nhưng vẫn có thể chứa dữ liệu còn sót lại từ các hoạt động filesystem trước đó. Ta có thể đọc thêm tại đây: [File Slack](https://www.networkintelligence.ai/blogs/file-slack-vs-ram-slack-vs-drive-slack/).
+> **File Slack**: Phần byte chưa sử dụng nằm giữa logical EOF của file và điểm cuối của cluster cuối cùng được cấp phát cho nó. Các byte này không thuộc nội dung logic của file, nhưng vẫn có thể chứa dữ liệu còn sót lại từ các hoạt động filesystem trước đó. Ta có thể đọc thêm tại đây: [File Slack](https://www.networkintelligence.ai/blogs/file-slack-vs-ram-slack-vs-drive-slack/).
 
 Nhưng đó chưa phải trọng tâm. Điều thú vị là đối với tất cả các file bình thường, cột `File Type` đều là `Reparse Point`, và nội dung file không còn được lưu trong các file stream gốc nữa:
 
@@ -80,7 +80,7 @@ Có một vài cách để cài đặt tính năng này: thông qua `PowerShell`
 
 Ban đầu mình kiểm tra `Windows PowerShell.evtx` và `Microsoft-Windows-PowerShell/Operational.evtx`, nhưng cả hai đều không có thông tin cần tìm. Vì vậy file log tiếp theo mình dùng là `System.evtx`:
 
-> **System:** Log `System.evtx` ghi lại các hoạt động của hệ điều hành và dịch vụ. Event `7045` từ `Service Control Manager` chứa thông tin về việc cài đặt các dịch vụ mới trên hệ thống.
+> **System**: Log `System.evtx` ghi lại các hoạt động của hệ điều hành và dịch vụ. Event `7045` từ `Service Control Manager` chứa thông tin về việc cài đặt các dịch vụ mới trên hệ thống.
 
 Bằng cách lọc event `7045` hoặc tìm kiếm `Data Deduplication`, chúng ta có thể xác định timestamp của sự kiện đầu tiên được ghi nhận khi tính năng này được cài đặt trên server:
 
@@ -162,7 +162,7 @@ Vậy đáp án là: `avi, bak, edb, iso, jrs, mp4, tif`.
 When is the next Throughput Optimisation job scheduled to run?
 ```
 
-> **Scheduled Tasks:** Định nghĩa của các task được lưu dưới dạng file XML trong `C:\Windows\System32\Tasks`. Trigger, lịch chạy, câu lệnh và trạng thái bật/tắt của chúng có thể kiểm tra trực tiếp từ các file này.
+> **Scheduled Tasks**: Định nghĩa của các task được lưu dưới dạng file XML trong `C:\Windows\System32\Tasks`. Trigger, lịch chạy, câu lệnh và trạng thái bật/tắt của chúng có thể kiểm tra trực tiếp từ các file này.
 
 Các Data Deduplication job được triển khai thông qua scheduled task tại `Windows\System32\Tasks\Microsoft\Windows\Deduplication`. Theo [bài viết này](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831434%28v%3Dws.11%29) của Microsoft, có ba lịch chạy được cấu hình mặc định: `Background Optimization`, `Weekly Garbage Collection` và `Weekly Scrubbing`, đồng thời có thể cấu hình thêm tối đa 2 lịch `Throughput Optimization`:
 
@@ -184,7 +184,7 @@ What is the name of the financial report that was recently deleted in an attempt
 
 Mình giải ba task tiếp theo bằng file `$MFT`.
 
->  **Master File Table (MFT):** `$MFT` là file metadata cốt lõi của một phân vùng NTFS. Mỗi file và thư mục được biểu diễn bởi một MFT record chứa các thuộc tính như tên file, timestamp, thông tin dữ liệu và trạng thái cấp phát. Ngay cả sau khi file bị xóa, MFT record của nó vẫn có thể tồn tại cho đến khi bị ghi đè tái sử dụng, cho phép các công cụ khôi phục thông tin về file đã xóa.
+> **Master File Table (MFT)**: `$MFT` là file metadata cốt lõi của một phân vùng NTFS. Mỗi file và thư mục được biểu diễn bởi một MFT record chứa các thuộc tính như tên file, timestamp, thông tin dữ liệu và trạng thái cấp phát. Ngay cả sau khi file bị xóa, MFT record của nó vẫn có thể tồn tại cho đến khi bị ghi đè tái sử dụng, cho phép các công cụ khôi phục thông tin về file đã xóa.
 
 Vì mô tả Task 7 nhắc tới một báo cáo tài chính, hiển nhiên mình kiểm tra thư mục `Finance`. Bên trong có thư mục tên `Reports` chứa toàn bộ tài liệu từ `Q1`, `Q2`, `Q3`, `Q4` và `Annual`, nhưng chỉ có duy nhất một file bị xóa: `Finance\Reports\Annual\Internal Consolidated Financial Statements 2024.docx`:
 
@@ -212,9 +212,9 @@ Vậy đáp án là: `46`.
 List all the FILE_ATTRIBUTE flags that are set on the report file. Submit answer in ascending order based on the hex value of each flag.
 ```
 
-> **NTFS Attributes:** Một MFT record có nhiều NTFS attribute, mỗi attribute được định danh bằng mã loại (type code) riêng. Ví dụ, `$STANDARD_INFORMATION` là `0x10`, `$FILE_NAME` là `0x30`, `$DATA` là `0x80`. Các attribute này mô tả những phần khác nhau trong metadata và nội dung của file. Ta có thể xem thêm các hằng số tại đây: [NTFS Attributes](https://learn.microsoft.com/en-us/windows/win32/devnotes/attribute-record-header)
+> **NTFS Attributes**: Một MFT record có nhiều NTFS attribute, mỗi attribute được định danh bằng mã loại (type code) riêng. Ví dụ, `$STANDARD_INFORMATION` là `0x10`, `$FILE_NAME` là `0x30`, `$DATA` là `0x80`. Các attribute này mô tả những phần khác nhau trong metadata và nội dung của file. Ta có thể xem thêm các hằng số tại đây: [NTFS Attributes](https://learn.microsoft.com/en-us/windows/win32/devnotes/attribute-record-header)
 
-> **FILE_ATTRIBUTE:** Các cờ `FILE_ATTRIBUTE_*` được lưu bên trong attribute `$STANDARD_INFORMATION` của một MFT record. Các cờ này mô tả đặc tính của file và có thể được bật đồng thời nhiều cờ. Mỗi cờ có một giá trị hex định sẵn, chẳng hạn `FILE_ATTRIBUTE_READONLY (0x1)`, `FILE_ATTRIBUTE_NORMAL (0x80)`, v.v. Ta có thể xem thêm các hằng số tại đây: [Microsoft - File Attribute Constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants).
+> **FILE_ATTRIBUTE**: Các cờ `FILE_ATTRIBUTE_*` được lưu bên trong attribute `$STANDARD_INFORMATION` của một MFT record. Các cờ này mô tả đặc tính của file và có thể được bật đồng thời nhiều cờ. Mỗi cờ có một giá trị hex định sẵn, chẳng hạn `FILE_ATTRIBUTE_READONLY (0x1)`, `FILE_ATTRIBUTE_NORMAL (0x80)`, v.v. Ta có thể xem thêm các hằng số tại đây: [Microsoft - File Attribute Constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants).
 
 Trong attribute `$STANDARD_INFORMATION`, chúng ta thấy có 3 file attribute được liệt kê cho file này: `Archive|SparseFile|ReparsePoint`:
 

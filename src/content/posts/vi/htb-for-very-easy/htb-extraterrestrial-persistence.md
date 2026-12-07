@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `persistence.sh`
-* **Description:**
+* **Description:** Có tin đồn rằng người ngoài hành tinh đã phát triển một cơ chế persistence không thể bị phát hiện. Sau khi điều tra Linux server vừa bị xâm nhập của mình, Pandora đã tìm thấy một mẫu nghi là cơ chế này. Hãy phân tích nó và tìm hiểu cách chúng cài đặt persistence.
 * **Hints:**   
     * Không có gợi ý
 

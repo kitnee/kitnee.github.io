@@ -1,6 +1,6 @@
 ---
 title: "Wrong Spooky Season"
-description: "At first, when opened the pcap file, we can see a lots .jpg file transfered through some streams such as this one:"
+description: "\"I told them it was too soon and in the wrong season to deploy such a website, but they assured me that theming it properly would be enough to stop the ghosts from haunting us. I was wrong.\" Now there is an internal breach..."
 pubDate: 2026-03-23
 lang: en
 category: writeup
@@ -14,10 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`
-* **Description:**
-
+* **Description:** I told them it was too soon and in the wrong season to deploy such a website, but they assured me that theming it properly would be enough to stop the ghosts from haunting us. I was wrong.\" Now there is an internal breach in the `Spooky Network` and you need to find out what happened. Analyze the the network traffic and find how the scary ghosts got in and what they did.
 * **Hints:**   
     * No hints are given 
 

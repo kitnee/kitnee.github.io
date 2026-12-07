@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a memory dump file named `TrueSecrets.raw`.
 * **Description:** Our cybercrime unit has been investigating a well-known APT group for several months. The group has been responsible for several high-profile attacks on corporate organizations. However, what is interesting about that case, is that they have developed a custom command & control server of their own. Fortunately, our unit was able to raid the home of the leader of the APT group and take a memory capture of his computer while it was still powered on. Analyze the capture to try to find the source code of the server.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### TRUE SECRETS
+## 2. Investigation
+### TRUE SECRETS
 We were given a memory dump, let's use `Volatility` to analyze it. 
   * **Note:** The version I use in this challenge is Volatility 3.
 
@@ -138,5 +138,5 @@ Using CyberChef with the right recipe we should easily get the decoded payload:
 
 ![](/images/posts/truesecrets/2026-03-26_19-03.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{570r1ng_53cr37_1n_m3m0ry_15_n07_g00d}`

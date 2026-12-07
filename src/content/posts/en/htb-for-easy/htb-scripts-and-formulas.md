@@ -14,15 +14,19 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** the `Log` folder of a machine, a vbs file `invoice.vbs`, a shortcut `Invoice_01.lnk`
 * **Description:** After the last site UNZ used to rely on for the majority of Vitalium mining ran dry, the UNZ hired a local geologist to examine possible sites that were used in the past for secondary mining operations. However, after finishing the examinations, and the geologist was ready to hand in his reports, he mysteriously went missing! After months, a mysterious invoice regarding his examinations was brought up to the Department. Being new to the job, the clerk wasn't aware of the past situation and opened the Invoice. Now all of a sudden, the Arodor faction is really close to taking the lead on Vitalium mining! Given some Logs from the Clerk's Computer and the Invoice, pinpoint the intrusion methods used and how the Arodor faction gained access!
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### DEAD DROP RESOLVERRRR
-* **The first question:** `What program is being copied, renamed, and what is the final name? (Eg: notepad.exe:picture.jpeg)`
+## 2. Investigation
+### DEAD DROP RESOLVERRRR
+#### Task 1
+
+```text
+What program is being copied, renamed, and what is the final name? (Eg: notepad.exe:picture.jpeg)
+```
    * Given the shortcut, we need to see what path it gonna direct us to by running `strings` with argument `-e l` since linux will skip the data section of the lnk shortcut:
    ```bash
    strings -e l Invoice_01.lnk 
@@ -31,10 +35,14 @@ cover: "/images/covers/htb.jpg"
    * We can see the powershell command that copy file `cscript.exe` to file `calc.exe`
 The answer is: `cscript.exe:calc.exe`
 
-* **The second question:** `What is the name of the function that is used for deobfuscating the strings, in the VBS script? (Eg: funcName)`
-    * This question requires us to open the `invoice.vbs`. I use `VSCode` to open it.
-    * Inside, besides meaningless quote, there are two obfuscated functions caught my eye:
- 
+#### Task 2
+
+```text
+What is the name of the function that is used for deobfuscating the strings, in the VBS script? (Eg: funcName)
+```
+* This question requires us to open the `invoice.vbs`. I use `VSCode` to open it.
+* Inside, besides meaningless quote, there are two obfuscated functions caught my eye:
+
 ```vb
 Function ZbVxxAHCsiTnKpIJ()
         Dim yNSlalZeGAsokjsP
@@ -70,49 +78,69 @@ Function ZbVxxAHCsiTnKpIJ()
 
 The answer is: `LLdunAaXwVgKfowf`
 
-* **The third question:** `What program is used for executing the next stage? `
-    * At the end of the function `ZbVxxAHCsiTnKpIJ`, we can see the Invoke-Request `iex` of powershell to execute a ps1 file.
-    * So we can lock in our answer.
+#### Task 3
+
+```text
+What program is used for executing the next stage?
+```
+* At the end of the function `ZbVxxAHCsiTnKpIJ`, we can see the Invoke-Request `iex` of powershell to execute a ps1 file.
+* So we can lock in our answer.
 
 So the answer is: `powershell.exe`
 
-* **The fourth question:** `What is the Spreadsheet ID the malicious actor downloads the next stage from? (Eg: U3ByZWFkU2hlZXQgSUQK)`
-    * Now I think we need to deobfuscate the vb script, let's start with the encrypt function:
+#### Task 4
+
+```text
+What is the Spreadsheet ID the malicious actor downloads the next stage from? (Eg: U3ByZWFkU2hlZXQgSUQK)
+```
+* Now I think we need to deobfuscate the vb script, let's start with the encrypt function:
        1. It takes a string `t` as an input, then allocates an array `msStr` with exactly `Len(t)` elements
        2. A for loop run from 1 to the end of the string, assigns the character to `msStr[i]`
        3. Another loop, with each character in `msStr`, it checks if that's whether a lowercase letter and not a number, it will append to a new string.
-    * Now we should easily decrypt the function `ZbVxxAHCsiTnKpIJ` by deleting the `| iex` and the `WScript.Shell.Run` and relacing it with a write command `WScript.StdOut.WriteLine cMtARTHTmbqbxauA`:
-    ```vb
-    ' Remember to delete the invoke-request and objShell.Run cMtARTHTmbqbxauA
-    ' Replace the Run line by this line
-    WScript.StdOut.WriteLine cMtARTHTmbqbxauA
-    ``` 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-33.png)
+* Now we should easily decrypt the function `ZbVxxAHCsiTnKpIJ` by deleting the `| iex` and the `WScript.Shell.Run` and relacing it with a write command `WScript.StdOut.WriteLine cMtARTHTmbqbxauA`:
+```vb
+' Remember to delete the invoke-request and objShell.Run cMtARTHTmbqbxauA
+' Replace the Run line by this line
+WScript.StdOut.WriteLine cMtARTHTmbqbxauA
+``` 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-33.png)
 
-    * Decode the base64 strings we got a `URL`: `https://sheets.googleapis.com/v4/spreadsheets/1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ?key=AIzaSyDUpjSf7R1l1dQohA5Qv9EdyWA3KB...&ranges=Sheet1!O37&includeGridData=true`
-    * We can identify the Spreadsheet ID is `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
+* Decode the base64 strings we got a `URL`: `https://sheets.googleapis.com/v4/spreadsheets/1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ?key=AIzaSyDUpjSf7R1l1dQohA5Qv9EdyWA3KB...&ranges=Sheet1!O37&includeGridData=true`
+* We can identify the Spreadsheet ID is `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
 So the answer is: `1HpB4GqqYwI6X71z4p2EK88FoJjrsW2DKbSkx-ro5lQQ`
 
-* **The fifth question:** `What is the Sheet Name and Cell Number that houses the payload? (Eg: Sheet1:A1)`
-    * In the same url we can see `ranges=Sheet1!O37`, so we know the payload is located in Sheet1:O37.
-    * This technique is called **Dead Drop Resolver:** It is an advanced evasion technique where attackers use legitimate, highly trusted third-party web services (such as Google Sheets, Twitter, Pastebin, or GitHub) to host their malicious payloads or Command and Control configurations.
-    * Instead of reaching out directly to a suspicious IP or domain, the malware queries a trusted domain (googleapis.com in this case). Since most corporate firewalls and network monitoring tools whitelist Google services by default, this traffic blends in perfectly with normal user activity, allowing the attacker to successfully bypass network-level detections.
-      
+#### Task 5
+
+```text
+What is the Sheet Name and Cell Number that houses the payload? (Eg: Sheet1:A1)
+```
+* In the same url we can see `ranges=Sheet1!O37`, so we know the payload is located in Sheet1:O37.
+* This technique is called **Dead Drop Resolver:** It is an advanced evasion technique where attackers use legitimate, highly trusted third-party web services (such as Google Sheets, Twitter, Pastebin, or GitHub) to host their malicious payloads or Command and Control configurations.
+* Instead of reaching out directly to a suspicious IP or domain, the malware queries a trusted domain (googleapis.com in this case). Since most corporate firewalls and network monitoring tools whitelist Google services by default, this traffic blends in perfectly with normal user activity, allowing the attacker to successfully bypass network-level detections.
+
 So the answer is: `Sheet1:O37`
 
-* **The sixth question:** `What is the Event ID that relates to Powershell execution? (Eg: 5991)`
-    * In Windows Event Viewer, Event ID `4104` records the actual PowerShell code being executed.
-    * You can open the log file `Microsoft-Windows-PowerShell%4Operational.evtx` to check it yourself
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-55.png)
-    
+#### Task 6
+
+```text
+What is the Event ID that relates to Powershell execution? (Eg: 5991)
+```
+* In Windows Event Viewer, Event ID `4104` records the actual PowerShell code being executed.
+* You can open the log file `Microsoft-Windows-PowerShell%4Operational.evtx` to check it yourself
+![](/images/posts/scripts-and-formulas/2026-04-06_00-55.png)
+
 So the answer is: `4104`
 
-* **The seventh question:** `In the final payload, what is the XOR Key used to decrypt the shellcode? (Eg: 1337)`
-    * Since the script we just got only curl another payload from a website, we need to see what payload it curl.
-    * Since we have the logs, we can use `chainsaw` to hunt the suspicious events:
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-45_1.png) 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-45.png) 
-    ![](/images/posts/scripts-and-formulas/2026-04-06_00-46.png)
+#### Task 7
+
+```text
+In the final payload, what is the XOR Key used to decrypt the shellcode? (Eg: 1337)
+```
+* Since the script we just got only curl another payload from a website, we need to see what payload it curl.
+* Since we have the logs, we can use `chainsaw` to hunt the suspicious events:
+![](/images/posts/scripts-and-formulas/2026-04-06_00-45_1.png) 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-45.png) 
+![](/images/posts/scripts-and-formulas/2026-04-06_00-46.png)
 So the answer is: `35`
 
 ```bash

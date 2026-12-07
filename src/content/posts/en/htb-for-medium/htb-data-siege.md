@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`.
 * **Description:** It was a tranquil night in the Phreaks headquarters, when the entire district erupted in chaos. Unknown assailants, rumored to be a rogue foreign faction, have infiltrated the city's messaging system and critical infrastructure. Garbled transmissions crackle through the airwaves, spewing misinformation and disrupting communication channels. We need to understand which data has been obtained from this attack to reclaim control of the communication backbone. Note: Flag is split into three parts.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
+## 2. Investigation
 The pcap file is quite small, so I directly looks through TCP stream to see what happened. In stream 2 and 3, I saw something interesting:
 
 ![](/images/posts/data-siege/pic1.png)

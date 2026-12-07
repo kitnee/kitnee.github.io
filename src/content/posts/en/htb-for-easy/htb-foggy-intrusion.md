@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap named `capture.pcap`
 * **Description:** On a fog-covered Halloween night, a secure site experienced unauthorized access under the veil of darkness. With the world outside wrapped in silence, an intruder bypassed security protocols and manipulated sensitive areas, leaving behind traceable yet perplexing clues in the logs.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### FOGGY FOR THE BLINDFODED
+## 2. Investigation
+### FOGGY FOR THE BLINDFODED
 So we were given a pcap file, let's use `Wireshark` to analyze it.
 
 Open the pcap file, first I check the `Protocol Hierarchy` to find any suspicious protocol, as you can see the percentage of `HTTP` packet is quite high:

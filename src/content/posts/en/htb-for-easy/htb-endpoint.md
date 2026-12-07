@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `capture.pcap`.
 * **Description:** E Corp's sinister control over society through the chemical compound "EverLast" must be stopped. Analyze the provided network traffic capture file to uncover critical information hidden within the malicious payload. Your task is to extract the key details, including a callback endpoint used in various missions to disseminate EverLast, to help the resistance dismantle the corporation's grip on the world.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### YOURRRR SQL
+## 2. Investigation
+### YOURRRR SQL
 So we were given a pcap file, let's use `Wireshark` to investigate it.
 
 This challenge is quite ez to analyze since it only has 1 `TCP stream` that looks like this:

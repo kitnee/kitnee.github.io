@@ -14,22 +14,23 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`
 * **Description:** Đội SOC của chúng tôi phát hiện hoạt động đáng ngờ trên một Redis instance. Dù đã có mật khẩu bảo vệ nhưng có vẻ attacker vẫn chiếm được quyền truy cập vào nó. Chúng ta cần triển khai chiến lược khắc phục càng sớm càng tốt, và để làm được điều đó thì cần thu thập thêm thông tin về kiểu tấn công đã được sử dụng. NOTE: flag gồm ba phần.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### The second flag
+## 2. Investigation
+### The second flag
 File pcap khá nhỏ nên mình không tập trung lọc giao thức cụ thể nào trước cả.
 
 Ngay ở vài gói đầu tiên, mình nhận ra giao thức `RESP`:
 
 ![](/images/posts/redtrails/pic1.png)
 
-> * **RESP** (REdis Serialization Protocol): Giao thức chuẩn mà cơ sở dữ liệu `Redis` dùng để giao tiếp giữa client và server. Đây là giao thức đơn giản, dạng văn bản dễ đọc, giúp việc parse và phân tích dạng plain text khi soi gói tin rất thuận tiện.
-> * **Redis** (Remote Dictionary Server): Hệ thống lưu trữ cấu trúc dữ liệu trong bộ nhớ (in-memory) mã nguồn mở. Khác với cơ sở dữ liệu quan hệ truyền thống, Redis dùng kiến trúc key-value `NoSQL`, cho phép truy xuất dữ liệu cực nhanh. Nó hoạt động hoàn toàn trên RAM và giao tiếp với client bằng giao thức `RESP`.
+> **RESP (REdis Serialization Protocol)**: Giao thức chuẩn mà cơ sở dữ liệu `Redis` dùng để giao tiếp giữa client và server. Đây là giao thức đơn giản, dạng văn bản dễ đọc, giúp việc parse và phân tích dạng plain text khi soi gói tin rất thuận tiện.
+
+> **Redis (Remote Dictionary Server)**: Hệ thống lưu trữ cấu trúc dữ liệu trong bộ nhớ (in-memory) mã nguồn mở. Khác với cơ sở dữ liệu quan hệ truyền thống, Redis dùng kiến trúc key-value `NoSQL`, cho phép truy xuất dữ liệu cực nhanh. Nó hoạt động hoàn toàn trên RAM và giao tiếp với client bằng giao thức `RESP`.
 
 Follow `RESP` stream:
 
@@ -41,7 +42,7 @@ Bên dưới, attacker dùng `HGETALL` để lấy email và mật khẩu của 
 
 Phần thứ hai của flag là: `_c0uld_0p3n_n3w`
 
-#### The first flag
+### The first flag
 Trong cùng stream đó, ở cuối payload, ta thấy attacker dùng 3 công cụ khác nhau để tải file tên `VgLy8V0Zxo` từ `http://files.pypi-install.com/packages` rồi dùng `bash VgLy8V0Zxo` để chạy file khả nghi này:
 
 ![](/images/posts/redtrails/pic4.png)
@@ -122,7 +123,7 @@ Phần đầu của flag nằm ngay ở cuối RSA public key:
 
 Phần đầu của flag là: `HTB{r3d15_1n574nc35`
 
-#### The third flag
+### The third flag
 Stream tiếp theo cũng là kênh giao tiếp giữa Redis client và server, nơi attacker upload một module `.so` khả nghi lên database:
 
 ![](/images/posts/redtrails/pic8.png)
@@ -174,5 +175,5 @@ Giờ mình có thể decrypt các chuỗi hex đã mã hóa trong stream 2:
 
 Mình tìm được phần cuối của flag: `_un3xp3c73d_7r41l5!}`
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{r3d15_1n574nc35_c0uld_0p3n_n3w_un3xp3c73d_7r41l5!}`

@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `query`.
 * **Description:** Chúng tôi phát hiện một số kết nối lạ từ một chiếc PC quan trọng không thể thay thế. Chúng tôi đã quét AV để xóa các file độc hại rồi khởi động lại máy, nhưng kết nối vẫn tự thiết lập lại. Chúng tôi đã sao lưu một số file hệ thống quan trọng, bạn có thể giúp tìm hiểu chuyện gì đang xảy ra không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### PERSISTENCE
+## 2. Investigation
+### PERSISTENCE
 Đầu tiên, mình chạy `file` để xem `query` là loại file gì:
 
 ![](/images/posts/persistence/2026-04-04_17-35.png)
@@ -51,5 +51,5 @@ Dữ liệu trông giống một chuỗi base64, dùng CyberChef dễ dàng deco
 ![](/images/posts/persistence/2026-03-29_23-06.png)
 
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{1_C4n_kw3ry_4LR19h7}`

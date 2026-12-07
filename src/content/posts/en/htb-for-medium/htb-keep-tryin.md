@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `keeptryin.pcap`
 * **Description:** This packet capture seems to show some suspicious traffic
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 The `pcap` file given is quite small, with only 26 packets captured. 4 of them are DNS protocol while the others are TCP/HTTP:
 
 ![](/images/posts/keep-tryin/pic1.png)
@@ -63,5 +63,5 @@ The key I used here was `TryHarder`, which came from the first POST request:
 
 After decrypting, a zip file appeared, I saved it then unzipped, inside there was a file named `secret.txt` which contained the flag.
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{$n3aky_DN$_Tr1ck$}`

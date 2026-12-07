@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file memory dump tên `memory.raw`
 * **Description:** Ta và Miyuki đã thành công làm suy yếu đội quân của Draeger theo mọi cách có thể: chặn kế hoạch tiếp nhiên liệu, bắt giữ nhóm ransomware của chúng, ngăn chặn các chiến dịch phishing quy mô lớn và hiểu sâu chiến thuật cũng như kỹ thuật của chúng. Giờ là lúc tung đòn quyết định. Mọi công tác chuẩn bị cuối cùng đã hoàn tất. Tất cả đều đang ở vị trí chờ tín hiệu. Nhiệm vụ này chỉ có thể thành công nếu giữ được yếu tố bất ngờ, nên tín hiệu phải được giữ bí mật cho tới cuối chiến dịch. Trong vài bước kiểm tra phút chót, ta phát hiện hành vi kỳ lạ trên PC của Miyuki. Chúng ta phải tìm ra liệu có ai đã xâm nhập vào máy của cô ấy trước khi quá muộn hay không. Nếu có, tín hiệu buộc phải thay đổi. Thời gian không còn nhiều và không được phép sai sót.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đề cho một file memory dump, công cụ tối ưu nhất ở đây là Volatility; trong bài này cá nhân mình dùng `Volatility 3`.
 
 Đầu tiên mình chạy `pstree` để xem cây tiến trình và thấy vài thứ khá thú vị:
@@ -112,5 +112,5 @@ Vì `strings` chỉ xác nhận bản dump là một dll và hiện các import 
 
 ![](/images/posts/reflection/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{dlls_c4n_b3_h4rd_t0_f1nd}`

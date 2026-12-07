@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `chase.pcapng`.
 * **Description:** One of our web servers triggered an AV alert, but none of the sysadmins say they were logged onto it. We've taken a network capture before shutting the server down to take a clone of the disk. Can you take a look at the PCAP and see if anything is up?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### CHASING A GHOST
+## 2. Investigation
+### CHASING A GHOST
 So we were given a pcapng file, let's use `Wireshark` to investigate it.
 
 The file is quite small, so a quick glance at the file gives us enough information to investigate the `TCP stream`. In `stream 1`, we see the machine using a **GET** request to download netcat: `nc64.exe`

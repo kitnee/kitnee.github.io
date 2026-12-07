@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a folder contains a memory dump file named `flounder-pc-memdump.elf`, a file named `Resume.eml`, a file name `imageinfo.txt`.
 * **Description:** Suspicious traffic was detected from a recruiter&#039;s virtual PC. A memory dump of the offending VM was captured before it was removed from the network for imaging and analysis. Our recruiter mentioned he received an email from someone regarding their resume. A copy of the email was recovered and is provided for reference. Find and decode the source of the malware to find the flag.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### DON'T BE KIND
+## 2. Investigation
+### DON'T BE KIND
 First, let's run `file *` to see what we got:
 
 ![](/images/posts/reminiscent/2026-03-26_18-12.png)
@@ -64,5 +64,5 @@ Another PowerShell script with flag `-enc`, you need to decode the script one mo
 
 ![](/images/posts/reminiscent/2026-04-03_21-59.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{$_j0G_y0uR_M3m0rY_$}`

@@ -27,7 +27,8 @@ Format flag: MTA60{username_hash SHA256}
 
 Hint: Have you found the list of IOCs yet?
 
-### 2. Investigate `dalerocks.com` domain
+### 2. Investigate
+#### `dalerocks.com`
 
 The starting point is the domain `dalerocks.com`. Searching this domain on the internet reveals the report [Thông tin các mối đe dọa bảo mật tháng 05/2026 của NCS Group](https://ncsgroup.vn/thong-tin-cac-moi-de-doa-bao-mat-thang-05-2026/). The report describes a PlugX distribution campaign targeting Vietnam, using `LNK` and `PowerShell` files and `DLL side-loading` techniques. At the end of the chain, the malware connects to C2 `dalerocks.com`.
 
@@ -47,7 +48,7 @@ This sample can be browsed and installed on [MalwareBazaar](https://bazaar.abuse
 
 ![](/images/posts/mta-2026-hunt/pic2.png)
 
-### 3. Investigate of `Giấy mời.docx.zip`
+#### `Giấy mời.docx.zip`
 
 After downloading the sample, I first checked its hash for intergration:
 
@@ -108,7 +109,7 @@ Hashes of IoCs directly associate with `Giấy mời` are:
 | `CNCLID.dll` | `f93923341c3e4b43015a2a1ca0b21ec115035447f2398eaea1aff1377f6d9d5d` |
 | `Canon.dat` | `1e05e5ec247641bfcfa51ea16d45a5330a8bcd2d4d5c8593be375c3e2acf9b82` |
 
-### 4. Extracting the lure document from `Canon.dat`
+#### `Canon.dat`
 
 Examining `Canon.dat`, I found a magic header of a ZIP file, which is `PK\x03\x04` at offset `276574`. Unlike the PlugX encrypted payload, this data field is a directly readable ZIP file. Furthermore, the content of the zip file displays attributes of a `.docx` file, such as `[Content_Types].xml`, `rels\.rels`, etc. This strongly indicates that a Word document has been attached to `Canon.dat`.
 
@@ -130,7 +131,7 @@ The resulting file is a valid DOCX file, containing all the necessary components
 
 The document contains an invitation from the Institute for Human Resource Training and Development to attend the opening ceremony. The content is practical, suggesting it was collected and reused as bait, which checks out with the information from the scenario.
 
-### 5. Identifying the username
+#### Lure Document
 
 Metadata of this file lies in `docProps/core.xml`. We can read it directly:
 
@@ -149,7 +150,7 @@ Some interesting information:
 
 ![](/images/posts/mta-2026-hunt/pic9.png)
 
-### 6. Flag
+### 3. Flag
 
 I used `lastModifiedBy` value for the answer:
 
@@ -174,7 +175,8 @@ A bank's international payment application was hit by a DDoS attack. The investi
 
 Format: MTA60{sha256(IP)}
 
-### 2. Investigate bank's log
+### 2. Investigate
+#### Bank's Log & DDoS Traffic Patterns
 
 The log file is in JSON format, line by line, and the important fields include:
 
@@ -205,7 +207,7 @@ GET /payment/checkout?data?q=<random>
 GET /payment/checkout?data=<token>
 ```
 
-#### Group 1:
+**Group 1: Malformed-query flood**
 
 The first group has a higher quantity of requests. After the `q` parameter is always a random 12-character string, for example:
 
@@ -225,7 +227,7 @@ After heading home, I used AI to analyze the pattern and found that almost all o
 
 Continuing steering and gathering more insights from AI, I acknowledged that a malformed request can still cause the application checked several backends before throwing an error, results in the increasing processing costs for the bank. This is so called HTTP Layer-7 GET flooding at the checkout endpoint.
 
-#### Group 2:
+**Group 2: Valid-token replay**
 
 The second group is replay of a valid payment token:
 
@@ -248,7 +250,7 @@ Phase 1: malformed-query flood via proxy pool
 Phase 2: valid-token flood via proxy/Tor/VPS pool
 ```
 
-### 3. Workflow of a normal payment session
+#### Normal Payment Session Workflow
 
 Using some time for observing, I realized the flow of a normal payment session:
 
@@ -274,7 +276,7 @@ Typically, normal users only work with one token at a time, which results in the
 
 But that was what the attacker had done in this challenge.
 
-### 4. Operator's traces
+#### Operator's Traces
 
 Examining requests before the attack happened, I saw IP `42.114.215.243` had some suspicious behaviors:
 
@@ -388,7 +390,7 @@ request: GET /payment/checkout?data=eyJpZCI6MTg2MjExMDM3NywiY29udHJvbCI6IjlhMzg1
 
 The request was repeated after two seconds, but there was no payment completion flow. This further reinforces the hypothesis that this IP address is checking the payment endpoint, not executing a normal transaction.
 
-### 5. Cross-referencing with DDoS timestamp
+#### Cross-Referencing with DDoS Timestamp
 
 During the DDoS attack, the token `1862103823`, which `42.114.215.243` had previously opened, reappeared.
 
@@ -421,8 +423,7 @@ The last line is the key: `42.114.215.243` returned to check the old token while
 
 This IP doesn't directly check the DDoS token `1862156129`. Instead, it uses the old token as a URL control to see if the payment gateway is still active. The `500` result followed by a timeout indicates that the attack affected the backend. This behavior is consistent with an attacker testing the effectiveness of their attack.
 
-### 6. Conclusion
-
+### 3. Attack Chain
 The attack chain was:
 
 1. The operator accessed valid checkout links to obtain/verify tokens.
@@ -464,14 +465,14 @@ IPs with a high volume of requests are simply bots/proxies in a DDoS attack. The
 42.114.215.243
 ```
 
-I caculated the SHA-256 của this IP using the exact command:
+I calculated the SHA-256 of this IP using the exact command:
 
 ```bash
 printf '42.114.215.243' | sha256sum
 # Result: 5d8ff637aa91217932331185a75808fdc42762b0dd5173f25db0caca4383c403
 ```
 
-### 7. Flag
+### 4. Flag
 
 ```text
 MTA{5d8ff637aa91217932331185a75808fdc42762b0dd5173f25db0caca4383c403}

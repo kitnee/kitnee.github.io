@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `mbcoin.pcap` và một tài liệu Word `mbcoin.doc`
 * **Description:** Trong hai tháng qua, chúng tôi đã tích cực theo dõi chiến dịch spear-phishing quy mô lớn nhất trong lịch sử gần đây. Chiến dịch này lợi dụng đợt sụp đổ của thị trường crypto để nhắm vào những người sở hữu crypto đang tuyệt vọng. Đội SOC của một công ty đã phát hiện và cung cấp cho chúng tôi một email độc hại cùng một số network traffic được đánh giá là liên quan đến việc người dùng mở tài liệu. Hãy phân tích các file được cung cấp và tìm hiểu chuyện gì đã xảy ra.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đầu tiên, mình phân tích tài liệu bằng `oletools`:
 
 ```bash
@@ -79,7 +79,7 @@ cmd /k cscript.exe C:\ProgramData\pin.vbs
 
 Đến đây mục tiêu tiếp theo là lấy nội dung alt text của `QQ1` và `QQ2`. Vì đây là file `.doc` cũ nên mình không trích trực tiếp shape alternative text ra được, đành chuyển sang phân tích động (dynamic analysis) trong một máy ảo cô lập.
 
-* **Warning:** Không chạy tài liệu này trên máy thật. Kể cả trong VM, nhớ chụp snapshot trước và giữ môi trường hoàn toàn cô lập.
+> **Warning:** Không chạy tài liệu này trên máy thật. Kể cả trong VM, hãy chụp snapshot trước và giữ môi trường hoàn toàn cô lập.
 
 Mình copy tài liệu độc hại vào VM, mở lên, bật macro, rồi kiểm tra đường dẫn thả file và thấy ngay file VBScript:
 
@@ -194,5 +194,5 @@ Tiếp theo mình chạy `strings` xem có lấy được flag trực tiếp kh�
 
 ![](/images/posts/mbcoin/pic7.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{wH4tS_4_sQuirReLw4fFl3?}`

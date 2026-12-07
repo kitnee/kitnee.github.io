@@ -14,15 +14,15 @@ tags:
 cover: "/images/covers/ruse.png"
 ---
 
-### 1. Description
+## 1. Description
 * **Given:** một thư mục tên `ireks-Mac_20250308_160413`
 * **Description:** An organization's macOS system was compromised after an attacker gained initial access through a disguised entity. The intrusion escalated privileges, established persistence, and enabled unauthorized remote access. You have been hired as a forensic analyst to examine the provided artifacts and reconstruct the attacker's actions.
 * **Hints:**
     * Không có hint.
 * **Difficulty:** Hard 
 
-### 2. Investigation
-#### First Analysis
+## 2. Investigation
+### First Analysis
 Trước khi đi sâu vào các forensic artifact, chúng ta cần hiểu bản chất của bằng chứng được cung cấp. Dựa trên quy ước đặt tên thư mục (`<Hostname>_<YYYYMMDD>_<HHMMSS>`) và sự xuất hiện của các log đã xử lý bên cạnh các thư mục raw, artifact này là một **macOS Forensic Triage Collection**.
 
 Bộ dữ liệu này được thu thập từ một host tên **ireks-Mac**, vào ngày **8 tháng 3 năm 2025,** lúc **16:04:13**. Dưới đây là cấu trúc của bằng chứng:
@@ -31,19 +31,21 @@ Bộ dữ liệu này được thu thập từ một host tên **ireks-Mac**, v�
 
 ![](/images/posts/ruse/pic2.png)
 
-> * **Root Directory**:
->   * `ireks-Mac-Triage`: Đây là thư mục chính chứa các macOS forensic artifact đã được thu thập.
->   * `Full_file_listing.txt`: Danh sách toàn bộ file có mặt trên hệ thống mục tiêu.
->   * `ireks-Mac_20250308_160413_File_Hashes.txt`: Các mã hash mật mã của các file được thu thập nhằm xác minh tính toàn vẹn dữ liệu.
->   * `ireks-Mac_20250308_160413_Processing_Details.txt`: Execution log do công cụ triage sinh ra trong quá trình thu thập.
-> * Bên trong **ireks-Mac-Triage**:
->   * `fsevents`: File System Events logs. Theo dõi việc tạo, sửa đổi và xóa file theo thời gian.  
->   * `Library`: Các thiết lập toàn hệ thống và dữ liệu ứng dụng. Là vị trí phổ biến cho malware persistence (ví dụ: LaunchDaemons).
->   * `private`: Chứa các thư mục cốt lõi, bị ẩn của macOS như `/etc` (configs), `/var` (logs), và `/tmp` (temporary files).
->   * `spotlight`: Dữ liệu chỉ mục tìm kiếm Spotlight. Hữu ích để tìm xem user đã tìm kiếm và truy cập những gì.
->   * `System`: Các file và binary cốt lõi của hệ điều hành macOS.
->   * `UnifiedLogs`: Hệ thống Unified Logging hiện đại của macOS. Rất quan trọng để phân tích các sự kiện hệ thống, ứng dụng và bảo mật.
->   * `Users`: Các user profile. Chứa tài liệu cá nhân, lịch sử trình duyệt, file tải xuống, lịch sử terminal và persistence ở cấp user (`~/Library`).
+* Triage Tree:
+```text
+ireks-Mac_20250308_160413/
+|-- Full_file_listing.txt: Danh sách các file có mặt trên hệ thống.
+|-- ireks-Mac_20250308_160413_File_Hashes.txt: Hash của các file.
+|-- ireks-Mac_20250308_160413_Processing_Details.txt: Execution logs.
+|-- ireks-Mac-Triage/ 
+    |-- fsevents: File System Events logs.
+    |-- Library: Thiết lập toàn hệ thống và dữ liệu ứng dụng.
+    |-- private: Các thư mục cốt lõi, bị ẩn của macOS: etc, var, ...
+    |-- spotlight: Dữ liệu chỉ mục tìm kiếm Spotlight.
+    |-- System: Các file và binary cốt lõi của hệ điều hành macOS.
+    |-- UnifiedLogs: Hệ thống macOS Unified Logging hiện đại.
+    |-- Users: Các user profile.
+```
 
 Bên trong thư mục `Users` có `Deleted User` và `irek`, cả hai đều cung cấp thông tin hữu ích cho quá trình điều tra:
 
@@ -53,7 +55,7 @@ Sau vài bước kiểm tra ban đầu, mình mở thư mục được cung cấ
 
 ![](/images/posts/ruse/pic4.png)
 
-#### Task 1:
+#### Task 1
 ```text
 What is the version of the MacOS system?
 ```
@@ -70,6 +72,7 @@ Dựa trên key `ProductVersion` bên trong file, chúng ta có thể xác nhậ
 
 Vậy đáp án là: `13.0`
 
+### Phase 1: Initial Access & Execution
 #### Task 2
 ```text
 What is the name of the malicious entity responsible for the initial access?
@@ -83,8 +86,9 @@ Bên trong `irek/.Trash`, mình tìm thấy vài file tên `Scientific-Calculato
 
 Hơn nữa, trong `irek/Library/Safari`, nơi lưu toàn bộ sự kiện của Safari, mình tìm thấy 2 file: `Downloads.plist` và `History.db`:
 
-> `History.db`: Một SQLite database ghi lại toàn bộ lịch sử duyệt web của user trên Safari.
-> `Downloads.plist`: Một file theo dõi tất cả hoạt động tải file được thực hiện qua Safari.
+> **History.db**: Một SQLite database ghi lại toàn bộ lịch sử duyệt web của user trên Safari.
+
+> **Downloads.plist**: Một file theo dõi tất cả hoạt động tải file được thực hiện qua Safari.
 
 ![](/images/posts/ruse/pic7.png)
 
@@ -121,6 +125,8 @@ When did the user first initiate the download of that malicious entity (UTC)?
 ```
 
 Lệnh `plistutil` cũng cho thấy một key tên `DownloadEntryDateAddedKey` ghi lại thời điểm hệ thống bắt đầu tải một đối tượng, dưới đây là một số key quan trọng khi tải file từ Internet được lưu trong `Downloads.plist`:
+
+> **Downloads.plist key**:
 > * `<key>DownloadEntryPath</key>`: Đường dẫn tuyệt đối nơi mục tải xuống được lưu trên ổ đĩa local
 > * `<key>DownloadEntryDateAddedKey</key>`: Timestamp chính xác khi lượt tải được khởi tạo và thêm vào hàng đợi (UTC)
 > * `<key>DownloadEntryProgressBytesSoFar</key>`: Tổng số byte đã tải thành công trước khi tiến trình hoàn tất hoặc dừng lại
@@ -143,7 +149,7 @@ Mình cũng kiểm tra các artifact như quarantine events và dấu vết các
 
 Sau khi kiểm tra nhiều artifact như Safari history, quarantine events và recent applications, dấu vết đáng tin cậy nhất lại là `launchd` execution log:
 
-> `var/log/com.apple.xpc.launchd/launchd.log`: là file log của `launchd`, trình quản lý tiến trình và hệ thống init của macOS.
+> **var/log/com.apple.xpc.launchd/launchd.log**: là file log của `launchd`, trình quản lý tiến trình và hệ thống init của macOS.
 >  Nó ghi lại nhiều loại sự kiện có giá trị forensic rất cao, chẳng hạn như:
 >  * các process nào được spawn
 >  * các service nào được enable, disable hoặc bootstrap
@@ -193,6 +199,7 @@ Vì máy nạn nhân chạy ở `UTC+2`, timestamp UTC sau khi quy đổi là:
 
 Vậy đáp án là: `2025-03-07 21:14:37`
 
+### Phase 2: Defense Evasion & Privilege Escalation
 #### Task 5
 ```text
 The attacker used a tool to drop files and bypass Gatekeeper. What is the name of the tool used for this technique?
@@ -202,7 +209,7 @@ The attacker used a tool to drop files and bypass Gatekeeper. What is the name o
 
 (*Note: cần kỹ năng OSINT*)
 
-> **Gatekeeper:** Một cơ chế bảo mật tích hợp giúp thực thi application whitelisting và xác minh code-signing. Gatekeeper chặn lần chạy đầu tiên của các binary tải xuống, kiểm tra chữ ký mật mã và trạng thái Apple Notarization của chúng để đảm bảo phần mềm đến từ nhà phát triển đáng tin cậy và chưa bị chỉnh sửa.
+> **Gatekeeper**: Một cơ chế bảo mật tích hợp giúp thực thi application whitelisting và xác minh code-signing. Gatekeeper chặn lần chạy đầu tiên của các binary tải xuống, kiểm tra chữ ký mật mã và trạng thái Apple Notarization của chúng để đảm bảo phần mềm đến từ nhà phát triển đáng tin cậy và chưa bị chỉnh sửa.
 
 Thông thường, Gatekeeper có thể bị bypass bằng lệnh terminal:
 
@@ -308,6 +315,7 @@ Với `permit`, attacker đã chỉ thị hệ thống xác thực thành công 
 
 Vậy đáp án là: `permit`
 
+### Phase 3: Backdoor Account & SSH Access
 #### Task 9 & Task 18
 ```text
 After gaining root privilege, the attacker created a new user, when did he create that user (UTC)?
@@ -331,7 +339,7 @@ Vì vậy lúc này chúng ta cần một artifact mạnh hơn để chứng min
 
 Bên trong chỉ còn lại một artifact duy nhất: `loki.dmg`. Điều này xảy ra vì nạn nhân đã nhận ra máy bị hack và tìm cách xóa user đáng ngờ (trong Task 2 mình đã đề cập đến thông tin này).
 
-> File `.dmg` (Apple Disk Image): một container kỹ thuật số được sử dụng chủ yếu bởi hệ điều hành macOS, có chức năng tương tự như file `.iso` trên Windows.
+> **.dmg(Apple Disk Image)**: một container kỹ thuật số được sử dụng chủ yếu bởi hệ điều hành macOS, có chức năng tương tự như file `.iso` trên Windows.
 > `.dmg` được tạo trong 4 trường hợp: 
 >   1. Clone/Backup một ổ đĩa/thư mục.
 >   2. Lưu trữ thông tin được mã hóa
@@ -408,6 +416,7 @@ Lần đăng nhập đó diễn ra vào lúc `09:54:48` ngày 8 tháng 3 năm 20
 
 Vậy đáp án là: `2025-03-08 07:54:48`
 
+### Phase 4: Persistence
 #### Task 13 & Task 17
 ```text
 The attacker downloaded and dropped a malicious file onto the system to establish persistence. What is the name of this malicious file?
@@ -490,7 +499,7 @@ Vì attacker sử dụng một file `.plist` để payload tự động chạy k
 
 Vậy đáp án là: `T1543.001`
 
-### 3. Questions and Answers
+## 3. Questions and Answers
 <table style="width: 100%; border-collapse: collapse; color: #ffffff; background-color: #1e1e1e; font-family: sans-serif;">
   <thead>
     <tr style="background-color: #333333;">
@@ -593,7 +602,7 @@ Vậy đáp án là: `T1543.001`
   </tbody>
 </table>
 
-### 4. Attack chain
+## 4. Attack chain
 ```mermaid
 flowchart TD
     classDef red fill:#ff7675,stroke:#2d3436,stroke-width:2px,color:#000000,font-weight:bold;
@@ -635,7 +644,7 @@ flowchart TD
     end
 ```
 
-### 5. MITRE ATT&CK Mapping
+## 5. MITRE ATT&CK Mapping
 <table style="width: 100%; border-collapse: collapse; color: #ffffff; background-color: #1e1e1e; font-family: sans-serif;">
   <thead>
     <tr style="background-color: #333333;">

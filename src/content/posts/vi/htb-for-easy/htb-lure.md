@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file doc tên `UrgentPayment`.
 * **Description:** Bộ phận tài chính nhận được một email trông khá quan trọng có đính kèm một file Word. Bạn có thể kiểm tra và xác nhận xem nó có độc hại không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### EZ PZ
+## 2. Investigation
+### EZ PZ
 Đề cho một file `.docm`, dùng `oletools` để phân tích. Đầu tiên mình chạy `oleid` để tìm điểm bất thường trong file này:
 
 ![](/images/posts/lure/2026-03-27_01-41.png)
@@ -46,5 +46,5 @@ Bài này khá dễ, kể cả không hiểu kỹ chuyện gì đang xảy ra b�
 Sau một hồi mình decode ra được payload ẩn: `http://ow.ly/HTB7BBk4REfUl_w1Th_Y0UR_d0CuMeNT5%7D`
 Trong URL encoding, `7B` và `7D` đại diện cho cặp ngoặc `{}`, vậy là ta có flag nằm ngay trong URL sau khi ghép.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Bk4REfUl_w1Th_Y0UR_d0CuMeNT5}`

@@ -14,7 +14,7 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `keystrokes`
 * **Description:** Một khách hàng báo cáo rằng một chiếc PC có thể đã bị nhiễm mã độc vì máy chạy rất chậm. Chúng tôi đã thu thập toàn bộ bằng chứng từ máy trạm khả nghi đó và phát hiện một dấu vết USB traffic bất thường. Bạn có thể xác định dữ liệu bị lộ là gì không?
 * **Observation:**
@@ -23,8 +23,8 @@ cover: "/images/covers/htb.jpg"
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### AMERICAN BEEEEE
+## 2. Investigation
+### AMERICAN BEEEEE
 Đầu tiên, mình mở file pcapng bằng `Wireshark`, xem qua dữ liệu thì thấy giao thức được sử dụng là USB, khớp với mô tả đề bài nên bắt đầu phân tích luôn.
 
 Có hai nguồn chính đến từ `1.16.1` và `1.13.1`. Độ dài frame gửi từ `1.16.1` là `35` trong khi nguồn kia là `33`; sau khi kiểm tra một chút mình biết điều này xảy ra vì dữ liệu được gửi từ 2 thiết bị: chuột và bàn phím (keystroke).

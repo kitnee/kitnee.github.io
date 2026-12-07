@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a file named `hypercraft.eml`
 * **Description:** This email seems to have come from one of our agents, Axel Knight, but Axel has been missing for weeks, and we believe him to be compromised. The email claims to have information that could be vital to our winning this war, but before we use it, we want to make sure it is safe to open. Analyze the given email and see if it's real, or if it's just the Arodorians trying to phish us, and find the flag.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 First, opening the `.eml` file by VSCode I could get the email content, inside it's a base64 encoded attachment:
 
 ![](/images/posts/hypercraft/pic1.png)
@@ -230,5 +230,5 @@ After decoding the XOR byte arrays, the remaining PowerShell logic becomes clear
 
 ![](/images/posts/hypercraft/pic10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{l0ts_of_l4Y3rs_iN_th4t_1}`

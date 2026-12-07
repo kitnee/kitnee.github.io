@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một folder chứa file memory dump tên `flounder-pc-memdump.elf`, một file tên `Resume.eml`, và một file tên `imageinfo.txt`.
 * **Description:** Traffic đáng ngờ được phát hiện từ chiếc PC ảo của một nhân viên tuyển dụng. Một bản memory dump của máy ảo đó đã được chụp lại trước khi ngắt khỏi mạng để điều tra và phân tích. Nhân viên tuyển dụng cho biết anh ấy nhận được một email gửi kèm CV. Bản sao của email đó đã được khôi phục và cung cấp để tham khảo. Hãy tìm và giải mã mã nguồn của malware để lấy flag.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### DON'T BE KIND
+## 2. Investigation
+### DON'T BE KIND
 Đầu tiên, chạy `file *` xem ta có những gì:
 
 ![](/images/posts/reminiscent/2026-03-26_18-12.png)
@@ -64,5 +64,5 @@ Lại là một script PowerShell khác với flag `-enc`, decode thêm một l�
 
 ![](/images/posts/reminiscent/2026-04-03_21-59.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{$_j0G_y0uR_M3m0rY_$}`

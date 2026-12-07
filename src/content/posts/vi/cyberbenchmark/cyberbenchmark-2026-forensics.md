@@ -14,28 +14,37 @@ cover: "/images/covers/cyberbenchmark-2026.jpg"
 
 ## The Gilded Ghost
 
-#### 1. Phân tích
-**Task 1:** What filesystem is used in the USB image?
+### 1. Analysis
+#### Task 1
+```text
+What filesystem is used in the USB image?
+```
 
 - Đề bài cung cấp 1 file tên `usb.img`, sử dụng lệnh `file` để kiểm tra, ta biết đây là một `DOS/MBR boot sector` có phân vùng bắt đầu tại sector `2048`. Vì vậy ta có thể sử dụng `fsstat` để kiểm tra kỹ hơn:
 
 ![](/images/posts/the-gilded-ghost/2026-05-15_21-06.png)
 
-> *DOS/MBR boot sector:* là sector đầu tiên của một thiết bị lưu trữ dùng kiểu phân vùng MBR. Nó chứa boot code và bảng phân vùng, trong đó mỗi entry mô tả thông tin như loại phân vùng, vị trí bắt đầu và kích thước của phân vùng.
+> **DOS/MBR boot sector**: là sector đầu tiên của một thiết bị lưu trữ dùng kiểu phân vùng MBR. Nó chứa boot code và bảng phân vùng, trong đó mỗi entry mô tả thông tin như loại phân vùng, vị trí bắt đầu và kích thước của phân vùng.
 
-> *FAT32:* là một filesystem thuộc họ FAT do Microsoft phát triển, dùng bảng File Allocation Table 32-bit để quản lý cluster và lưu trữ file. Nó thường xuất hiện trên USB, thẻ nhớ và thiết bị lưu trữ rời vì tương thích rộng với nhiều hệ điều hành.
+> **FAT32**: là một filesystem thuộc họ FAT do Microsoft phát triển, dùng bảng File Allocation Table 32-bit để quản lý cluster và lưu trữ file. Nó thường xuất hiện trên USB, thẻ nhớ và thiết bị lưu trữ rời vì tương thích rộng với nhiều hệ điều hành.
 
 Vậy đáp án là: `FAT32`
 
 
-**Task 2:** What is the partition start offset (in sectors) for the filesystem?
+#### Task 2
+```text
+What is the partition start offset (in sectors) for the filesystem?
+```
 
 - Ở câu trên chúng ta đã tìm được đáp án.
 
 Vậy đáp án là: `2048`
 
 
-**Task 3:** What file explains how to use the payload?
+#### Task 3
+```text
+What file explains how to use the payload?
+```
 
 - Mở file `.img` này bằng `FTK Imager` để kiểm tra nội dung của nó:
 
@@ -62,16 +71,19 @@ bash /tmp/stage.sh
 
 ![](/images/posts/the-gilded-ghost/2026-05-15_21-06_2.png)
 
-> *openssl:* là một bộ công cụ mã nguồn mở dùng cho các tác vụ mật mã như mã hóa/giải mã dữ liệu, tạo và quản lý certificate, khóa, hash, chữ ký số, cũng như hỗ trợ các giao thức SSL/TLS. Trong lệnh trên, `enc` là chức năng mã hóa/giải mã file của OpenSSL.
+> **openssl**: là một bộ công cụ mã nguồn mở dùng cho các tác vụ mật mã như mã hóa/giải mã dữ liệu, tạo và quản lý certificate, khóa, hash, chữ ký số, cũng như hỗ trợ các giao thức SSL/TLS. Trong lệnh trên, `enc` là chức năng mã hóa/giải mã file của OpenSSL.
 
 - Vậy từ những bước trên ta có thể khôi phục được file `stage.sh` từ nội dung hướng dẫn của `README.txt`.
 
 Vậy đáp án là: `README.txt`
 
 
-**Task 4:** What is the Sleuth Kit metadata address (inode number shown by fls) for the deleted setup.sh file?
+#### Task 4
+```text
+What is the Sleuth Kit metadata address (inode number shown by fls) for the deleted setup.sh file?
+```
 
-> *Sleuth Kit:* là bộ công cụ forensic dùng để phân tích filesystem image. Trong đó `fls` có thể liệt kê file và metadata address/inode của từng entry, kể cả file đã bị xóa.
+> **Sleuth Kit**: là bộ công cụ forensic dùng để phân tích filesystem image. Trong đó `fls` có thể liệt kê file và metadata address/inode của từng entry, kể cả file đã bị xóa.
 
 - Do đó ta có thể sử dụng lệnh `fls` để kiểm tra metadata của `setup.sh`:
 
@@ -85,7 +97,10 @@ Vậy đáp án là: `13`
 
 
 
-**Task 5:** What encryption algorithm is used to protect the payload? (format: ***-***-***)
+#### Task 5
+```text
+What encryption algorithm is used to protect the payload? (format: ***-***-***)
+```
 
 - Chúng ta đã phân tích nội dung của file `setup.sh` ở trên.
 
@@ -93,14 +108,20 @@ Vậy đáp án là: `aes-256-cbc`
 
 
 
-**Task 6:** What key/passphrase is used to decrypt the encrypted payload?
+#### Task 6
+```text
+What key/passphrase is used to decrypt the encrypted payload?
+```
 
 - Chúng ta đã phân tích nội dung của file `setup.sh` ở trên.
 
 Vậy đáp án là: `AllH4!lVANE!!!`
 
 
-**Task 7:** What is the attacker's SSH public key comment/identity string?
+#### Task 7
+```text
+What is the attacker's SSH public key comment/identity string?
+```
 
 - Chúng ta tiến hành decode `payload.enc` để thu thập lại `stage.sh`:
 
@@ -180,20 +201,26 @@ Vậy đáp án là: `D9:GildedWeaver:Ghost`
 
 
 
-**Task 8:** What is the full path of the file that was exfiltrated?
+#### Task 8
+```text
+What is the full path of the file that was exfiltrated?
+```
 
 - Ta thấy biến `OUTDIR` được gán bằng path `"/tmp/gw"`, sau đó nội dung đã bị đánh cắp được nén vào đường dẫn `"${OUTDIR}/loot.tar.gz"`.
 
 Vậy đáp án là: `/tmp/gw/loot.tar.gz`
 
 
-**Task 9:** What is the exfiltration destination (full URL path)?
+#### Task 9
+```text
+What is the exfiltration destination (full URL path)?
+```
 
 - Chúng ta có thể tìm được URL này ở đầu của file `stage.sh`
 
 Vậy đáp án là: `http://uplink.korvia.gov:8080/api/v1/ingest`
 
-#### 2. Tổng hợp Câu hỏi và Trả lời
+### 2. Questions and Answers
 <table style="width: 100%; border-collapse: collapse; color: #ffffff; background-color: #1e1e1e; font-family: sans-serif;">
   <thead>
     <tr style="background-color: #333333;">
@@ -255,8 +282,8 @@ Vậy đáp án là: `http://uplink.korvia.gov:8080/api/v1/ingest`
 
 ## Stay Hydrated
 
-#### 1. Phân tích bằng chứng
-##### Phân tích ban đầu
+### 1. Evidence Analysis
+#### Initial Analysis
 Giải nén file zip đề bài cho, ta có 1 ổ đĩa `.vhdx` và 1 ảnh EWF của ổ dữ liệu `.E01`.
 
 ![](/images/posts/stay-hydrated/pic1.png)
@@ -292,7 +319,7 @@ Quan sát nhanh cho thấy bản `.enc` thường lớn hơn file gốc 256 byte
 
 ![](/images/posts/stay-hydrated/pic5.png)
 
-##### Wiper's Logic
+#### Wiper's Logic
 Trích xuất file `main.exe`, bằng [VirusTotal](www.virustotal.com) và `Detect it Easy`, mình phát hiện đây chính là file thực thi đã xóa dữ liệu (wiper) mà đề bài đề cập.
 
 ![](/images/posts/stay-hydrated/pic6.png)
@@ -468,7 +495,7 @@ Logic của mã độc này như sau:
 
 Tuy nhiên, do chúng ta không có khóa bí mật RSA, nên hướng giải mã các file bị mã hóa là không khả thi.
 
-##### NTFS Data Deduplication
+#### NTFS Data Deduplication
 Khi tiếp tục rà soát cây thư mục của `D.E01`, có một nhóm file rất khác thường dưới:
 
 ```text
@@ -572,7 +599,7 @@ Hệ quả là:
 
 ![](/images/posts/stay-hydrated/pic10.jpeg)
 
-##### Rehydrate + Mục tiêu cuối cùng
+#### Rehydrate + Final Goal
 Vậy mục tiêu tiếp theo của chúng ta bây giờ là tìm cách khôi phục các file bị xóa này. Bước khôi phục lại này gọi là rehydrate, để dễ theo dõi mình chia ra làm các bước như sau:
 
 **Bước 1: Tìm file nào là Dedup reparse point**
@@ -656,7 +683,7 @@ Từ đây mình chuyển sang hướng cố gắng khôi phục 2 file nén nà
 
 Sau khi biết bản ghi cần khôi phục, mình lấy logical size của 2 files đó, size tương ứng là `240726` và `243588` bytes. Size này giúp chúng ta tìm đúng `Stream map` trong `Stream\*.ccc`:
 
-> `Stream map`: là cấu trúc metadata trong `Stream` dùng để map một file logic sang danh sách chunk trong ChunkStore. Với một file dedup, Windows dựa vào stream map để biết file gồm những chunk nào, thứ tự ghép ra sao, mỗi chunk có kích thước bao nhiêu và hash nào để xác thực chunk trong `Data`.
+> **Stream map**: là cấu trúc metadata trong `Stream` dùng để map một file logic sang danh sách chunk trong ChunkStore. Với một file dedup, Windows dựa vào stream map để biết file gồm những chunk nào, thứ tự ghép ra sao, mỗi chunk có kích thước bao nhiêu và hash nào để xác thực chunk trong `Data`.
 
 Do không có nhiều nguồn tài liệu sẵn có trên Internet, nhờ sự trợ giúp của AI, mình tìm hiểu được cấu trúc của 1 `Stream map` đầy đủ, hợp lệ cho 1 file như sau:
 
@@ -945,7 +972,7 @@ Sau khi có `StarlineTicketing_Release_1.0.0.7z`, mình nhận thấy nội dung
 
 Đến đây, mình chuyển sang hướng tìm password để mở thử file `.7z` này.
 
-##### Process Lasso giả dạng
+#### Masqueraded Process Lasso
 Trong cây thư mục mình ở ổ đĩa ban đầu, ở:
 
 ```text
@@ -1035,7 +1062,7 @@ Lần này kết quả có vẻ thú vị hơn:
 
 ![](/images/posts/stay-hydrated/pic20.png)
 
-##### Keepass
+#### Keepass
 Ngữ cảnh `keepass` cho thấy `ED6zY3HDy1CLR` không phải mật khẩu của archive, mà là master password cho KeePass.
 
 Mình đối chiếu lại với cây thư mục của `D.E01`, trong thư mục `Password Mangager` có rất nhiều file `.kdbx`, sau khi thử qua các file, đây là mật khẩu của `Dev.kdbx`:
@@ -1065,7 +1092,7 @@ Trong khi đó, nếu làm lại với bản ghi `StarlineTicketing_Release_1.0.
 
 ![](/images/posts/stay-hydrated/pic24.png)
 
-#### 2. Flag
+### 2. Flag
 * Flag của thử thách là: `HTB{d4t@_d3dupl1c4t10n_1s_sup3r_und3rRat3d}`.
 
 ![](/images/posts/stay-hydrated/solve.png)

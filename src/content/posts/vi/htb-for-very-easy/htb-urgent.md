@@ -1,6 +1,6 @@
 ---
 title: "Urgent"
-description: "In the midst of Cybercity's \"Fray,\" a phishing attack targets its factions, sparking chaos. As they decode the email, cyber sleuths race to trace its source, under a tight deadline. Their mission: unmask the attacker and restore order to the city. In the neon-lit streets, the battle for cyber justice unfolds, determining the factions' destiny."
+description: "In the midst of Cybercity's \"Fray,\" a phishing attack targets its factions, sparking chaos. As they decode the email, cyber sleuths race to trace its source, under a tight deadline. Their mission: unmask the attacker and restore order to the city..."
 pubDate: 2026-03-23
 lang: vi
 category: writeup
@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `Urgent Faction Recruitment Opportunity - Join Forces Against KORP™ Tyranny.eml`
-* **Description:**
+* **Description:** Giữa lòng "Fray" của Cybercity, một chiến dịch phishing nhắm vào các phe phái đã gây ra sự hỗn loạn. Khi giải mã bức email, các thám tử mạng phải chạy đua với thời gian để truy vết nguồn gốc của nó. Nhiệm vụ của họ: vạch trần attacker và khôi phục trật tự cho thành phố. Trên những con phố rực ánh đèn neon, cuộc chiến vì công lý mạng bắt đầu, quyết định vận mệnh của các phe phái.
 * **Hints:**   
     * Không có gợi ý
 

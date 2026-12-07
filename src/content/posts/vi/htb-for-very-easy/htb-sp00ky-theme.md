@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** một thư mục tên `plasma`, bên trong chứa thêm 3 thư mục: `desktoptheme`, `look-and-feel`, `plasmoids`
-* **Description:**
+* **Description:** Tôi đã tải một bộ global theme Halloween rất đẹp cho bản cài đặt Plasma của mình cùng vài widget đi kèm! Đáng lẽ nó phải giúp xua đuổi tà ma trong lúc tôi luyện kỹ năng ricing... Tuy nhiên, giờ đang có rất nhiều thứ kỳ lạ xảy ra mà tôi không hiểu tại sao...
 * **Hints:**   
     * Không có gợi ý
 

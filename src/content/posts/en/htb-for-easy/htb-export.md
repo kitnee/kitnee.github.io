@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a memory dump file `dump.raw`.
 * **Description:** We spotted a suspicious connection to one of our servers, and immediately took a memory dump. Can you figure out what the attackers were up to?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### VOL 3 SUCKS
+## 2. Investigation
+### VOL 3 SUCKS
 Given a memory dump, the best tool we can use here is: `Volatility`.
 * **Note:** I used `Volatility 3`, however in this challenge, I personally recommend you to use `Volatility 2`  
 

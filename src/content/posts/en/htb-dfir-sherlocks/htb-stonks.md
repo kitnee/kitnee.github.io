@@ -33,7 +33,7 @@ The image revealed two NTFS partitions:
 
 I initially analyzed Partition 3. Inside almost every directory, most entries — except for $I30 — appeared in pairs: the original file and a corresponding `.FileSlack` entry:
 
-> **File Slack:** The unused bytes between the logical EOF and the end of its last allocated cluster. These bytes are not part of the file's logical content, but may still contain residual data from previous filesystem activity. Read more about it here [File Slack](https://www.networkintelligence.ai/blogs/file-slack-vs-ram-slack-vs-drive-slack/).
+> **File Slack**: The unused bytes between the logical EOF and the end of its last allocated cluster. These bytes are not part of the file's logical content, but may still contain residual data from previous filesystem activity. Read more about it here [File Slack](https://www.networkintelligence.ai/blogs/file-slack-vs-ram-slack-vs-drive-slack/).
 
 But that's not the point. The interesting thing is that, for all of the normal files, the `File Type` column is `Reparse Point`, and the file content is no longer stored in the original file streams:
 
@@ -80,7 +80,7 @@ There are several ways to install this feature: through `PowerShell` or the `Ser
 
 At first, I checked `Windows PowerShell.evtx` and `Microsoft-Windows-PowerShell/Operational.evtx`, but neither of them had the required information. So the next log I used was `System.evtx`:
 
-> **System:** The `System.evtx` log records operating system and service-related activity. Event `7045` from `Service Control Manager` contains information about the installation of new services on the system.
+> **System**: The `System.evtx` log records operating system and service-related activity. Event `7045` from `Service Control Manager` contains information about the installation of new services on the system.
 
 By filtering for event `7045` or searching for `Data Deduplication`, we can identify the timestamp of the first event recorded when this feature was installed on the server:
 
@@ -162,7 +162,7 @@ So the answer is: `avi, bak, edb, iso, jrs, mp4, tif`.
 When is the next Throughput Optimisation job scheduled to run?
 ```
 
-> **Scheduled Tasks:** Task definitions are stored as XML files under `C:\Windows\System32\Tasks`. Their trigger, schedule, command, and enabled state can be examined directly from these files.
+> **Scheduled Tasks**: Task definitions are stored as XML files under `C:\Windows\System32\Tasks`. Their trigger, schedule, command, and enabled state can be examined directly from these files.
 
 Data deduplication jobs are implemented through scheduled tasks under `Windows\System32\Tasks\Microsoft\Windows\Deduplication`. According to [this article](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831434%28v%3Dws.11%29) from Microsoft, three schedules are configured by default: `Background Optimization`, `Weekly Garbage Collection`, and `Weekly Scrubbing`, while up to 2 additional `Throughput Optimization` schedules can also be configured:
 
@@ -184,7 +184,7 @@ What is the name of the financial report that was recently deleted in an attempt
 
 I solved the following three tasks using only the `$MFT` file.
 
->  **Master File Table (MFT):** The `$MFT` is the core metadata file of an NTFS volume. Each file and directory is represented by an MFT record containing attributes such as filenames, timestamps, data information, and allocation status. Even after a file is deleted, its MFT record may remain until it is reused, which allows tools to recover information about the deleted file.
+> **Master File Table (MFT)**: The `$MFT` is the core metadata file of an NTFS volume. Each file and directory is represented by an MFT record containing attributes such as filenames, timestamps, data information, and allocation status. Even after a file is deleted, its MFT record may remain until it is reused, which allows tools to recover information about the deleted file.
 
 Since the Task 7 description mentions a financial report, obviously I checked the `Finance` directory. Inside, there's a folder named `Reports` that contains all documents from `Q1`, `Q2`, `Q3`, `Q4`, and `Annual`, but only one deleted file: `Finance\Reports\Annual\Internal Consolidated Financial Statements 2024.docx`:
 
@@ -212,9 +212,9 @@ So the answer is: `46`.
 List all the FILE_ATTRIBUTE flags that are set on the report file. Submit answer in ascending order based on the hex value of each flag.
 ```
 
-> **NTFS Attributes:** An MFT record has many NTFS attributes, each identified by its own type code. For example, `$STANDARD_INFORMATION` is `0x10`, `$FILE_NAME` is `0x30`, `$DATA` is `0x80`. These attributes describe different parts of a file's metadata and content. You can check more constants here [NTFS Attributes](https://learn.microsoft.com/en-us/windows/win32/devnotes/attribute-record-header)
+> **NTFS Attributes**: An MFT record has many NTFS attributes, each identified by its own type code. For example, `$STANDARD_INFORMATION` is `0x10`, `$FILE_NAME` is `0x30`, `$DATA` is `0x80`. These attributes describe different parts of a file's metadata and content. You can check more constants here [NTFS Attributes](https://learn.microsoft.com/en-us/windows/win32/devnotes/attribute-record-header)
 
-> **FILE_ATTRIBUTE:** The `FILE_ATTRIBUTE_*` flags are stored inside the `$STANDARD_INFORMATION` attribute of an MFT record. These flags describe file characteristics, and multiple flags can be set at the same time. Each flag has a predefined hexadecimal value, such as `FILE_ATTRIBUTE_READONLY (0x1)`, `FILE_ATTRIBUTE_NORMAL (0x80)`, etc. You can check more constants here: [Microsoft - File Attribute Constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants).
+> **FILE_ATTRIBUTE**: The `FILE_ATTRIBUTE_*` flags are stored inside the `$STANDARD_INFORMATION` attribute of an MFT record. These flags describe file characteristics, and multiple flags can be set at the same time. Each flag has a predefined hexadecimal value, such as `FILE_ATTRIBUTE_READONLY (0x1)`, `FILE_ATTRIBUTE_NORMAL (0x80)`, etc. You can check more constants here: [Microsoft - File Attribute Constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants).
 
 In the `$STANDARD_INFORMATION` attribute, we can see 3 file attributes listed for this file: `Archive|SparseFile|ReparsePoint`:
 

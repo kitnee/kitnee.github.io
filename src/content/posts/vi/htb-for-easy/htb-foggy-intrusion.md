@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`
 * **Description:** Vào một đêm Halloween bị bao phủ bởi sương mù, một trang web bảo mật đã bị truy cập trái phép trong màn đêm. Khi thế giới chìm trong im lặng, một kẻ xâm nhập đã vượt qua các lớp bảo mật và kiểm soát các phần nhạy cảm, để lại những manh mối tuy có thể lần theo nhưng cũng đầy rối rắm trong log.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### FOGGY FOR THE BLINDFODED
+## 2. Investigation
+### FOGGY FOR THE BLINDFODED
 Đề cho ta một file pcap, mở bằng `Wireshark` để phân tích.
 
 Mở file pcap lên, đầu tiên mình xem `Protocol Hierarchy` để tìm giao thức đáng ngờ, như bạn thấy tỷ lệ gói tin `HTTP` khá cao:

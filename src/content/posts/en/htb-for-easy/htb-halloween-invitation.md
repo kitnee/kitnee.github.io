@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a docm file named `invitation`.
 * **Description:** An email notification pops up. It's from your theater group. Someone decided to throw a party. The invitation looks awesome, but there is something suspicious about this document. Maybe you should take a look before you rent your banana costume.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### HALLOWEEN PARTY WENT WRONG
+## 2. Investigation
+### HALLOWEEN PARTY WENT WRONG
 Given a `.docm` file, let's use `oletools` to analyze it. First I ran `oleid` to determine the uncommon
 
 ![](/images/posts/halloween-invitation/2026-03-27_01-26.png)
@@ -143,5 +143,5 @@ Using `CyberChef` to decode the base64 string, we will get the flag:
 
 ![](/images/posts/halloween-invitation/2026-03-27_01-25.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{5up3r_345y_m4cr05}`

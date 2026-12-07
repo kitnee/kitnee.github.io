@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `capture.pcapng`
 * **Description:** SecCorp liên hệ với chúng tôi về một sự cố an ninh mạng gần đây. Họ chắc chắn một đối tượng độc hại đã truy cập được vào một thư mục dùng chung lưu trữ các file mật. Threat intel của chúng tôi phát hiện một diễn đàn dark web nơi các nhân viên bất mãn rao bán quyền truy cập vào mạng nội bộ công ty để lấy tiền thưởng. Trên diễn đàn này, một nhân viên của SecCorp rao bán quyền truy cập của một user domain quyền thấp với giá 10K bằng tiền mã hóa. Nhiệm vụ của chúng ta là tìm ra cách chúng có được quyền truy cập vào thư mục đó và những bí mật công ty nào đã bị đánh cắp.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Với file pcapng được cho, kiểm tra `Protocol Hierarchy` mình thấy phần lớn gói tin truyền qua TCP, nên mình tập trung hoàn toàn vào giao thức này.
 
 Ở TCP stream 0, mình thấy lịch sử PowerShell của máy:
@@ -210,5 +210,5 @@ Mở file PDF ra thấy flag nằm ở trang 3:
 
 ![](/images/posts/rogue/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{n0th1ng_c4n_st4y_un3ncrypt3d_f0r3v3r}`

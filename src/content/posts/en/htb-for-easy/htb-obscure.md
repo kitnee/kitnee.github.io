@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcap file named `19-05-21_22532255.pcap`, a php script `support.php`, a text document `to-do.txt`.
 * **Description:** An attacker has found a vulnerability in our web server that allows arbitrary PHP file upload in our Apache server. Suchlike, the hacker has uploaded a what seems to be like an obfuscated shell (support.php). We monitor our network 24/7 and generate logs from tcpdump (we provided the log file for the period of two minutes before we terminated the HTTP service for investigation), however, we need your help in analyzing and identifying commands the attacker wrote to understand what was compromised.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### PASS ME THE KIIII
+## 2. Investigation
+### PASS ME THE KIIII
 The `to-do.txt` does nothing but repeats the challenge description for us, so let's warm up with an obfuscated php script:
 
 ```php
@@ -149,5 +149,5 @@ The password is `chainsaw`. Open the KeePass app again, fill out our password, t
 
 We will find something named `Flag` from username `artikrh` with the password value hidden. Copy the password then you should easily find the flag.
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{pr0tect_y0_shellZ}`

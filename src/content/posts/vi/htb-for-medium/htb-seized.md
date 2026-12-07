@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một thư mục `AppData`
 * **Description:** Miyuki hiện đang truy vết một nhánh ransomware mới thành lập làm việc cho Longhir. Mục tiêu của nhánh này là nhắm vào bất kỳ hạ tầng trọng yếu nào để gây thiệt hại tài chính cho đối thủ. Chúng không bao giờ khôi phục file đã mã hóa ngay cả khi nạn nhân trả tiền chuộc. Vụ án này hiện là ưu tiên số một của cả đội. Miyuki đã thu giữ ổ cứng của một thành viên trong nhóm và tin rằng bên trong có chứa thông tin đăng nhập vào Ransomware Dashboard. Với thư mục AppData được cung cấp, ta có thể lấy được các credential cần tìm không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Mô tả có nhắc đến `retrieve the wanted credentials`; mở thư mục trong FTK Imager, mình thấy một folder tên `Google` trong `Local`:
 
 ![](/images/posts/seized/pic1.png)
@@ -38,7 +38,7 @@ Tìm hiểu qua thì mình có các thông tin sau về phiên bản Chrome này
 * Các mật khẩu này được mã hóa theo chuẩn AES.
 * Bản thân AES Master Key lại được bảo vệ bởi cơ chế DPAPI (Data Protection API) của Windows.
 
-> Tuy nhiên nói cụ thể hơn, Chrome đã thay đổi cách mã hóa mật khẩu và credential nhiều lần qua các phiên bản, nên ta cần cẩn thận khi decrypt dữ liệu ẩn.
+> **How Chrome Stores Password**: Tuy nhiên nói cụ thể hơn, Chrome đã thay đổi cách mã hóa mật khẩu và credential nhiều lần qua các phiên bản, nên ta cần cẩn thận khi decrypt dữ liệu ẩn.
 >
 > Dưới đây là một vài so sánh:
 > 
@@ -187,5 +187,5 @@ conn.close()
 
 ![](/images/posts/seized/pic10.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{Br0ws3rs_C4nt_s4v3_y0u_n0w}`

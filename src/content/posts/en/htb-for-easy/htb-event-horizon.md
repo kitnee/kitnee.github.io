@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** `Logs` and `TraceFormat` folder
 * **Description:** Our CEO's computer was compromised in a phishing attack. The attackers took care to clear the PowerShell logs, so we don't know what they executed. Can you help us?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### EVENT HORIZON
+## 2. Investigation
+### EVENT HORIZON
 Since we are given the `Logs` folder, we can use `chainsaw` - a powerful tool to detect suspicious event in the machine. Because the description mentioned `Powershell`, we only hunt threats from the powershell log:
 
 ```bash

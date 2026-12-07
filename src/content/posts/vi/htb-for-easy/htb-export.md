@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file memory dump `dump.raw`.
 * **Description:** Chúng tôi phát hiện một kết nối đáng ngờ tới một trong các server và lập tức dump memory. Bạn có thể tìm ra attacker đang định làm gì không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### VOL 3 SUCKS
+## 2. Investigation
+### VOL 3 SUCKS
 Khi được cho một file memory dump, công cụ tốt nhất ta có thể dùng là `Volatility`.
 * **Lưu ý:** Mình dùng `Volatility 3`, tuy nhiên với bài này cá nhân mình khuyên nên dùng `Volatility 2`.
 

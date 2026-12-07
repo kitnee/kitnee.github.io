@@ -1,6 +1,6 @@
 ---
 title: "Wrong Spooky Season"
-description: "\"I told them it was too soon and in the wrong season to deploy such a website, but they assured me that theming it properly would be enough to stop the ghosts from haunting us. I was wrong.\" Now there is an internal breach in the `Spooky Network` and you need to find out what happened. Analyze the the network traffic and find how the scary ghosts got in and what they did."
+description: "\"I told them it was too soon and in the wrong season to deploy such a website, but they assured me that theming it properly would be enough to stop the ghosts from haunting us. I was wrong.\" Now there is an internal breach..."
 pubDate: 2026-03-23
 lang: vi
 category: writeup
@@ -14,10 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`
-* **Description:**
-
+* **Description:** Tôi đã bảo họ rằng vẫn còn quá sớm và đang trái mùa để triển khai một trang web như vậy, nhưng họ cứ khăng khăng rằng chỉ cần làm theme cho tử tế là đủ để ngăn đám ma ám chúng tôi. Tôi đã nhầm. Giờ đã có một vụ xâm nhập nội bộ đã xảy ra trong `Spooky Network` và ta cần tìm ra chuyện gì đã diễn ra. Hãy phân tích network traffic để tìm xem những bóng ma đáng sợ đó đã xâm nhập bằng cách nào và chúng đã làm gì.
 * **Hints:**   
     * Không có gợi ý
 

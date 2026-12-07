@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcapng tên `capture.pcapng`
 * **Description:** Chúng tôi phát hiện một số traffic thú vị đến từ ngoài không gian. Một nhóm không rõ danh tính đang sử dụng một Command and Control server. Sau quá trình điều tra kỹ lưỡng, chúng tôi phát hiện chúng đã lây nhiễm nhiều nhà khoa học tại phòng nghiên cứu riêng của Pandora. Các nghiên cứu quý giá đang gặp nguy hiểm. Bạn có thể tìm ra cách server hoạt động và lấy lại những gì đã bị đánh cắp không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Một bài C2 đi kèm file pcapng, chuẩn combo r, phân tích thôi.
 
 Kiểm tra file qua `Protocol Hierarchy`, mình thấy gần như toàn bộ payload được truyền qua TCP nên chọn follow TCP stream.
@@ -133,5 +133,5 @@ Mở ảnh ra là lấy được flag:
 
 ![](/images/posts/interstellar-c2/pic17.png)
     
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{hOw_c4N_y0U_s3e_pOSH_cOmM4nd?}`

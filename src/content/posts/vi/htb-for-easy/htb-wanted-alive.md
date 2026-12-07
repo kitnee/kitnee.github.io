@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một script HTML Application tên `wanted`.
 * **Description:** From Spreadsheet
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Đề cho một file `HTML Application - HTA`, mình chạy `strings` để xem có gì thú vị không:
 
 ![](/images/posts/wanted-alive/2026-03-27_22-12.png)
@@ -181,5 +181,5 @@ Script này tải một chuỗi từ một server khác tại `http://wanted.ali
 
 Voilà.
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{c4tch3d_th3_m4lw4r3_w1th_th3_l4ss0_l1k3_1t_w4s_n0th1ng}`

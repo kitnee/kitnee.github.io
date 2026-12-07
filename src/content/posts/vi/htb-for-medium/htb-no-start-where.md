@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`
 * **Description:** Khi dư âm của cuộc Chiến tranh Bóng tối vẫn còn vương lại tại trụ sở tác chiến mạng của UNZ, một tín hiệu cảnh báo đã nhấp nháy. Một chuyên viên phân tích cảnh giác nhìn vào màn hình. Tín hiệu báo động phát ra từ hệ thống chính điều khiển máy móc khai thác mỏ! Đó là một cuộc tấn công từ Board of Arodor nhằm làm tê liệt hạ tầng khai thác. Điều tra ban đầu về network traffic cho thấy hệ thống đã bị xâm nhập! Nhiệm vụ của bạn là làm sạch hệ thống bằng cách tìm ra phương thức xâm nhập và các bước post-exploitation tiềm ẩn!
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
+## 2. Investigation
 Mở file pcap bằng `Wireshark`, kiểm tra `Protocol Hierarchy` thì thấy phần lớn gói tin được gửi qua `HTTP`, nên ta lần theo dấu vết này:
 
 ![](/images/posts/no-start-where/pic1.png)
@@ -69,8 +69,8 @@ Malware tạo thư mục mới `CB56.tmp` trong `%TEMP%` của máy ảo, sau đ
 
 Như bạn thấy, file `CB58.bat` bị obfuscate rất nặng; mình có thể deobfuscate bằng tay nhưng sẽ tốn rất nhiều thời gian, nên mình dùng [công cụ này](https://github.com/dissectmalware/batch_deobfuscator) cho tiết kiệm thời gian:
 
-> Nếu muốn làm bằng tay thì logic deobfuscate là: với mỗi chuỗi dạng `%x:~a,b%`, ta lấy `b` ký tự bắt đầu từ vị trí index `a` của biến `x`.
-> Ví dụ biến môi trường `%Public%` trỏ tới `C:\Users\Public`, thì `%pUBLIc:~13,1%` lấy 1 ký tự từ index 13 của `C:\Users\Public`, chính là chữ `i`.
+> *Nếu muốn làm bằng tay thì logic deobfuscate là: với mỗi chuỗi dạng `%x:~a,b%`, ta lấy `b` ký tự bắt đầu từ vị trí index `a` của biến `x`.*
+> *Ví dụ biến môi trường `%Public%` trỏ tới `C:\Users\Public`, thì `%pUBLIc:~13,1%` lấy 1 ký tự từ index 13 của `C:\Users\Public`, chính là chữ `i`.*
 
 ```bash
 python3 batch_deobfuscator/batch_deobfuscator/batch_interpreter.py -f CB56.tmp/CB57.tmp/CB58.bat
@@ -90,15 +90,15 @@ Vậy là giờ ta đã có mật khẩu để giải nén `WINWORD.EXE` lúc đ
 
 Upload file này lên [VirusTotal](https://www.virustotal.com/) một lần nữa, hóa ra nó là [Havoc C2 framework](https://github.com/havocframework/havoc):
 
-> *Về Havoc: Havoc là một framework post-exploitation Command and Control (C2) hiện đại và linh hoạt do **@C5pider** tạo ra. Là công cụ mã nguồn mở, nó rất được ưa chuộng bởi cả Red Team lẫn các nhóm tấn công thực tế. Payload chính của nó là implant `Demon`, có nhiều kỹ thuật né EDR nâng cao như sleep obfuscation, indirect syscalls và return address spoofing.*
+> **Havoc**: Havoc là một framework post-exploitation Command and Control (C2) hiện đại và linh hoạt do **@C5pider** tạo ra. Là công cụ mã nguồn mở, nó rất được ưa chuộng bởi cả Red Team lẫn các nhóm tấn công thực tế. Payload chính của nó là implant `Demon`, có nhiều kỹ thuật né EDR nâng cao như sleep obfuscation, indirect syscalls và return address spoofing.
 >
-> *Havoc cũng hỗ trợ malleable C2 profile để ngụy trang vào traffic mạng hợp pháp, và người dùng có thể tùy biến cấu hình payload theo ý muốn.*
+> Havoc cũng hỗ trợ malleable C2 profile để ngụy trang vào traffic mạng hợp pháp, và người dùng có thể tùy biến cấu hình payload theo ý muốn.
  
 ![](/images/posts/no-start-where/pic15.png)
 
 Giờ ta đã biết payload bị mã hóa là sản phẩm của Havoc. Tiếp theo ta đọc qua source code của Havoc để xem nó mã hóa dữ liệu và cấu trúc payload như thế nào:
 
-> Kinh nghiệm của mình là nếu đọc kỹ source code, ta có thể tiết kiệm được rất nhiều thời gian debug mấy tool trên mạng nếu nó không chạy đúng với case của mình.
+> *Kinh nghiệm của mình là nếu đọc kỹ source code, ta có thể tiết kiệm được rất nhiều thời gian debug mấy tool trên mạng nếu nó không chạy đúng với case của mình.*
 
 Sau khi hiểu sơ về `Havoc`, mình tìm thấy [script này](https://github.com/Immersive-Labs-Sec/HavocC2-Forensics) có sẵn để dùng. Nó tự động tìm các tham số như `AES-key`, `AES-iv`, `agent-id`, ... nếu người dùng không truyền vào — quá xịn!
 
@@ -244,5 +244,5 @@ print(f" Stage2: {decoded2}")
 
 ![](/images/posts/no-start-where/pic30.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{4_r4ns0mw4r3_4lw4ys_wr34k5_h4v0c}`

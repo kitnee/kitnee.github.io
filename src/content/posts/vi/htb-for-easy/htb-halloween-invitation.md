@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file docm tên `invitation`.
 * **Description:** Một thông báo email hiện lên. Nó đến từ nhóm kịch của bạn. Có ai đó quyết định tổ chức tiệc. Thiệp mời trông rất ổn, nhưng có điều gì đó khả nghi ở tài liệu này. Có lẽ bạn nên kiểm tra kỹ trước khi đi thuê bộ đồ hóa trang quả chuối.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### HALLOWEEN PARTY WENT WRONG
+## 2. Investigation
+### HALLOWEEN PARTY WENT WRONG
 Đề cho một file `.docm`, dùng `oletools` để phân tích. Đầu tiên mình chạy `oleid` để xác định các điểm bất thường:
 
 ![](/images/posts/halloween-invitation/2026-03-27_01-26.png)
@@ -143,5 +143,5 @@ Dùng `CyberChef` để decode chuỗi base64, ta sẽ có flag:
 
 ![](/images/posts/halloween-invitation/2026-03-27_01-25.png)
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{5up3r_345y_m4cr05}`

@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a memory dump file named `memory.raw`
 * **Description:** You and Miyuki have succeeded in dis-empowering Draeger's army in every possible way. Stopped their fuel-supply plan, arrested their ransomware gang, prevented massive phishing campaigns and understood their tactics and techniques in depth. Now it is the time for the final blow. The final preparations are completed. Everyone is in their stations waiting for the signal. This mission can only be successful if you use the element of surprise. Thus, the signal must remain a secret until the end of the operation. During some last-minute checks you notice some weird behaviour in Miyuki's PC. You must find out if someone managed to gain access to her PC before it's too late. If so, the signal must change. Time is limited and there is no room for errors.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 Given a memory dump, the most optimal tool here I can use is Volatility, in this challenge, I personally used `Volatility 3`.
 
 First, I ran `pstree` to see the process tree and I found something interesting:
@@ -112,5 +112,5 @@ Since `strings` only confirmed that the dump was a dll and showed imports such a
 
 ![](/images/posts/reflection/pic9.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{dlls_c4n_b3_h4rd_t0_f1nd}`

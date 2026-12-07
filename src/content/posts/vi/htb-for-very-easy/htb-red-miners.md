@@ -1,6 +1,6 @@
 ---
 title: "Red Miners"
-description: "In the race for Vitalium on Mars, the villainous Board of Arodor resorted to desperate measures, needing funds for their mining attempts. They devised a botnet specifically crafted to mine cryptocurrency covertly. We stumbled upon a sample of Arodor's miner's installer on our server. Recognizing the gravity of the situation, we launched a thorough investigation. With you as its leader, you need to unravel the inner workings of the installation mechanism. The discovery served as a turning point, revealing the extent of Arodor's desperation. However, the battle for Vitalium continued, urging us to remain vigilant and adapt our cyber defenses to counter future threats."
+description: "In the race for Vitalium on Mars, the villainous Board of Arodor resorted to desperate measures, needing funds for their mining attempts. They devised a botnet specifically crafted to mine cryptocurrency covertly. We stumbled upon a sample of Arodor's miner's installer on our server..."
 pubDate: 2026-03-23
 lang: vi
 category: writeup
@@ -14,9 +14,9 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** một file tên `miner_installer.sh`
-* **Description:**
+* **Description:** Trong cuộc đua giành Vitalium trên Sao Hỏa, hội đồng Arodor độc ác đã phải dùng đến những biện pháp liều lĩnh vì cần kinh phí cho hoạt động khai thác của chúng. Chúng tạo ra một botnet chuyên dụng để đào tiền mã hóa một cách lén lút. Chúng tôi tình cờ tìm thấy một mẫu trình cài đặt miner của Arodor trên server của mình. Nhận thấy tính nghiêm trọng của sự việc, chúng tôi đã mở một cuộc điều tra kỹ lưỡng. Với vai trò người dẫn dắt, ta cần giải mã cơ chế hoạt động bên trong của trình cài đặt này. Phát hiện này là một bước ngoặt, phơi bày mức độ tuyệt vọng của Arodor. Tuy nhiên, cuộc chiến giành Vitalium vẫn tiếp diễn, đòi hỏi chúng ta phải luôn cảnh giác và thích ứng hệ thống phòng thủ mạng để đối phó với các mối đe dọa trong tương lai.
 * **Hints:**   
     * Không có gợi ý
 

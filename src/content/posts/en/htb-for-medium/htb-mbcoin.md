@@ -14,13 +14,13 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a pcapng file named `mbcoin.pcap` and a Word document `mbcoin.doc`
 * **Description:** We have been actively monitoring the most extensive spear-phishing campaign in recent history for the last two months. This campaign abuses the current crypto market crash to target disappointed crypto owners. A company's SOC team detected and provided us with a malicious email and some network traffic assessed to be associated with a user opening the document. Analyze the supplied files and figure out what happened.
 * **Hints:**   
     * No hints are given
 
-### 2. Investigation
+## 2. Investigation
 First, I analyzed the document using `oletools`:
 
 ```bash
@@ -79,7 +79,7 @@ cmd /k cscript.exe C:\ProgramData\pin.vbs
 
 At this point, the next goal is to recover the alt text values from QQ1 and QQ2. Since this is a normal `.doc` file, I couldn't extract shape alternative text directly, I proceeded with dynamic analysis inside an isolated virtual machine.
 
-* **Warning:** Do not run this document on a host machine. Even inside a VM, take a snapshot first and keep the environment isolated.
+> **Warning:** Do not run this document on a host machine. Even inside a VM, take a snapshot first and keep the environment isolated.
 
 I copied the malicious document into the VM, opened it, enabled the required document macros, and then checked the drop path, and I saw the VBScript:
 
@@ -194,5 +194,5 @@ Subsequently, I ran `strings` to see if I could get the flag directly, however i
 
 ![](/images/posts/mbcoin/pic7.png)
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{wH4tS_4_sQuirReLw4fFl3?}`

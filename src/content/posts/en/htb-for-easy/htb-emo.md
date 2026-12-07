@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a doc file named `emo.doc`.
 * **Description:** WearRansom ransomware just got loose in our company. The SOC has traced the initial access to a phishing attack, a Word document with macros. Take a look at the document and see if you can find anything else about the malware and perhaps a flag.
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### EMO BOI
+## 2. Investigation
+### EMO BOI
 So we were given a doc file, let's use `oletools` to investigate it.
 
 First, I ran `oleid` to see what's wrong with the file:

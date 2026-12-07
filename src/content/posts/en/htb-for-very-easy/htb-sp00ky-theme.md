@@ -1,6 +1,6 @@
 ---
 title: "Sp00ky Theme"
-description: "At first, when opened the plasma folder and see other folders, clearly this is a computer theme (At this time I really what the purpose of the chal 'cause what..."
+description: "I downloaded a very nice haloween global theme for my Plasma installation and a couple of widgets! It was supposed to keep the bad spirits away while I was improving my ricing skills... Howerver, now strange things are happening and I can't figure out why..."
 pubDate: 2026-03-23
 lang: en
 category: writeup
@@ -14,7 +14,7 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-## 1. Analysis
+## 1. Scenario
 * **Given:** a directory named `plasma`, which contains 3 more directories: `desktoptheme`, `look-and-feel`, `plasmoids`
 * **Description:**
 * **Hints:**   

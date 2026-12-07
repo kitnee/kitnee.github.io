@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** a folder named `Illumination.JS`, inside is a json file `config.json`, a js script `bot.js` and a subfolder `.git`
 * **Description:** A Junior Developer just switched to a new source control platform. Can you find the secret token?
 * **Hints:**   
     * No hints are given 
 
-### 2. Investigation
-#### COMMITMENT ISSUEEEE
+## 2. Investigation
+### COMMITMENT ISSUEEEE
 Initially, I open the `config.json` in `VSCode`:
 
 ```json
@@ -67,5 +67,5 @@ git diff c9e94d1a85dc5db6fe95bf94b1953ffb328e6780
 
 After typing enter to see the changes in `config.json` file, you will see a base64 string token. Decode it should give you the flag.
 
-### 3. Solution
+## 3. Solution
 1. **Result:** The flag is `HTB{v3rsi0n_c0ntr0l_am_I_right?}`

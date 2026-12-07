@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một folder gồm 3 disk image.
 * **Description:** Nhóm của Miyuki lưu toàn bộ bằng chứng của các vụ án quan trọng trên một ổ RAID 5 dùng chung. Đặc biệt là lúc này vụ IMW-1337 sắp hoàn tất, bằng chứng và manh mối lại càng cần thiết hơn bao giờ hết. Không may cho nhóm, một xung điện từ từ khẩu pháo EMP của Draeger đã phá hủy một phần ổ đĩa. Bạn có thể giúp cô ấy và cả nhóm khôi phục nội dung của ổ đĩa bị hỏng không?
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### RAIDER
+## 2. Investigation
+### RAIDER
 Từ mô tả đề bài, ta biết 3 ổ đĩa này thuộc về một hệ thống RAID 5. Tìm hiểu thêm một chút thông tin về RAID 5:
 
 ![](/images/posts/intergalactic-recovery/2026-03-29_23-34.png)
@@ -89,5 +89,5 @@ sudo mdadm --stop /dev/md0
 sudo losetup -d #<device loop you use>
 ```
 
-### 3. Solution
+## 3. Solution
 1. **Kết quả:** Flag là `HTB{f33ls_g00d_t0_b3_1nterg4l4ct1c_m0st_w4nt3d}`

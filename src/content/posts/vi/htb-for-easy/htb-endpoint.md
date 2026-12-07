@@ -14,14 +14,14 @@ tags:
 cover: "/images/covers/htb.jpg"
 ---
 
-### 1. Analysis
+## 1. Scenario
 * **Given:** một file pcap tên `capture.pcap`.
 * **Description:** Sự độc tài của E Corp lên xã hội thông qua hợp chất hóa học "EverLast" phải bị ngăn chặn. Hãy phân tích file lưu lượng mạng được cung cấp để tìm ra thông tin quan trọng ẩn trong payload độc hại. Nhiệm vụ của bạn là trích xuất các chi tiết cốt lõi, bao gồm một callback endpoint được dùng trong nhiều nhiệm vụ phát tán EverLast, để giúp phe kháng chiến phá vỡ sự kìm kẹp của tập đoàn này.
 * **Hints:**   
     * Không có gợi ý
 
-### 2. Investigation
-#### YOURRRR SQL
+## 2. Investigation
+### YOURRRR SQL
 Đề cho ta một file pcap, mở bằng `Wireshark` để kiểm tra.
 
 Bài này khá dễ phân tích vì nó chỉ có duy nhất 1 `TCP stream` như sau:
